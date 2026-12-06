@@ -1,0 +1,229 @@
+"use client";
+
+import { animate, motion, useReducedMotion } from "framer-motion";
+import { Building2, Clock, Factory, Home, Info } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
+import { baseRates, cityFactors, estimate, formatRupees, specLevels, type SpecLevel } from "@/lib/estimator";
+import type { SectorSlug } from "@/content/sectors";
+import { cn, formatNumber } from "@/lib/format";
+
+const sectorCards: { id: SectorSlug; label: string; icon: typeof Building2 }[] = [
+  { id: "commercial", label: "Commercial", icon: Building2 },
+  { id: "industrial", label: "Industrial", icon: Factory },
+  { id: "residential", label: "Residential", icon: Home },
+];
+
+const MIN_AREA = 5000;
+const MAX_AREA = 1000000;
+
+export function EstimatorFromParams() {
+  const params = useSearchParams();
+  const s = params.get("sector");
+  return <Estimator initialSector={s === "industrial" || s === "residential" ? s : "commercial"} />;
+}
+
+export function Estimator({ initialSector = "commercial" }: { initialSector?: SectorSlug }) {
+  const [sector, setSector] = useState<SectorSlug>(initialSector);
+  const [type, setType] = useState(baseRates[initialSector].types[0]);
+  const [area, setArea] = useState(100000);
+  const [spec, setSpec] = useState<SpecLevel>("premium");
+  const [city, setCity] = useState("Pune");
+  const ids = { type: useId(), area: useId(), areaNum: useId(), city: useId() };
+
+  const result = estimate({ sector, areaSqft: area, spec, city });
+  const bookingHref = `/book-a-visit?${new URLSearchParams({
+    sector,
+    type,
+    area: String(area),
+    city,
+    budget: result.budgetBand,
+  })}`;
+
+  const chooseSector = (s: SectorSlug) => {
+    setSector(s);
+    setType(baseRates[s].types[0]);
+  };
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+      {/* INPUTS */}
+      <div className="space-y-8 rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
+        <fieldset>
+          <legend className="text-sm font-semibold">1. What are you building?</legend>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+            {sectorCards.map((c) => (
+              <label key={c.id} className="cursor-pointer">
+                <input type="radio" name="est-sector" value={c.id} checked={sector === c.id} onChange={() => chooseSector(c.id)} className="peer sr-only" />
+                <span className="flex flex-col items-center gap-2 rounded-2xl border border-line p-4 text-center text-sm font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink sm:p-5">
+                  <c.icon className="h-6 w-6" aria-hidden="true" />
+                  {c.label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <label htmlFor={ids.type} className="text-sm font-semibold">
+              2. Building type
+            </label>
+            <select id={ids.type} value={type} onChange={(e) => setType(e.target.value)} className="field">
+              {baseRates[sector].types.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={ids.city} className="text-sm font-semibold">
+              3. City
+            </label>
+            <select id={ids.city} value={city} onChange={(e) => setCity(e.target.value)} className="field">
+              {Object.keys(cityFactors).map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div className="flex items-end justify-between gap-4">
+            <label htmlFor={ids.area} className="text-sm font-semibold">
+              4. Built-up area
+            </label>
+            <div className="flex items-center gap-2">
+              <label htmlFor={ids.areaNum} className="sr-only">
+                Built-up area in square feet
+              </label>
+              <input
+                id={ids.areaNum}
+                type="number"
+                inputMode="numeric"
+                min={MIN_AREA}
+                max={MAX_AREA}
+                step={1000}
+                value={area}
+                onChange={(e) => setArea(Math.min(MAX_AREA, Math.max(0, Number(e.target.value) || 0)))}
+                onBlur={() => setArea((a) => Math.max(MIN_AREA, a))}
+                className="field w-36 py-2 text-right font-semibold"
+              />
+              <span className="text-sm text-muted">sq ft</span>
+            </div>
+          </div>
+          <input
+            id={ids.area}
+            type="range"
+            min={MIN_AREA}
+            max={MAX_AREA}
+            step={5000}
+            value={area}
+            onChange={(e) => setArea(Number(e.target.value))}
+            aria-valuetext={`${formatNumber(area)} square feet`}
+            className="mt-5 w-full accent-[var(--color-accent)]"
+          />
+          <div className="mt-1 flex justify-between text-xs text-muted">
+            <span>5,000</span>
+            <span>10,00,000 sq ft</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend className="text-sm font-semibold">5. Specification</legend>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3">
+            {specLevels.map((s) => (
+              <label key={s.id} className="cursor-pointer">
+                <input type="radio" name="est-spec" value={s.id} checked={spec === s.id} onChange={() => setSpec(s.id)} className="peer sr-only" />
+                <span className="block h-full rounded-2xl border border-line p-4 transition-colors peer-checked:border-ink peer-checked:bg-canvas peer-checked:ring-1 peer-checked:ring-ink peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink">
+                  <span className="block font-semibold">{s.label}</span>
+                  <span className="mt-1 block text-xs text-muted">{s.note}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      {/* RESULT */}
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-white sm:p-10">
+          <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
+          <div className="relative" aria-live="polite">
+            <p className="text-sm font-semibold tracking-[0.14em] text-white/60 uppercase">Indicative cost</p>
+            <p className="mt-3 font-display text-4xl leading-tight font-extrabold sm:text-5xl">
+              <Rupees value={result.totalMin} />
+              <span className="text-white/40"> – </span>
+              <br className="sm:hidden" />
+              <Rupees value={result.totalMax} />
+            </p>
+            <p className="mt-2 text-white/60">
+              ₹{formatNumber(result.rateMin)} to ₹{formatNumber(result.rateMax)} per sq ft
+            </p>
+
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white/8 p-4">
+                <Clock className="h-5 w-5 text-accent" aria-hidden="true" />
+                <p className="mt-3 font-display text-2xl font-bold">~{result.months} months</p>
+                <p className="text-xs text-white/60">Construction timeline</p>
+              </div>
+              <div className="rounded-2xl bg-white/8 p-4">
+                <span className="font-display text-lg font-bold text-accent">₹</span>
+                <p className="mt-2 font-display text-2xl font-bold">{result.budgetBand}</p>
+                <p className="text-xs text-white/60">Budget band</p>
+              </div>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              <ButtonLink href={bookingHref} size="lg" className="w-full justify-between">
+                Book a site visit with these details
+              </ButtonLink>
+              <ButtonLink href={`${bookingHref}&tab=quote`} variant="light" className="w-full justify-between">
+                Request a detailed quote
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+        <p className="mt-4 flex gap-2.5 px-2 text-xs leading-relaxed text-muted">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          Indicative only, for shell, core and standard finishes. It excludes land, approvals, GST and specialist
+          systems. A site visit and drawings are needed for a real quotation. See our{" "}
+          <a href="/terms#estimator" className="underline">
+            terms
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Animates between rupee values whenever the estimate changes. */
+function Rupees({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const prev = useRef(value);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduce) {
+      el.textContent = formatRupees(value);
+      prev.current = value;
+      return;
+    }
+    const controls = animate(prev.current, value, {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => (el.textContent = formatRupees(v)),
+    });
+    prev.current = value;
+    return () => controls.stop();
+  }, [value, reduce]);
+
+  return (
+    <motion.span ref={ref} className={cn("tabular-nums")}>
+      {formatRupees(value)}
+    </motion.span>
+  );
+}
