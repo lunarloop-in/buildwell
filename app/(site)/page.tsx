@@ -1,24 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, Check } from "lucide-react";
+import { ArrowUpRight, Calculator, Check, ChevronRight } from "lucide-react";
 import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem, WipeIn } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
+import { Counter } from "@/components/motion/Counter";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { sectors } from "@/content/sectors";
-import { featuredProjects, getProject } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import { commitments, processSteps, reasons } from "@/content/company";
 import { offices, site, yearsInBusiness } from "@/content/site";
 import { estimate, formatRupees } from "@/lib/estimator";
 
+const heroFacts = [
+  { value: yearsInBusiness, suffix: "+", label: "Years building" },
+  { value: offices.length, suffix: "", label: "Cities with offices" },
+  { value: 96, suffix: "%", label: "Handed over on time" },
+];
+
 const sample = estimate({ sector: "commercial", areaSqft: 120000, spec: "premium", city: "Pune" });
 
 export default function HomePage() {
-  const live = getProject("aurelia-grand-hotel")!;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
@@ -43,66 +49,71 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO */}
-      <section className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className="relative isolate flex min-h-[640px] flex-col justify-end overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white sm:min-h-[720px] lg:h-[calc(100dvh-2rem)] lg:max-h-[920px]">
-          <Image
-            src="/images/hero-towers.jpg"
-            alt="Glass towers rising under tower cranes"
-            fill
-            preload
-            sizes="100vw"
-            className="animate-slow-zoom -z-10 object-cover"
-          />
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-ink/10" aria-hidden="true" />
-          <div className="container-bw pt-32 pb-8 sm:pb-12">
-            <div className="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
-              <div className="animate-rise">
-                <Eyebrow tone="light">Construction contractor · Since {site.founded}</Eyebrow>
-                <h1 className="mt-6 text-[2.9rem] leading-[0.98] font-extrabold sm:text-7xl lg:text-[5.6rem]">
-                  We build what
-                  <br />
-                  businesses <span className="text-accent">grow</span> into.
-                </h1>
-                <p className="mt-6 max-w-xl text-lg text-white/75 sm:text-xl">
-                  Offices, factories and homes across five Indian cities, delivered by one accountable team, on a
-                  programme you can see.
-                </p>
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <ButtonLink href="/book-a-visit" size="lg">
-                    Book a site visit
-                  </ButtonLink>
-                  <ButtonLink href="/projects" variant="light" size="lg">
-                    View our projects
-                  </ButtonLink>
-                </div>
-              </div>
-
+      {/* HERO: white page, stepped accent blocks, and a black-and-white crane photo multiplied onto them,
+          so its pale sky drops out and the crane reads as a cut-out. Text sits to the right. */}
+      <section className="relative isolate overflow-hidden bg-white pt-[76px]">
+        <div className="container-bw relative lg:flex lg:min-h-[min(calc(100dvh-76px),820px)] lg:items-start lg:justify-end">
+          <div className="animate-rise relative z-10 pt-10 pb-8 sm:pt-14 lg:max-w-[34rem] lg:pt-[9vh] xl:max-w-[40rem] lg:pb-0 lg:text-right">
+            <h1 className="text-[clamp(2.4rem,1.6rem+3.6vw,4.1rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink">
+              We build what businesses <span className="text-accent-deep">grow</span> into.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl lg:ml-auto">
+              Offices, factories and homes across five Indian cities, delivered by one accountable team, on a
+              programme you can see.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 lg:justify-end">
               <Link
-                href={`/projects/${live.slug}`}
-                className="animate-rise group rounded-[var(--radius-card)] border border-white/15 bg-white/10 p-5 backdrop-blur-xl transition-colors hover:bg-white/15 sm:p-6 lg:justify-self-end lg:[animation-delay:250ms]"
+                href="/book-a-visit"
+                className="group inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-hover"
               >
-                <div className="flex items-center justify-between gap-6">
-                  <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                    </span>
-                    Live on site
-                  </span>
-                  <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" aria-hidden="true" />
-                </div>
-                <p className="mt-4 font-display text-xl font-bold">{live.name}</p>
-                <p className="text-sm text-white/65">{live.location}</p>
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={live.progress} aria-valuemin={0} aria-valuemax={100} aria-label="Construction progress">
-                  <div className="animate-progress h-full rounded-full bg-accent" style={{ width: `${live.progress}%` }} />
-                </div>
-                <div className="mt-2 flex justify-between text-sm">
-                  <span className="text-white/65">Room fit-out, floor 11</span>
-                  <span className="font-semibold">{live.progress}%</span>
-                </div>
+                Book a site visit
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-2 rounded-lg border border-accent-deep/40 bg-white px-6 py-3.5 font-semibold text-accent-deep transition-colors hover:border-accent-deep hover:bg-accent-soft"
+              >
+                View our projects
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </div>
+
+            {/* Key facts, the same width as the paragraph above so both edges line up. Numbers count up on load. */}
+            <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-line lg:mt-14 lg:ml-auto">
+              {heroFacts.map((f, i) => (
+                <div
+                  key={f.label}
+                  style={{ animationDelay: `${250 + i * 120}ms` }}
+                  className={`animate-rise flex flex-col-reverse justify-end gap-1.5 pt-6 ${i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4 sm:pr-6"} ${i === 1 ? "pr-4 sm:pr-6" : ""}`}
+                >
+                  <dt className="text-sm leading-snug text-muted sm:text-base">{f.label}</dt>
+                  <dd className="font-display text-4xl leading-none font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+                    <Counter value={f.value} />
+                    <span className="text-accent-deep">{f.suffix}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+        </div>
+
+        {/* Graphic: below the text on phones, behind it on the left from lg up. */}
+        <div className="relative -mt-4 h-[340px] sm:h-[440px] lg:absolute lg:inset-y-0 lg:left-0 lg:mt-[76px] lg:h-auto lg:w-[52%] xl:w-[58%]" aria-hidden="true">
+          {/* Stepped accent blocks with an angled corner and a white notch, as in an architectural print. */}
+          <div className="absolute bottom-0 left-0 h-[70%] w-[86%] bg-accent [clip-path:polygon(0_0,70%_0,100%_30%,100%_100%,0_100%)] lg:h-[72%] lg:w-[78%]" />
+          <div className="absolute bottom-[16%] left-0 h-[20%] w-[46%] bg-white lg:w-[40%]" />
+          {/* Below lg the photo is wider than the screen and shifted left, so the cranes fill the frame
+              rather than the dark building on the photo's left edge. */}
+          <div className="absolute inset-y-0 right-0 -left-[45%] sm:-left-[30%] lg:left-0">
+            <Image
+              src="/images/site-silhouette.jpg"
+              alt=""
+              fill
+              preload
+              sizes="(min-width: 1024px) 58vw, 140vw"
+              className="photo-cutout animate-rise object-cover object-[80%_center] [mask-image:linear-gradient(to_bottom,transparent,#000_14%)] lg:[mask-image:linear-gradient(to_right,#000_62%,transparent_96%),linear-gradient(to_bottom,transparent_8%,#000_26%)] lg:[mask-composite:intersect]"
+            />
           </div>
         </div>
       </section>

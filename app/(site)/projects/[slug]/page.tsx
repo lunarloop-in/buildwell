@@ -74,13 +74,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <nav aria-label="Breadcrumb" className="mb-8">
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
                 <li>
-                  <Link href="/" className="hover:text-white">
+                  <Link href="/" className="tap hover:text-white">
                     Home
                   </Link>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  <Link href="/projects" className="hover:text-white">
+                  <Link href="/projects" className="tap hover:text-white">
                     Projects
                   </Link>
                 </li>
@@ -196,7 +196,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           eyebrow="More work"
           title={<span id="related-heading">Related projects</span>}
           action={
-            <Link href="/projects" className="inline-flex items-center gap-2 font-semibold hover:text-accent-deep">
+            <Link href="/projects" className="inline-flex items-center gap-2 font-semibold hover:text-accent-deep pointer-coarse:min-h-11">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All projects
             </Link>
           }

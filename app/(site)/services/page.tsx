@@ -117,7 +117,7 @@ export default function ServicesPage() {
         <RevealGroup className="mt-12 grid gap-4 md:grid-cols-3">
           {processSteps.slice(0, 3).map((step, i) => (
             <RevealItem key={step.title} className="rounded-[var(--radius-card)] bg-white p-8">
-              <span className="font-display text-6xl font-extrabold text-accent">{i + 1}</span>
+              <span className="font-display text-6xl font-extrabold text-accent-deep">{i + 1}</span>
               <h3 className="mt-6 text-xl font-bold">{step.title}</h3>
               <p className="mt-2 text-muted">{step.text}</p>
               <p className="mt-6 inline-flex rounded-full bg-canvas px-3 py-1 text-xs font-semibold">{step.duration}</p>

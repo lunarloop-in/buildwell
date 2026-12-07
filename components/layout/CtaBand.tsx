@@ -39,7 +39,7 @@ export function CtaBand({
               <ButtonLink href="/estimator" variant="light" size="lg">
                 Estimate your cost
               </ButtonLink>
-              <a href={site.phoneHref} className="text-sm text-white/60 hover:text-white lg:mt-2">
+              <a href={site.phoneHref} className="tap text-sm text-white/60 hover:text-white lg:mt-2">
                 or call {site.phone}
               </a>
             </div>

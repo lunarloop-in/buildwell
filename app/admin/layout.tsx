@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/admin" aria-label="Enquiries dashboard">
             <Logo />
           </Link>
-          <Link href="/" className="text-sm font-semibold text-muted hover:text-ink">
+          <Link href="/" className="tap text-sm font-semibold text-muted hover:text-ink">
             View website
           </Link>
         </div>

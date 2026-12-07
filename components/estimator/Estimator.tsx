@@ -121,7 +121,7 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
             value={area}
             onChange={(e) => setArea(Number(e.target.value))}
             aria-valuetext={`${formatNumber(area)} square feet`}
-            className="mt-5 w-full accent-[var(--color-accent)]"
+            className="mt-5 w-full accent-[var(--color-accent)] pointer-coarse:h-11"
           />
           <div className="mt-1 flex justify-between text-xs text-muted">
             <span>5,000</span>
