@@ -5,7 +5,7 @@ import { cn } from "@/lib/format";
 type Variant = "accent" | "dark" | "light" | "outline";
 
 const styles: Record<Variant, string> = {
-  accent: "bg-accent text-ink hover:bg-accent-deep",
+  accent: "bg-accent text-ink hover:bg-accent-hover",
   dark: "bg-ink text-white hover:bg-ink-soft",
   light: "bg-white text-ink hover:bg-sand",
   outline: "border border-ink/15 bg-transparent text-ink hover:border-ink hover:bg-white",

@@ -32,7 +32,7 @@ export function PageHero({
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
                 <li>
-                  <Link href="/" className="hover:text-ink">
+                  <Link href="/" className="tap hover:text-ink">
                     Home
                   </Link>
                 </li>
@@ -40,7 +40,7 @@ export function PageHero({
                   <li key={c.label} className="flex items-center gap-1.5">
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     {c.href ? (
-                      <Link href={c.href} className="hover:text-ink">
+                      <Link href={c.href} className="tap hover:text-ink">
                         {c.label}
                       </Link>
                     ) : (

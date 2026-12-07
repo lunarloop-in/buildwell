@@ -58,12 +58,12 @@ export default function BookAVisitPage() {
             <h2 className="text-xl font-bold">Prefer to talk?</h2>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
-                <a href={site.phoneHref} className="flex items-center gap-3 font-semibold hover:text-accent-deep">
+                <a href={site.phoneHref} className="flex items-center gap-3 font-semibold hover:text-accent-deep pointer-coarse:min-h-11">
                   <Phone className="h-4 w-4 text-accent-deep" aria-hidden="true" /> {site.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.email}`} className="flex items-center gap-3 font-semibold hover:text-accent-deep">
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 font-semibold hover:text-accent-deep pointer-coarse:min-h-11">
                   <Mail className="h-4 w-4 text-accent-deep" aria-hidden="true" /> {site.email}
                 </a>
               </li>

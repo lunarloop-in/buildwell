@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, Phone, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -23,6 +23,15 @@ const mobileNav = [
   { label: "Vendors", href: "/vendors" },
   { label: "Contact", href: "/contact" },
 ];
+
+/** Desktop nav link: plain text; the current page is shown in the accent colour with a short underline. */
+function navLinkClass(active: boolean) {
+  return cn(
+    "relative flex items-center gap-1 px-2 py-2 text-[0.95rem] font-medium transition-colors",
+    "after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent-deep after:transition-transform after:duration-300",
+    active ? "text-accent-deep after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-ink",
+  );
+}
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -60,22 +69,22 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+    <header
+      className={cn(
+        "no-print fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
+        scrolled || open
+          ? "border-ink/8 bg-white/95 shadow-[0_10px_40px_-24px_rgba(21,24,28,0.3)] backdrop-blur-xl"
+          : "border-transparent bg-white",
+      )}
+    >
       <div className="container-bw">
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-full border py-2 pr-2 pl-4 transition-all duration-500 sm:pl-5",
-            scrolled || open
-              ? "border-ink/8 bg-white/90 shadow-[0_10px_40px_-18px_rgba(21,24,28,0.35)] backdrop-blur-xl"
-              : "border-ink/6 bg-white/75 backdrop-blur-md",
-          )}
-        >
+        <div className="flex h-[76px] items-center justify-between gap-6">
           <Link href="/" aria-label="Buildwell home" onClick={() => setOpen(false)}>
             <Logo />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-2 xl:gap-4">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 if (item.children) {
@@ -84,10 +93,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                          active ? "bg-ink text-white" : "text-ink-soft hover:bg-canvas",
-                        )}
+                        className={navLinkClass(active)}
                       >
                         {item.label}
                         <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
@@ -118,10 +124,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                        active ? "bg-ink text-white" : "text-ink-soft hover:bg-canvas",
-                      )}
+                      className={navLinkClass(active)}
                     >
                       {item.label}
                     </Link>
@@ -139,16 +142,20 @@ export function Header() {
               <Phone className="h-4 w-4" aria-hidden="true" />
               {site.phone}
             </a>
-            <ButtonLink href="/book-a-visit" className="hidden sm:inline-flex">
+            <Link
+              href="/book-a-visit"
+              className="group hidden items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:inline-flex"
+            >
               Book a site visit
-            </ButtonLink>
+              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-lg bg-ink text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -164,7 +171,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="container-bw mt-3 lg:hidden"
+            className="container-bw pb-4 lg:hidden"
           >
             <nav
               aria-label="Mobile"

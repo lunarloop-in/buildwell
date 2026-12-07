@@ -352,7 +352,7 @@ export function SubmitButton({ pending, children, className }: { pending: boolea
       type="submit"
       disabled={pending}
       className={cn(
-        "group inline-flex items-center justify-center gap-3 rounded-full bg-accent py-2 pr-2 pl-6 font-semibold text-ink transition-colors duration-300 hover:bg-accent-deep disabled:cursor-wait disabled:opacity-70",
+        "group inline-flex items-center justify-center gap-3 rounded-full bg-accent py-2 pr-2 pl-6 font-semibold text-ink transition-colors duration-300 hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70",
         className,
       )}
     >

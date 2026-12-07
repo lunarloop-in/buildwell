@@ -2,19 +2,22 @@
 
 /*
   Buildwell design tokens.
-  Light neutrals + one dark tone + a single vibrant accent used for calls to action.
+  Quiet architectural palette: white and mist neutrals, charcoal ink, and a muted sage accent
+  taken from natural landscape tones. accent is light (dark text sits on it, and it reads on dark
+  panels); accent-deep is the moss shade for text and icons on light backgrounds.
 */
 @theme {
-  --color-canvas: #f3f1ec;
-  --color-sand: #e8e3d9;
+  --color-canvas: #f5f5f3;
+  --color-sand: #e6e7e3;
   --color-paper: #ffffff;
-  --color-ink: #15181c;
-  --color-ink-soft: #2a2f36;
-  --color-muted: #5d626a;
-  --color-line: #dcd6cb;
-  --color-accent: #ff6a2b;
-  --color-accent-deep: #e0521a;
-  --color-accent-soft: #ffe4d6;
+  --color-ink: #121414;
+  --color-ink-soft: #2a2d2d;
+  --color-muted: #616662;
+  --color-line: #dfe0dc;
+  --color-accent: #c9cfb3;
+  --color-accent-hover: #b5bd9c;
+  --color-accent-deep: #4f5a3c;
+  --color-accent-soft: #edefe6;
 
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -58,7 +61,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-deep);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -90,6 +93,13 @@
     }
   }
 
+  /* Black-and-white photo multiplied onto what is behind it: a pale sky drops out and the subject
+     reads as a cut-out over the accent blocks. */
+  .photo-cutout {
+    filter: grayscale(1) brightness(1.22) contrast(1.7);
+    mix-blend-mode: multiply;
+  }
+
   /* Subtle blueprint grid used on dark panels */
   .blueprint-grid {
     background-image:
@@ -101,8 +111,8 @@
   /* Same grid for light panels */
   .blueprint-grid-dark {
     background-image:
-      linear-gradient(rgb(21 24 28 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(21 24 28 / 0.06) 1px, transparent 1px);
+      linear-gradient(rgb(18 20 20 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(18 20 20 / 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
@@ -124,7 +134,7 @@
   .field:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(255 106 43 / 0.25);
+    box-shadow: 0 0 0 3px rgb(79 90 60 / 0.22);
   }
   .field[aria-invalid="true"] {
     border-color: #c2410c;
@@ -189,5 +199,15 @@
   }
   .print-avoid {
     break-inside: avoid;
+  }
+}
+
+/* Small text links (footer, breadcrumbs, "or call"): on touch screens give them a 44px-tall tap area,
+   as WCAG 2.5.5 recommends. Mouse users keep the compact layout. */
+@utility tap {
+  @media (pointer: coarse) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 }
