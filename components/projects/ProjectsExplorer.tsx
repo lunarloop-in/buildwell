@@ -7,10 +7,10 @@ import { projects } from "@/content/projects";
 import { cn } from "@/lib/format";
 
 const sectorOptions = [
-  { value: "all", label: "All sectors" },
-  { value: "commercial", label: "Commercial" },
-  { value: "industrial", label: "Industrial" },
+  { value: "all", label: "All projects" },
   { value: "residential", label: "Residential" },
+  { value: "commercial", label: "Commercial" },
+  { value: "interiors", label: "Interiors & 3D" },
 ];
 const statusOptions = [
   { value: "all", label: "Any status" },
@@ -60,7 +60,7 @@ export function ProjectsExplorer() {
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2 px-1 pb-1 lg:p-0">
+        <div className="grid grid-cols-2 gap-2 px-1 pb-1 sm:flex sm:flex-wrap lg:p-0">
           <label className="sr-only" htmlFor="filter-status">
             Status
           </label>
@@ -68,7 +68,7 @@ export function ProjectsExplorer() {
             id="filter-status"
             value={status}
             onChange={(e) => setFilter("status", e.target.value)}
-            className="field w-auto rounded-full py-2.5"
+            className="field w-full rounded-full py-2.5 text-sm sm:w-auto"
           >
             {statusOptions.map((o) => (
               <option key={o.value} value={o.value}>
@@ -79,10 +79,15 @@ export function ProjectsExplorer() {
           <label className="sr-only" htmlFor="filter-city">
             City
           </label>
-          <select id="filter-city" value={city} onChange={(e) => setFilter("city", e.target.value)} className="field w-auto rounded-full py-2.5">
+          <select
+            id="filter-city"
+            value={city}
+            onChange={(e) => setFilter("city", e.target.value)}
+            className="field w-full rounded-full py-2.5 text-sm sm:w-auto"
+          >
             {cityOptions.map((c) => (
               <option key={c} value={c}>
-                {c === "all" ? "All cities" : c}
+                {c === "all" ? "All regions" : c}
               </option>
             ))}
           </select>

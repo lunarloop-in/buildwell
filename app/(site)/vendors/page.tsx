@@ -6,15 +6,15 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { VENDOR_CATEGORIES } from "@/lib/validation";
 
 export const metadata: Metadata = {
-  title: "Vendor and Subcontractor Registration",
-  description: "Register as a subcontractor, supplier or consultant for Buildwell projects in Pune, Mumbai, Bengaluru, Hyderabad and Ahmedabad.",
+  title: "Vendor and Partner Registration",
+  description: "Register as a subcontractor, material supplier or consultant for Griha Design & Construction projects in Assam, Arunachal Pradesh and Nagaland.",
 };
 
 const reasons = [
-  { icon: BadgeIndianRupee, title: "Payments on time", text: "Certified bills paid within the agreed cycle, tracked in one system." },
-  { icon: CalendarRange, title: "Steady pipeline", text: "Forty-plus live sites across five cities mean repeat work for good partners." },
-  { icon: Handshake, title: "Fair contracts", text: "Clear scopes, written variations and a named contact on every site." },
-  { icon: TrendingUp, title: "Grow with us", text: "Partners who perform move up to larger packages and new cities." },
+  { icon: BadgeIndianRupee, title: "Clear billing", text: "Certified bills tracked transparently against site milestones." },
+  { icon: CalendarRange, title: "Regional projects", text: "Residential and commercial sites across Assam, Arunachal Pradesh and Nagaland." },
+  { icon: Handshake, title: "Direct coordination", text: "Clear scopes and drawings reviewed directly with our Dibrugarh studio." },
+  { icon: TrendingUp, title: "Long-term partners", text: "Reliable trades and suppliers become repeat partners across projects." },
 ];
 
 const steps = ["Register online", "Document check", "Pre-qualification visit", "Approved vendor list"];
@@ -31,7 +31,7 @@ export default function VendorsPage() {
         crumbs={[{ label: "Vendors" }]}
       />
 
-      <section className="container-bw py-16 sm:py-20" aria-label="Why partner with Buildwell">
+      <section className="container-bw py-16 sm:py-20" aria-label="Why partner with Griha Design and Construction">
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
             <RevealItem key={r.title} className="rounded-[var(--radius-card)] bg-white p-7">

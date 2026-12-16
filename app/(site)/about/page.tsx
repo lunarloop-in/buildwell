@@ -6,77 +6,82 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { ButtonLink, SectionHeading } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem, WipeIn } from "@/components/motion/Reveal";
-import { commitments, leadership, timeline, values } from "@/content/company";
-import { site, yearsInBusiness } from "@/content/site";
+import { commitments, disciplines, values } from "@/content/company";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Buildwell | Construction Company in Pune Since 2001",
-  description: `${yearsInBusiness} years of commercial, industrial and residential construction across five Indian cities. Meet the team behind Buildwell.`,
+  title: "About Griha Design & Construction | Dibrugarh, Assam",
+  description:
+    "Griha Design & Construction is a full-service architecture, interior design and construction firm in Chowkidingee, Dibrugarh serving Assam, Arunachal Pradesh and Nagaland.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Buildwell"
+        eyebrow="About Us"
         title={
           <>
-            {yearsInBusiness} years of
+            Concept to construction,
             <br />
-            keeping our word.
+            under one roof.
           </>
         }
-        intro={`Founded in Pune in ${site.founded}, Buildwell has grown from one site and eighteen people into a 700-strong contractor trusted with offices, factories and homes across five cities.`}
+        intro="Based at ASTC Bus Stand, Chowkidingee in Dibrugarh, Assam, Griha Design & Construction handles residential and commercial projects across Assam, Arunachal Pradesh and Nagaland."
         image="/images/team-hardhats.jpg"
-        imageAlt="Site engineers in hard hats reviewing the day's work"
-        crumbs={[{ label: "About" }]}
+        imageAlt="Architectural and site execution review"
+        crumbs={[{ label: "About Us" }]}
       />
 
-      {/* MISSION */}
-      <section className="container-bw py-20 sm:py-28">
+      {/* OVERVIEW */}
+      <section className="container-bw py-14 sm:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
-            <p className="text-sm font-semibold tracking-[0.14em] text-accent-deep uppercase">Our mission</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-accent-deep uppercase">Our practice</p>
             <p className="mt-6 font-display text-3xl leading-tight font-bold sm:text-4xl">
-              To make construction predictable for the people who pay for it.
+              Seamless residential and commercial delivery from first layout to finished interior.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              Most building owners have a story about a project that ran late or over budget. Usually the cause was
-              not bad luck. It was an unclear scope, a programme nobody updated, or costs that surfaced only at the end.
+              Homeowners and commercial clients often struggle when architectural design, 3D visualization, soil testing,
+              municipal approvals and construction execution are split across separate vendors. Gaps in drawings or site
+              communication quickly turn into delays and cost overruns.
             </p>
             <p>
-              Buildwell was set up to work differently. We write every assumption down before we price a job. We share
-              the same programme, photos and cost reports with our clients that our own managers use. And we put a
-              single project director in charge, from the first site visit to the final handover.
+              Griha Design &amp; Construction brings all four disciplines together in one accessible Dibrugarh studio.
+              We prepare architectural layouts, structural drawings and municipal permission drawings; run pre-construction
+              cost estimation and soil testing; preview 3D exterior elevations and virtual walkthroughs; and execute
+              interiors and construction end-to-end.
             </p>
-            <p className="text-ink">That is how {"we've"} delivered over 200 projects, most of them on or before the contract date.</p>
+            <p className="text-ink">
+              Rated 4.6 stars on Google across 11 reviews, with clients highlighting reliable execution across the region.
+            </p>
           </Reveal>
         </div>
       </section>
 
       <StatsBand />
 
-      {/* TIMELINE */}
-      <section className="container-bw py-20 sm:py-28" aria-labelledby="timeline-heading">
+      {/* FOUR CORE DISCIPLINES */}
+      <section className="container-bw py-14 sm:py-28" aria-labelledby="disciplines-heading">
         <SectionHeading
-          eyebrow="Our journey"
-          title={<span id="timeline-heading">From one site to five cities.</span>}
+          eyebrow="Four disciplines"
+          title={<span id="disciplines-heading">Everything your project needs from start to finish.</span>}
         />
-        <div className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {timeline.map((t, i) => (
+        <div className="relative mt-14 grid gap-4 sm:grid-cols-2">
+          {disciplines.map((d, i) => (
             <Reveal
-              key={t.year}
-              delay={(i % 3) * 0.08}
-              className="group relative rounded-[var(--radius-card)] bg-white p-7 transition-colors duration-300 hover:bg-ink hover:text-white"
+              key={d.title}
+              delay={(i % 2) * 0.08}
+              className="group relative rounded-[var(--radius-card)] bg-white p-8 transition-colors duration-300 hover:bg-ink hover:text-white"
             >
               <div>
                 <p className="font-display text-5xl font-extrabold text-line transition-colors duration-300 group-hover:text-accent">
-                  {t.year}
+                  {d.number}
                 </p>
-                <h3 className="mt-6 text-xl font-bold">{t.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted transition-colors group-hover:text-white/70">{t.text}</p>
+                <h3 className="mt-6 text-2xl font-bold">{d.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted transition-colors group-hover:text-white/70">{d.text}</p>
               </div>
             </Reveal>
           ))}
@@ -84,12 +89,12 @@ export default function AboutPage() {
       </section>
 
       {/* VALUES */}
-      <section className="bg-white py-20 sm:py-28" aria-labelledby="values-heading">
+      <section className="bg-white py-14 sm:py-28" aria-labelledby="values-heading">
         <div className="container-bw grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="What we value"
-              title={<span id="values-heading">Four rules every Buildwell site works by.</span>}
+              eyebrow="How we work"
+              title={<span id="values-heading">Four principles guiding every project.</span>}
             />
             <RevealGroup className="mt-10 divide-y divide-line border-y border-line">
               {values.map((v, i) => (
@@ -108,37 +113,61 @@ export default function AboutPage() {
               <Image src="/images/team-review.jpg" alt="Project team reviewing drawings together" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </WipeIn>
             <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
-              <Image src="/images/site-workers.jpg" alt="Workers on an active construction site" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src="/images/site-workers.jpg" alt="Site execution team at work" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </WipeIn>
             <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
-              <Image src="/images/team-blueprint.jpg" alt="Engineers studying a blueprint" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src="/images/team-blueprint.jpg" alt="Reviewing architectural and structural plans" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </WipeIn>
           </div>
         </div>
       </section>
 
-      {/* LEADERSHIP */}
-      <section className="container-bw py-20 sm:py-28" aria-labelledby="leadership-heading">
-        <SectionHeading
-          eyebrow="Leadership"
-          title={<span id="leadership-heading">The people accountable for every site.</span>}
-          intro="Our leadership team has more than a century of combined site experience. Each of them still walks live projects every month."
-        />
-        <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {leadership.map((p) => (
-            <RevealItem key={p.name} className="group flex flex-col rounded-[var(--radius-card)] bg-white p-7">
-              <div className="blueprint-grid-dark relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-sand">
-                <span className="font-display text-6xl font-extrabold text-ink transition-transform duration-500 group-hover:scale-110">
-                  {p.initials}
-                </span>
-                <span className="absolute right-4 bottom-4 h-3 w-3 rounded-full bg-accent" aria-hidden="true" />
+      {/* ENTITY & VISITING NOTE */}
+      <section className="container-bw py-14 sm:py-28" aria-labelledby="studio-note-heading">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
+            <p className="text-xs font-semibold tracking-[0.16em] text-accent-deep uppercase">Visiting &amp; consultations</p>
+            <h2 id="studio-note-heading" className="mt-4 text-2xl font-bold sm:text-3xl">
+              Walk into our Chowkidingee studio.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              We offer onsite consultations—either as a walk-in or scheduled via phone or WhatsApp at{" "}
+              <a href={site.phoneHref} className="font-semibold text-ink underline underline-offset-4">
+                {site.phone}
+              </a>
+              —with free parking available on site. We do not use an automated online booking portal.
+            </p>
+            <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted">Address</dt>
+                <dd className="font-medium sm:text-right">{site.hq.line1}, {site.hq.line2}</dd>
               </div>
-              <h3 className="mt-6 text-xl font-bold">{p.name}</h3>
-              <p className="text-sm font-medium text-accent-deep">{p.role}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{p.note}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted">Hours</dt>
+                <dd className="font-medium sm:text-right">{site.hoursShort}</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted">Parking</dt>
+                <dd className="font-medium sm:text-right">Free parking available</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
+            <p className="text-xs font-semibold tracking-[0.16em] text-accent-deep uppercase">Entity clarification</p>
+            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
+              Independent Dibrugarh firm.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted">{site.entityNote}</p>
+            <p className="mt-4 text-sm text-muted">
+              Directory note: {site.hq.altPinNote}. Reach us directly on{" "}
+              <a href={`mailto:${site.email}`} className="font-semibold text-ink underline underline-offset-4">
+                {site.email}
+              </a>
+              .
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* COMMITMENTS */}
@@ -147,8 +176,8 @@ export default function AboutPage() {
           <SectionHeading
             tone="light"
             eyebrow="Our commitments"
-            title={<span id="commitments-heading">Promises we put in writing.</span>}
-            action={<ButtonLink href="/process-quality">How we deliver them</ButtonLink>}
+            title={<span id="commitments-heading">What you can rely on with Griha.</span>}
+            action={<ButtonLink href="/process-quality">How we work</ButtonLink>}
           />
           <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {commitments.map((c) => (
@@ -162,7 +191,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Want to meet the team?" text="Visit our Pune head office, or book a site visit and we will bring the right engineers to you." />
+      <CtaBand
+        title="Want to discuss your plot or interiors?"
+        text="Visit us near ASTC Bus Stand, Chowkidingee, Dibrugarh (free parking available) or message us on WhatsApp at +91 94355 92093."
+      />
     </>
   );
 }

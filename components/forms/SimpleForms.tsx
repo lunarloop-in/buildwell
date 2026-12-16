@@ -22,7 +22,7 @@ export function ContactForm() {
   if (form.state.status === "success") {
     return (
       <SuccessPanel reference={form.state.ref} title="Message received.">
-        <p className="text-sm">We reply to every message within one working day, Monday to Saturday.</p>
+        <p className="text-sm">We reply within studio hours (Mon–Sat 10 AM–6 PM, Sun 12–6 PM). For immediate help, call or WhatsApp +91 94355 92093.</p>
       </SuccessPanel>
     );
   }
@@ -30,8 +30,8 @@ export function ContactForm() {
   return (
     <div className="rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
       <h2 className="text-2xl font-bold">Send us a message</h2>
-      <p className="mt-2 text-muted">For a new project, booking a site visit is the quickest route.</p>
-      <FormFrame label="Contact Buildwell" errors={form.errors} onSubmit={form.onSubmit} onChange={form.onChange} className="mt-8 grid gap-6">
+      <p className="mt-2 text-muted">Prefer a direct chat? Call or WhatsApp +91 94355 92093, or walk into our Chowkidingee studio.</p>
+      <FormFrame label="Contact Griha Design and Construction" errors={form.errors} onSubmit={form.onSubmit} onChange={form.onChange} className="mt-8 grid gap-6">
         <TextField name="name" label="Your name" required autoComplete="name" />
         <TextField name="reach" label="Phone or email" required autoComplete="email" hint="Whichever you prefer us to reply on." />
         <TextAreaField name="message" label="Message" required rows={5} />
@@ -70,9 +70,9 @@ export function VendorForm() {
           <TextField name="years" label="Years in business" inputMode="numeric" />
           <TextField name="gstin" label="GSTIN" placeholder="15 characters" hint="We check the format only." className="sm:col-span-2" />
         </div>
-        <ChoiceField name="cities" label="Cities you can serve" options={CITIES.filter((c) => c !== "Other")} multiple />
+        <ChoiceField name="cities" label="Regions you can serve" options={CITIES.filter((c) => c !== "Other")} multiple />
         <TextAreaField name="message" label="Recent projects or capacity" rows={3} />
-        <ConsentField text="I confirm these details are accurate and agree that Buildwell may contact me about vendor registration." />
+        <ConsentField text="I confirm these details are accurate and agree that Griha Design & Construction may contact me about vendor registration." />
         <FormAlert message={form.message} />
         <SubmitButton pending={form.pending} className="justify-self-start">
           Register as a vendor

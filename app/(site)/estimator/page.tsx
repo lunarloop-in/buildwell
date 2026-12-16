@@ -7,9 +7,9 @@ import { Eyebrow, SectionHeading } from "@/components/ui/Button";
 import { faqs } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Construction Cost Estimator | Cost per Sq Ft in India",
+  title: "Construction & Interior Cost Estimator | Dibrugarh, Assam & NE India",
   description:
-    "Get an indicative construction cost range and timeline for commercial, industrial and residential buildings in Pune, Mumbai, Bengaluru, Hyderabad and Ahmedabad.",
+    "Get an indicative residential, commercial or interior cost range for projects across Dibrugarh, Assam, Arunachal Pradesh and Nagaland.",
 };
 
 export default function EstimatorPage() {
@@ -34,7 +34,7 @@ export default function EstimatorPage() {
         <Faq items={faqs.slice(0, 3)} />
       </section>
 
-      <CtaBand title="Ready for a real number?" text="A free site visit turns this range into a costed BOQ, with every assumption written down." />
+      <CtaBand title="Ready for a grounded cost estimate?" text="Walk into our Chowkidingee studio (free parking) or call +91 94355 92093 to arrange soil testing, architectural layouts and a tailored BOQ." />
     </>
   );
 }

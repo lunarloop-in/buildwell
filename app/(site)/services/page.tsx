@@ -12,9 +12,9 @@ import { processSteps, services } from "@/content/company";
 import { sectors } from "@/content/sectors";
 
 export const metadata: Metadata = {
-  title: "Construction Services | Commercial, Industrial and Residential",
+  title: "Services | Architecture, 3D Visualization, Interiors & Construction",
   description:
-    "General contracting, design and build, turnkey delivery and project management for commercial, industrial and residential buildings in Pune, Mumbai, Bengaluru, Hyderabad and Ahmedabad.",
+    "Architectural layouts, structural & municipal permission drawings, cost estimation, soil testing, 3D exterior elevations, virtual walkthroughs, interiors and construction in Dibrugarh across Assam, Arunachal Pradesh and Nagaland.",
 };
 
 export default function ServicesPage() {
@@ -22,23 +22,23 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Everything it takes to put up a building."
-        intro="Choose a single contract for design and construction, or bring us in for one part of the job. Either way, the same team, systems and standards apply."
+        title="Architecture, 3D design and turnkey execution."
+        intro="From soil testing, layouts and municipal permission drawings to 3D walkthroughs, interiors and complete construction across Assam, Arunachal Pradesh and Nagaland."
         image="/images/site-frame.jpg"
         imageAlt="Steel and concrete frame of a building under construction"
         crumbs={[{ label: "Services" }]}
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/book-a-visit">Book a site visit</ButtonLink>
-          <ButtonLink href="/book-a-visit?tab=quote" variant="outline">
-            Request a quote
+          <ButtonLink href="/contact">Visit or call studio</ButtonLink>
+          <ButtonLink href="/estimator" variant="outline">
+            Cost estimator
           </ButtonLink>
         </div>
       </PageHero>
 
       {/* SECTORS */}
       <section className="container-bw py-20 sm:py-28" aria-labelledby="sectors-heading">
-        <SectionHeading eyebrow="Sectors" title={<span id="sectors-heading">Three sectors, each with its own specialist team.</span>} />
+        <SectionHeading eyebrow="Project areas" title={<span id="sectors-heading">Residential, commercial and 3D interior execution.</span>} />
         <div className="mt-12 space-y-4">
           {sectors.map((s, i) => (
             <RevealGroup key={s.slug}>
@@ -87,8 +87,8 @@ export default function ServicesPage() {
         <div className="container-bw">
           <SectionHeading
             eyebrow="Capabilities"
-            title={<span id="capabilities-heading">Eight ways to work with us.</span>}
-            intro="Pick the engagement that fits your project. Many clients start with one and move to another for their next building."
+            title={<span id="capabilities-heading">Eight core capabilities under one roof.</span>}
+            intro="Engage us end-to-end from concept to completion, or for individual architectural, pre-construction, 3D or interior services."
           />
           <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
@@ -111,7 +111,7 @@ export default function ServicesPage() {
       <section className="container-bw py-20 sm:py-28" aria-labelledby="process-heading">
         <SectionHeading
           eyebrow="How it starts"
-          title={<span id="process-heading">The first three steps take about two weeks.</span>}
+          title={<span id="process-heading">From first consultation to 3D clarity.</span>}
           action={<ButtonLink href="/process-quality" variant="dark">See the full process</ButtonLink>}
         />
         <RevealGroup className="mt-12 grid gap-4 md:grid-cols-3">

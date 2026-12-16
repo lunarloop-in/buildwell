@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms of use for the Buildwell website, including the cost estimator disclaimer.",
+  description: "Terms of use for the Griha Design & Construction website, including the cost estimator disclaimer.",
 };
 
 export default function TermsPage() {
@@ -16,11 +16,10 @@ export default function TermsPage() {
       intro="By using this website you agree to these terms. Please read them, especially the section on our cost estimator."
       sections={[
         {
-          heading: "Demo notice",
+          heading: "Practice note",
           body: (
             <p>
-              This website is a demonstration. {site.name}, its projects, people, clients and figures are fictional
-              and shown for illustration only.
+              {site.legalName} is based at ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam. {site.entityNote}
             </p>
           ),
         },

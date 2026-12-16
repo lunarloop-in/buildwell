@@ -5,8 +5,8 @@ import { site } from "@/content/site";
 
 /** The closing call to action shared by every page. */
 export function CtaBand({
-  title = "Have a site and a date in mind?",
-  text = "Book a site visit and one of our project engineers will walk the plot with you, at no cost, within three working days.",
+  title = "Planning a residential or commercial project?",
+  text = "Walk into our Chowkidingee studio in Dibrugarh (free parking available) or message us on WhatsApp to schedule an onsite consultation across Assam, Arunachal Pradesh or Nagaland.",
 }: {
   title?: string;
   text?: string;
@@ -33,14 +33,14 @@ export function CtaBand({
               <p className="mt-5 max-w-xl text-lg text-white/70">{text}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-              <ButtonLink href="/book-a-visit" size="lg">
-                Book a site visit
+              <ButtonLink href="/contact" size="lg">
+                Visit or contact studio
               </ButtonLink>
               <ButtonLink href="/estimator" variant="light" size="lg">
                 Estimate your cost
               </ButtonLink>
-              <a href={site.phoneHref} className="tap text-sm text-white/60 hover:text-white lg:mt-2">
-                or call {site.phone}
+              <a href={site.phoneHref} className="tap text-sm text-white/70 hover:text-white lg:mt-2">
+                Call / WhatsApp {site.phone}
               </a>
             </div>
           </div>

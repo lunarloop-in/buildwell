@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Buildwell design tokens.
+  Griha Design & Construction design tokens.
   Quiet architectural palette: white and mist neutrals, charcoal ink, and a muted sage accent
   taken from natural landscape tones. accent is light (dark text sits on it, and it reads on dark
   panels); accent-deep is the moss shade for text and icons on light backgrounds.
@@ -48,11 +48,6 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   ::selection {
@@ -191,8 +186,8 @@
   }
   body {
     background: white;
-    print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .print-break {
     break-before: page;

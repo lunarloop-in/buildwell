@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[sector]
   const sector = getSector(slug);
   if (!sector) return {};
   return {
-    title: `${sector.title} Construction Company in Pune, Mumbai and Bengaluru`,
+    title: `${sector.title} Architecture, Interiors & Construction | Dibrugarh`,
     description: sector.intro,
     openGraph: { images: [sector.image] },
   };
@@ -42,14 +42,14 @@ export default async function SectorPage({ params }: PageProps<"/services/[secto
   return (
     <>
       <PageHero
-        eyebrow={`${sector.title} construction`}
+        eyebrow={sector.title}
         title={sector.headline}
         image={sector.image}
         imageAlt={sector.imageAlt}
         crumbs={[{ label: "Services", href: "/services" }, { label: sector.title }]}
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={`/book-a-visit?sector=${sector.slug}`}>Book a site visit</ButtonLink>
+          <ButtonLink href={`/book-a-visit?sector=${sector.slug}`}>Schedule consultation</ButtonLink>
           <ButtonLink href={`/estimator?sector=${sector.slug}`} variant="outline">
             Estimate the cost
           </ButtonLink>
@@ -57,16 +57,19 @@ export default async function SectorPage({ params }: PageProps<"/services/[secto
       </PageHero>
 
       {/* OVERVIEW + FACTS */}
-      <section className="container-bw py-20 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <section className="container-bw py-14 sm:py-28">
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <Reveal>
-            <p className="font-display text-2xl leading-snug font-semibold sm:text-3xl">{sector.intro}</p>
+            <p className="font-display text-xl leading-snug font-semibold sm:text-3xl">{sector.intro}</p>
           </Reveal>
-          <RevealGroup className="grid grid-cols-3 gap-3 self-end lg:grid-cols-1">
+          <RevealGroup className="grid grid-cols-1 gap-3 self-end sm:grid-cols-3 lg:grid-cols-1">
             {sector.facts.map((f) => (
-              <RevealItem key={f.label} className="rounded-[var(--radius-card)] bg-white p-5 lg:flex lg:items-baseline lg:justify-between lg:p-6">
-                <p className="font-display text-3xl font-extrabold sm:text-4xl">{f.value}</p>
-                <p className="mt-1 text-sm text-muted">{f.label}</p>
+              <RevealItem
+                key={f.label}
+                className="flex items-baseline justify-between gap-4 rounded-[var(--radius-card)] bg-white p-5 sm:block lg:flex lg:items-baseline lg:justify-between lg:p-6"
+              >
+                <p className="font-display text-2xl font-extrabold sm:text-4xl">{f.value}</p>
+                <p className="text-right text-sm text-muted sm:mt-1 sm:text-left lg:mt-0 lg:text-right">{f.label}</p>
               </RevealItem>
             ))}
           </RevealGroup>

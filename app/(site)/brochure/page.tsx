@@ -3,15 +3,15 @@ import Image from "next/image";
 import { BrochureGate } from "@/components/forms/SimpleForms";
 import { Logo } from "@/components/ui/Logo";
 import { Eyebrow } from "@/components/ui/Button";
-import { commitments, leadership, services } from "@/content/company";
+import { commitments, disciplines, services } from "@/content/company";
 import { projects } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 import { CONTENT_YEAR, offices, site, stats } from "@/content/site";
 import { formatSqft } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Company Profile",
-  description: "Download the Buildwell company profile: capabilities, sectors, selected projects and commitments.",
+  title: "Studio Profile",
+  description: "View or print the Griha Design & Construction studio profile: services, sectors, sample projects and Dibrugarh visiting details.",
 };
 
 export default function BrochurePage() {
@@ -19,11 +19,11 @@ export default function BrochurePage() {
     <>
       <section className="no-print container-bw pt-28 sm:pt-32">
         <div className="animate-rise max-w-3xl">
-          <Eyebrow>Company profile</Eyebrow>
-          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold sm:text-6xl">The Buildwell profile, ready to share.</h1>
+          <Eyebrow>Studio profile</Eyebrow>
+          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold sm:text-6xl">The Griha profile, ready to share.</h1>
           <p className="mt-5 text-lg text-muted">
-            Capabilities, sectors, selected projects and our commitments, formatted to print or save as a PDF for your
-            team.
+            Architecture, 3D visualization, interiors and execution capabilities across Assam, Arunachal Pradesh and
+            Nagaland—formatted to print or save as a PDF.
           </p>
         </div>
       </section>
@@ -141,17 +141,15 @@ function Profile() {
             </div>
           </section>
 
-          {/* LEADERSHIP */}
+          {/* DISCIPLINES */}
           <section className="print-avoid">
-            <h2 className="text-3xl font-bold">Leadership</h2>
+            <h2 className="text-3xl font-bold">Core disciplines</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {leadership.map((l) => (
-                <div key={l.name} className="flex gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink font-display font-bold text-white">{l.initials}</span>
-                  <div>
-                    <p className="font-bold">{l.name}</p>
-                    <p className="text-sm text-muted">{l.role}</p>
-                  </div>
+              {disciplines.map((d) => (
+                <div key={d.title} className="rounded-2xl bg-canvas p-5">
+                  <p className="font-display text-xs font-bold text-accent-deep">{d.number}</p>
+                  <p className="mt-1 font-bold">{d.title}</p>
+                  <p className="mt-1 text-sm text-muted">{d.text}</p>
                 </div>
               ))}
             </div>
@@ -159,10 +157,10 @@ function Profile() {
 
           {/* CONTACT */}
           <section className="print-avoid rounded-2xl bg-ink p-8 text-white">
-            <h2 className="text-3xl font-bold">Start a conversation</h2>
+            <h2 className="text-3xl font-bold">Visit or contact our studio</h2>
             <div className="mt-6 grid gap-6 text-sm sm:grid-cols-3">
               <div>
-                <p className="text-white/60">Head office</p>
+                <p className="text-white/60">Studio address</p>
                 <p className="mt-1">
                   {site.hq.line1}
                   <br />
@@ -170,7 +168,7 @@ function Profile() {
                 </p>
               </div>
               <div>
-                <p className="text-white/60">Phone and email</p>
+                <p className="text-white/60">Phone / WhatsApp &amp; email</p>
                 <p className="mt-1">
                   {site.phone}
                   <br />
@@ -178,16 +176,13 @@ function Profile() {
                 </p>
               </div>
               <div>
-                <p className="text-white/60">Offices</p>
+                <p className="text-white/60">Service coverage</p>
                 <p className="mt-1">{offices.map((o) => o.city).join(" · ")}</p>
               </div>
             </div>
           </section>
 
-          <p className="text-xs text-muted">
-            Demo content: Buildwell is a fictional company created to demonstrate this website. Names, figures and
-            projects are illustrative.
-          </p>
+          <p className="text-xs text-muted">{site.entityNote}</p>
         </div>
       </div>
     </article>

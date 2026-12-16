@@ -10,157 +10,158 @@ import { StatsBand } from "@/components/sections/StatsBand";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/layout/CtaBand";
+import { ProcessStepsGrid } from "@/components/sections/ProcessStepsGrid";
 import { sectors } from "@/content/sectors";
 import { featuredProjects } from "@/content/projects";
 import { commitments, processSteps, reasons } from "@/content/company";
-import { offices, site, yearsInBusiness } from "@/content/site";
+import { site } from "@/content/site";
 import { estimate, formatRupees } from "@/lib/estimator";
 
-const heroFacts = [
-  { value: yearsInBusiness, suffix: "+", label: "Years building" },
-  { value: offices.length, suffix: "", label: "Cities with offices" },
-  { value: 96, suffix: "%", label: "Handed over on time" },
+const heroFacts: { value: number; decimals?: number; suffix: string; label: string }[] = [
+  { value: 4.6, decimals: 1, suffix: "★", label: "Google rating (11 reviews)" },
+  { value: 3, suffix: "", label: "States served (NE India)" },
+  { value: 7, suffix: " days", label: "Open weekly · Free parking" },
 ];
 
-const sample = estimate({ sector: "commercial", areaSqft: 120000, spec: "premium", city: "Pune" });
+const sample = estimate({ sector: "residential", areaSqft: 2500, spec: "premium", city: "Dibrugarh" });
 
 export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "GeneralContractor",
+    "@type": "LocalBusiness",
     name: site.legalName,
     description: site.description,
     url: site.url,
     telephone: site.phone,
     email: site.email,
-    foundingDate: String(site.founded),
     address: {
       "@type": "PostalAddress",
       streetAddress: site.hq.line1,
-      addressLocality: "Pune",
-      addressRegion: "Maharashtra",
-      postalCode: "411045",
+      addressLocality: "Dibrugarh",
+      addressRegion: "Assam",
+      postalCode: "786001",
       addressCountry: "IN",
     },
-    areaServed: offices.map((o) => o.city),
+    areaServed: ["Assam", "Arunachal Pradesh", "Nagaland"],
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO: white page, stepped accent blocks, and a black-and-white crane photo multiplied onto them,
-          so its pale sky drops out and the crane reads as a cut-out. Text sits to the right. */}
-      <section className="relative isolate overflow-hidden bg-white pt-[76px]">
-        <div className="container-bw relative lg:flex lg:min-h-[min(calc(100dvh-76px),820px)] lg:items-start lg:justify-end">
-          <div className="animate-rise relative z-10 pt-10 pb-8 sm:pt-14 lg:max-w-[34rem] lg:pt-[9vh] xl:max-w-[40rem] lg:pb-0 lg:text-right">
-            <h1 className="text-[clamp(2.4rem,1.6rem+3.6vw,4.1rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink">
-              We build what businesses <span className="text-accent-deep">grow</span> into.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl lg:ml-auto">
-              Offices, factories and homes across five Indian cities, delivered by one accountable team, on a
-              programme you can see.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 lg:justify-end">
-              <Link
-                href="/book-a-visit"
-                className="group inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-hover"
-              >
-                Book a site visit
-                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/projects"
-                className="group inline-flex items-center gap-2 rounded-lg border border-accent-deep/40 bg-white px-6 py-3.5 font-semibold text-accent-deep transition-colors hover:border-accent-deep hover:bg-accent-soft"
-              >
-                View our projects
-                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {/* Key facts, the same width as the paragraph above so both edges line up. Numbers count up on load. */}
-            <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-line lg:mt-14 lg:ml-auto">
-              {heroFacts.map((f, i) => (
-                <div
-                  key={f.label}
-                  style={{ animationDelay: `${250 + i * 120}ms` }}
-                  className={`animate-rise flex flex-col-reverse justify-end gap-1.5 pt-6 ${i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4 sm:pr-6"} ${i === 1 ? "pr-4 sm:pr-6" : ""}`}
-                >
-                  <dt className="text-sm leading-snug text-muted sm:text-base">{f.label}</dt>
-                  <dd className="font-display text-4xl leading-none font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
-                    <Counter value={f.value} />
-                    <span className="text-accent-deep">{f.suffix}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
+      {/* HERO: full-width panoramic bridge & crane photography with bright morning mist behind the right-column typography. */}
+      <section className="relative isolate flex flex-col overflow-hidden bg-white pt-[76px] lg:block">
+        {/* Background image (stacks below headline on mobile, full-bleed backdrop on desktop). */}
+        <div
+          className="relative order-2 mt-1 h-[250px] w-full overflow-hidden sm:h-[380px] lg:absolute lg:inset-0 lg:mt-[76px] lg:h-auto"
+          aria-hidden="true"
+        >
+          <Image
+            src="/images/hero-bridge.jpg"
+            alt=""
+            fill
+            preload
+            quality={92}
+            sizes="100vw"
+            className="animate-slow-zoom object-cover object-[22%_center] lg:object-left"
+          />
+          {/* Soft mist scrim for crisp text legibility on the right half and smooth top edge on mobile. */}
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-white via-transparent to-transparent lg:hidden" />
+          <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-linear-to-r lg:from-transparent lg:from-35% lg:via-white/75 lg:via-54% lg:to-white/95" />
         </div>
 
-        {/* Graphic: below the text on phones, behind it on the left from lg up. */}
-        <div className="relative -mt-4 h-[340px] sm:h-[440px] lg:absolute lg:inset-y-0 lg:left-0 lg:mt-[76px] lg:h-auto lg:w-[52%] xl:w-[58%]" aria-hidden="true">
-          {/* Stepped accent blocks with an angled corner and a white notch, as in an architectural print. */}
-          <div className="absolute bottom-0 left-0 h-[70%] w-[86%] bg-accent [clip-path:polygon(0_0,70%_0,100%_30%,100%_100%,0_100%)] lg:h-[72%] lg:w-[78%]" />
-          <div className="absolute bottom-[16%] left-0 h-[20%] w-[46%] bg-white lg:w-[40%]" />
-          {/* Below lg the photo is wider than the screen and shifted left, so the cranes fill the frame
-              rather than the dark building on the photo's left edge. */}
-          <div className="absolute inset-y-0 right-0 -left-[45%] sm:-left-[30%] lg:left-0">
-            <Image
-              src="/images/site-silhouette.jpg"
-              alt=""
-              fill
-              preload
-              sizes="(min-width: 1024px) 58vw, 140vw"
-              className="photo-cutout animate-rise object-cover object-[80%_center] [mask-image:linear-gradient(to_bottom,transparent,#000_14%)] lg:[mask-image:linear-gradient(to_right,#000_62%,transparent_96%),linear-gradient(to_bottom,transparent_8%,#000_26%)] lg:[mask-composite:intersect]"
-            />
+        <div className="container-bw relative z-10 order-1">
+          <div className="grid lg:min-h-[min(calc(100dvh-76px),780px)] lg:grid-cols-2 lg:items-center">
+            <div className="animate-rise py-8 sm:py-12 lg:col-start-2 lg:py-16 lg:pl-10 xl:pl-14">
+              <h1 className="text-[clamp(2.15rem,1.45rem+3.2vw,3.95rem)] leading-[1.04] font-extrabold tracking-[-0.03em] text-ink">
+                Architecture, interiors and <span className="text-accent-deep">reliable</span> execution.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:mt-6 sm:text-xl">
+                Based in Dibrugarh, Assam—handling residential and commercial projects across Assam, Arunachal Pradesh
+                and Nagaland from initial concept to final construction.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+                <Link
+                  href="/book-a-visit"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-hover sm:w-auto"
+                >
+                  Schedule consultation
+                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/projects"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-accent-deep/40 bg-white px-6 py-3.5 font-semibold text-accent-deep transition-colors hover:border-accent-deep hover:bg-accent-soft sm:w-auto"
+                >
+                  View our projects
+                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              {/* Key facts: compact 3-col spacing on narrow phones so numbers never wrap. */}
+              <dl className="mt-9 grid max-w-xl grid-cols-3 border-t border-line lg:mt-14">
+                {heroFacts.map((f, i) => (
+                  <div
+                    key={f.label}
+                    style={{ animationDelay: `${250 + i * 120}ms` }}
+                    className={`animate-rise flex flex-col-reverse justify-end gap-1 pt-5 sm:gap-1.5 sm:pt-6 ${i > 0 ? "border-l border-line pl-3 sm:pl-6" : "pr-2.5 sm:pr-6"} ${i === 1 ? "pr-2.5 sm:pr-6" : ""}`}
+                  >
+                    <dt className="text-xs leading-snug text-muted sm:text-base">{f.label}</dt>
+                    <dd className="font-display text-[1.7rem] leading-none font-extrabold tracking-tight whitespace-nowrap text-ink sm:text-5xl lg:text-[3.25rem]">
+                      <Counter value={f.value} decimals={f.decimals} />
+                      <span className="text-accent-deep">{f.suffix}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
       {/* INTRO */}
-      <section className="container-bw py-20 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <section className="container-bw py-14 sm:py-28">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <Eyebrow>Who we are</Eyebrow>
-            <h2 className="mt-6 text-[2.1rem] leading-[1.08] font-bold sm:text-5xl">
-              {yearsInBusiness} years of building on the date we promised.
+            <h2 className="mt-5 text-[1.9rem] leading-[1.08] font-bold sm:mt-6 sm:text-5xl">
+              From initial concept through final execution.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
-              Buildwell started in Pune in {site.founded} as a civil contractor with one site and eighteen people.
-              Today, more than 700 engineers and site staff deliver commercial, industrial and residential projects
-              for developers and businesses who need certainty: a fixed scope, a published programme and costs they
-              can trace.
+            <p className="mt-5 text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
+              Griha Design &amp; Construction is a full-service architecture, interior design and construction firm based
+              at Chowkidingee, Dibrugarh. We handle residential and commercial projects across Assam, Arunachal Pradesh
+              and Nagaland—combining layouts, structural drawings, soil testing, 3D visualization and turnkey site execution.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {["General contracting", "Design and build", "Turnkey delivery", "Project management"].map((s) => (
+            <ul className="mt-7 grid gap-3 sm:mt-8 sm:grid-cols-2">
+              {["Architecture & Engineering", "Cost Estimation & Soil Testing", "3D Elevations & Walkthroughs", "Interiors & Execution"].map((s) => (
                 <li key={s} className="flex items-center gap-3 font-medium">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-accent-soft">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft">
                     <Check className="h-3.5 w-3.5 text-accent-deep" aria-hidden="true" />
                   </span>
                   {s}
                 </li>
               ))}
             </ul>
-            <div className="mt-10">
+            <div className="mt-8 sm:mt-10">
               <ButtonLink href="/about" variant="dark">
-                More about Buildwell
+                More about Griha
               </ButtonLink>
             </div>
           </Reveal>
-          <div className="grid grid-cols-5 gap-4">
-            <WipeIn className="relative col-span-3 aspect-[3/4] overflow-hidden rounded-[var(--radius-card)]">
-              <Image src="/images/site-deck-team.jpg" alt="Site team inspecting a concrete deck" fill sizes="(min-width: 1024px) 28vw, 60vw" className="object-cover" />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
+            <WipeIn className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] sm:col-span-3 sm:aspect-[3/4]">
+              <Image src="/images/site-deck-team.jpg" alt="Site team inspecting a concrete deck" fill sizes="(min-width: 1024px) 28vw, 100vw" className="object-cover" />
             </WipeIn>
-            <div className="col-span-2 flex flex-col gap-4 pt-12">
+            <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-4 sm:pt-12">
               <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
-                <Image src="/images/team-drafting.jpg" alt="Engineer marking up drawings" fill sizes="(min-width: 1024px) 18vw, 40vw" className="object-cover" />
+                <Image src="/images/team-drafting.jpg" alt="Architect marking up structural drawings" fill sizes="(min-width: 1024px) 18vw, 50vw" className="object-cover" />
               </WipeIn>
-              <div className="rounded-[var(--radius-card)] bg-ink p-5 text-white">
-                <p className="font-display text-4xl font-extrabold">
-                  96<span className="text-accent">%</span>
+              <div className="flex flex-col justify-between rounded-[var(--radius-card)] bg-ink p-4 text-white sm:p-5">
+                <p className="font-display text-3xl font-extrabold sm:text-4xl">
+                  4.6<span className="text-accent">★</span>
                 </p>
-                <p className="mt-1 text-sm text-white/65">of projects handed over on or before the contract date</p>
+                <p className="mt-2 text-xs leading-snug text-white/70 sm:mt-1 sm:text-sm sm:text-white/65">
+                  Google rating across 11 reviews, noting reliable execution
+                </p>
               </div>
             </div>
           </div>
@@ -168,19 +169,19 @@ export default function HomePage() {
       </section>
 
       {/* SECTORS */}
-      <section className="container-bw pb-20 sm:pb-28" aria-labelledby="sectors-heading">
+      <section className="container-bw pb-14 sm:pb-28" aria-labelledby="sectors-heading">
         <SectionHeading
-          eyebrow="What we build"
-          title={<span id="sectors-heading">Three sectors. One standard of delivery.</span>}
-          intro="Whatever the building, the same planning, reporting and quality systems run every Buildwell site."
+          eyebrow="What we do"
+          title={<span id="sectors-heading">Residential, commercial and 3D interiors.</span>}
+          intro="From Dibrugarh across Assam, Arunachal Pradesh and Nagaland—one studio for architectural design, 3D visuals and construction."
           action={<ButtonLink href="/services" variant="outline">All services</ButtonLink>}
         />
-        <RevealGroup className="mt-12 grid gap-4 md:grid-cols-3">
+        <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3">
           {sectors.map((s, i) => (
             <RevealItem key={s.slug}>
               <Link
                 href={`/services/${s.slug}`}
-                className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-white"
+                className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-ink p-6 text-white sm:aspect-[4/5] sm:p-7"
               >
                 <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/30 to-transparent" aria-hidden="true" />
@@ -201,13 +202,13 @@ export default function HomePage() {
       <StatsBand />
 
       {/* FEATURED PROJECTS */}
-      <section className="container-bw py-20 sm:py-28" aria-labelledby="projects-heading">
+      <section className="container-bw py-14 sm:py-28" aria-labelledby="projects-heading">
         <SectionHeading
           eyebrow="Selected work"
           title={<span id="projects-heading">Recent projects, delivered and in progress.</span>}
           action={<ButtonLink href="/projects" variant="dark">View all projects</ButtonLink>}
         />
-        <RevealGroup className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((p) => (
             <RevealItem key={p.slug}>
               <ProjectCard project={p} />
@@ -216,25 +217,25 @@ export default function HomePage() {
         </RevealGroup>
       </section>
 
-      {/* WHY BUILDWELL */}
-      <section className="bg-white py-20 sm:py-28" aria-labelledby="why-heading">
-        <div className="container-bw grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div className="relative min-h-[26rem] overflow-hidden rounded-[var(--radius-panel)] lg:min-h-full">
+      {/* WHY GRIHA */}
+      <section className="bg-white py-14 sm:py-28" aria-labelledby="why-heading">
+        <div className="container-bw grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div className="relative min-h-[20rem] overflow-hidden rounded-[var(--radius-panel)] sm:min-h-[26rem] lg:min-h-full">
             <Parallax className="absolute inset-0">
               <div className="relative h-full w-full">
                 <Image src="/images/site-rebar-grid.jpg" alt="Engineer walking across a reinforcement grid" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               </div>
             </Parallax>
-            <div className="absolute bottom-5 left-5 right-5 rounded-[var(--radius-card)] bg-white/90 p-5 backdrop-blur sm:right-auto sm:max-w-xs">
-              <p className="font-display text-3xl font-extrabold">1 project director</p>
-              <p className="mt-1 text-sm text-muted">Your single point of contact from the first site visit to the final handover.</p>
+            <div className="absolute right-4 bottom-4 left-4 rounded-[var(--radius-card)] bg-white/90 p-4 backdrop-blur sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-xs sm:p-5">
+              <p className="font-display text-2xl font-extrabold sm:text-3xl">Onsite consultations</p>
+              <p className="mt-1 text-xs text-muted sm:text-sm">Walk in at ASTC Bus Stand, Chowkidingee (free parking) or call +91 94355 92093.</p>
             </div>
           </div>
           <div>
             <SectionHeading
-              eyebrow="Why Buildwell"
-              title={<span id="why-heading">Certainty is the thing we actually build.</span>}
-              intro="Delays and cost overruns rarely start on site. They start with vague scopes and silent programmes. We fix that on day one."
+              eyebrow="Why Griha"
+              title={<span id="why-heading">Design, 3D clarity and reliable execution.</span>}
+              intro="Avoid handoff gaps between architects, visualizers and contractors. We align layouts, soil testing, 3D views and construction under one studio."
             />
             <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2">
               {reasons.map((r) => (
@@ -252,67 +253,56 @@ export default function HomePage() {
       </section>
 
       {/* PROCESS */}
-      <section className="container-bw py-20 sm:py-28" aria-labelledby="process-heading">
+      <section className="container-bw py-14 sm:py-28" aria-labelledby="process-heading">
         <SectionHeading
           eyebrow="How we work"
           title={<span id="process-heading">From first call to handover, in eight clear steps.</span>}
           action={<ButtonLink href="/process-quality" variant="outline">Process and quality</ButtonLink>}
         />
-        <RevealGroup className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((step, i) => (
-            <RevealItem key={step.title} className="group bg-canvas p-7 transition-colors duration-300 hover:bg-white">
-              <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-accent-deep">Step {String(i + 1).padStart(2, "0")}</span>
-                <span className="text-xs text-muted">{step.duration}</span>
-              </div>
-              <h3 className="mt-8 text-xl font-bold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <ProcessStepsGrid steps={processSteps} />
       </section>
 
       {/* ESTIMATOR TEASER */}
-      <section className="container-bw pb-20 sm:pb-28">
+      <section className="container-bw pb-14 sm:pb-28">
         <Reveal>
           <div className="grid overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white lg:grid-cols-2">
-            <div className="p-8 sm:p-12 lg:p-16">
+            <div className="p-6 sm:p-12 lg:p-16">
               <Eyebrow tone="light">Cost estimator</Eyebrow>
-              <h2 className="mt-6 text-[2.1rem] leading-[1.08] font-bold sm:text-5xl">What will your building cost?</h2>
-              <p className="mt-5 max-w-md text-lg text-white/70">
-                Choose the type, size and city. Get an indicative ₹ range and timeline in under a minute, then take it
-                straight into a site-visit booking.
+              <h2 className="mt-5 text-[1.9rem] leading-[1.08] font-bold sm:mt-6 sm:text-5xl">What will your building cost?</h2>
+              <p className="mt-4 max-w-md text-base text-white/70 sm:mt-5 sm:text-lg">
+                Choose the project type, size and location. Get an indicative ₹ range and timeline in under a minute,
+                then share it directly for a consultation.
               </p>
-              <div className="mt-9">
+              <div className="mt-7 sm:mt-9">
                 <ButtonLink href="/estimator" size="lg">
                   Try the estimator
                 </ButtonLink>
               </div>
             </div>
-            <div className="blueprint-grid relative flex items-center p-8 sm:p-12 lg:p-16">
-              <div className="w-full rounded-[var(--radius-card)] bg-white p-6 text-ink shadow-2xl sm:p-8">
+            <div className="blueprint-grid relative flex items-center p-5 sm:p-12 lg:p-16">
+              <div className="w-full rounded-[var(--radius-card)] bg-white p-5 text-ink shadow-2xl sm:p-8">
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent">
                     <Calculator className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <p className="font-semibold">Sample estimate</p>
                 </div>
-                <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
+                <dl className="mt-5 grid grid-cols-2 gap-2.5 text-xs sm:mt-6 sm:gap-4 sm:text-sm">
                   {[
-                    ["Building", "Office, premium"],
-                    ["City", "Pune"],
-                    ["Built-up area", "1,20,000 sq ft"],
+                    ["Project", "Home, premium"],
+                    ["Location", "Dibrugarh, Assam"],
+                    ["Built-up area", "2,500 sq ft"],
                     ["Timeline", `About ${sample.months} months`],
                   ].map(([k, v]) => (
-                    <div key={k} className="rounded-2xl bg-canvas p-4">
+                    <div key={k} className="rounded-2xl bg-canvas p-3.5 sm:p-4">
                       <dt className="text-muted">{k}</dt>
                       <dd className="mt-1 font-semibold">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-4 rounded-2xl bg-accent-soft p-5">
-                  <p className="text-sm text-ink-soft">Indicative cost</p>
-                  <p className="font-display text-3xl font-extrabold">
+                <div className="mt-3 rounded-2xl bg-accent-soft p-4 sm:mt-4 sm:p-5">
+                  <p className="text-xs text-ink-soft sm:text-sm">Indicative cost</p>
+                  <p className="font-display text-2xl font-extrabold sm:text-3xl">
                     {formatRupees(sample.totalMin)} – {formatRupees(sample.totalMax)}
                   </p>
                 </div>
@@ -323,9 +313,9 @@ export default function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="container-bw pb-20 sm:pb-28" aria-labelledby="testimonials-heading">
+      <section className="container-bw pb-14 sm:pb-28" aria-labelledby="testimonials-heading">
         <SectionHeading eyebrow="Client voices" title={<span id="testimonials-heading">Judged by the people who hired us.</span>} />
-        <Reveal className="mt-12">
+        <Reveal className="mt-10 sm:mt-12">
           <Testimonials />
         </Reveal>
       </section>

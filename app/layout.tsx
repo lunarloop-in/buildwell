@@ -16,23 +16,23 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-// The demo stays out of search engines unless SITE_NOINDEX is set to "false".
+// Set SITE_NOINDEX=false in production when indexing is desired.
 const noindex = process.env.SITE_NOINDEX !== "false";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Buildwell | Commercial and Industrial Construction Company in Pune",
-    template: "%s | Buildwell",
+    default: "Griha Design & Construction | Architecture, Interiors & Construction in Dibrugarh, Assam",
+    template: "%s | Griha Design & Construction",
   },
   description: site.description,
-  applicationName: site.name,
+  applicationName: site.legalName,
   robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: {
     type: "website",
-    siteName: site.name,
+    siteName: site.legalName,
     locale: "en_IN",
-    images: [{ url: "/images/hero-towers.jpg", width: 1800, height: 1200, alt: "Towers under construction with cranes" }],
+    images: [{ url: "/images/hero-bridge.jpg", width: 2688, height: 1512, alt: "Griha Design & Construction" }],
   },
 };
 

@@ -210,7 +210,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </RevealGroup>
       </section>
 
-      <CtaBand title="Building something similar?" text="Tell us about your site and timeline. We will bring the engineers who built this project to your first meeting." />
+      <CtaBand title="Planning something similar?" text="Visit our Chowkidingee studio in Dibrugarh or call/WhatsApp +91 94355 92093 to discuss your plot, 3D views and budget." />
     </>
   );
 }
