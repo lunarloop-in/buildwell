@@ -1,5 +1,4 @@
-// DEMO CONTENT
-export type SectorSlug = "commercial" | "industrial" | "residential";
+export type SectorSlug = "residential" | "commercial" | "interiors";
 
 export type Sector = {
   slug: SectorSlug;
@@ -16,114 +15,114 @@ export type Sector = {
 
 export const sectors: Sector[] = [
   {
-    slug: "commercial",
-    title: "Commercial",
-    short: "Office campuses, IT parks, retail and hospitality built to Grade-A standards.",
-    headline: "Workplaces and destinations that open on the date you announced.",
-    intro:
-      "Commercial work is where most of our experience sits. We build office towers, technology campuses, retail and mixed-use blocks and hotels, coordinating façades, services and fit-out so tenants can move in on a fixed date.",
-    image: "/images/office-tower.jpg",
-    imageAlt: "Glass office tower seen from below against a clear sky",
-    builds: [
-      "Grade-A office towers",
-      "IT and technology parks",
-      "Retail and mixed-use blocks",
-      "Hotels and serviced apartments",
-      "Corporate headquarters",
-      "Multi-level car parks",
-    ],
-    capabilities: [
-      {
-        title: "Façade and envelope",
-        text: "Unitised glazing, ACP and stone cladding planned against the structure programme, not after it.",
-      },
-      {
-        title: "Tenant-ready handover",
-        text: "Warm-shell or fully fitted floors, with MEP commissioned and documented floor by floor.",
-      },
-      {
-        title: "Phased occupancy",
-        text: "We sequence towers and wings so early floors can be leased while the rest are completed.",
-      },
-    ],
-    facts: [
-      { value: "110+", label: "Commercial projects" },
-      { value: "11M", label: "Sq ft delivered" },
-      { value: "24", label: "Months, typical tower" },
-    ],
-  },
-  {
-    slug: "industrial",
-    title: "Industrial",
-    short: "Factories, warehouses and logistics parks engineered for heavy loads and fast starts.",
-    headline: "Plants and warehouses designed around your production date.",
-    intro:
-      "We deliver greenfield factories, pre-engineered warehouses and expansions inside running plants. Our industrial teams work to the tolerances your machinery needs and the shutdown windows your operations allow.",
-    image: "/images/industrial-factory.jpg",
-    imageAlt: "Large modern industrial building with a roller shutter door",
-    builds: [
-      "Manufacturing plants",
-      "Pre-engineered warehouses",
-      "Logistics and fulfilment parks",
-      "Cold storage facilities",
-      "Plant expansions in running facilities",
-      "Utility and process buildings",
-    ],
-    capabilities: [
-      {
-        title: "PEB and structural steel",
-        text: "Long-span steel structures fabricated off-site and erected in weeks, not months.",
-      },
-      {
-        title: "Heavy-duty flooring",
-        text: "Laser-screeded, FM2-grade floors for racking, forklifts and precision machinery.",
-      },
-      {
-        title: "Brownfield execution",
-        text: "Work planned around live production, restricted zones and shutdown windows.",
-      },
-    ],
-    facts: [
-      { value: "60+", label: "Industrial projects" },
-      { value: "7M", label: "Sq ft delivered" },
-      { value: "9", label: "Months, typical warehouse" },
-    ],
-  },
-  {
     slug: "residential",
     title: "Residential",
-    short: "Apartment towers and gated communities built with the care of a home.",
-    headline: "Homes built to a standard buyers can see and developers can sell.",
+    short: "Custom homes, duplexes and residential buildings designed and built from concept to execution.",
+    headline: "Homes designed around your plot, climate and daily life.",
     intro:
-      "For developers, we build high-rise apartment towers, townships and premium villas. Every tower follows the same quality plan, so the 20th floor is finished as carefully as the show flat.",
+      "We handle residential projects across Dibrugarh, Assam, Arunachal Pradesh and Nagaland—starting from soil testing, architectural layouts and municipal permission drawings through 3D exterior elevations, interiors and complete construction.",
     image: "/images/residential-green.jpg",
-    imageAlt: "Modern apartment tower with planted balconies",
+    imageAlt: "Modern residential building with planted balconies and warm façade",
     builds: [
-      "High-rise apartment towers",
-      "Gated townships",
-      "Premium villas",
-      "Senior and student living",
-      "Clubhouses and amenities",
-      "Podium and basement parking",
+      "Independent homes & bungalows",
+      "Duplex & multi-storey residences",
+      "Apartment & residential blocks",
+      "Hill-terrain & sloped-plot homes",
+      "Compound walls & site development",
+      "Renovations & vertical extensions",
     ],
     capabilities: [
       {
-        title: "Aluminium formwork systems",
-        text: "Monolithic construction for speed, consistency and fewer finishing defects.",
+        title: "Layouts & municipal approvals",
+        text: "Vastu-conscious floor plans, structural drawings and municipal permission drawings prepared under one roof.",
       },
       {
-        title: "Flat-by-flat quality checks",
-        text: "A 120-point inspection on every apartment before it is handed to the developer.",
+        title: "Soil testing & cost clarity",
+        text: "Pre-construction soil testing and transparent cost estimates before foundation work starts.",
       },
       {
-        title: "RERA-aligned schedules",
-        text: "Programmes tied to your registered possession dates, with monthly progress reports.",
+        title: "3D views before construction",
+        text: "3D exterior elevations and virtual walkthroughs so your family sees every facade and room early.",
       },
     ],
     facts: [
-      { value: "30+", label: "Residential projects" },
-      { value: "2M", label: "Sq ft delivered" },
-      { value: "6,500+", label: "Homes handed over" },
+      { value: "4.6★", label: "Google rating (11 reviews)" },
+      { value: "3", label: "States served" },
+      { value: "End-to-end", label: "Concept to execution" },
+    ],
+  },
+  {
+    slug: "commercial",
+    title: "Commercial",
+    short: "Showrooms, offices, clinics and commercial complexes planned for practical operations and reliable delivery.",
+    headline: "Commercial spaces built for clear circulation, light and lasting value.",
+    intro:
+      "From urban commercial buildings and retail showrooms in Dibrugarh to offices and hospitality spaces across Upper Assam, Arunachal Pradesh and Nagaland, we align structural engineering, statutory drawings, 3D visuals and turnkey site execution.",
+    image: "/images/office-tower.jpg",
+    imageAlt: "Contemporary commercial building facade against clear sky",
+    builds: [
+      "Commercial & office buildings",
+      "Retail showrooms & storefronts",
+      "Clinics & healthcare centres",
+      "Mixed-use ground + upper floors",
+      "Hospitality & guest houses",
+      "Commercial interior fit-outs",
+    ],
+    capabilities: [
+      {
+        title: "Structural & municipal compliance",
+        text: "Complete structural engineering and submission-ready municipal permission drawings for commercial plots.",
+      },
+      {
+        title: "3D elevation & walkthroughs",
+        text: "Photorealistic 3D exterior renders and walkthroughs for branding, signage and stakeholder sign-off.",
+      },
+      {
+        title: "Execution management",
+        text: "Coordinated civil, MEP and interior finishing managed reliably to keep your opening schedule intact.",
+      },
+    ],
+    facts: [
+      { value: "3D", label: "Elevations & walkthroughs" },
+      { value: "BIM/CAD", label: "Coordinated drawings" },
+      { value: "Turnkey", label: "Design & construction" },
+    ],
+  },
+  {
+    slug: "interiors",
+    title: "Interiors & 3D",
+    short: "Interior design, 3D exterior elevations, rendered views and virtual walkthroughs executed with precision.",
+    headline: "Experience every elevation, finish and room before work begins on site.",
+    intro:
+      "Good construction starts with clear visualization. Our 3D exterior elevations, rendered views and virtual walkthroughs bridge the gap between drawings and site execution—seamlessly flowing into full interior design and turnkey finishing.",
+    image: "/images/office-lobby.jpg",
+    imageAlt: "Double-height modern interior lobby with warm architectural finishes",
+    builds: [
+      "3D exterior elevations",
+      "Photorealistic rendered views",
+      "Virtual walkthroughs",
+      "Residential home interiors",
+      "Office & showroom interiors",
+      "Custom joinery, lighting & ceilings",
+    ],
+    capabilities: [
+      {
+        title: "Virtual walkthroughs",
+        text: "Walk through exterior facades, natural lighting and interior layouts in 3D before ordering materials.",
+      },
+      {
+        title: "Material & finish boards",
+        text: "Coordinated flooring, false ceilings, cabinetry and façade textures aligned with your budget.",
+      },
+      {
+        title: "Site-ready interior execution",
+        text: "Detailed working drawings and supervision so the finished interior matches the approved 3D render.",
+      },
+    ],
+    facts: [
+      { value: "3D", label: "Exterior & interior renders" },
+      { value: "100%", label: "Execution-aligned specs" },
+      { value: "7 days", label: "Studio consultations open" },
     ],
   },
 ];

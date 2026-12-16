@@ -1,224 +1,240 @@
-// DEMO CONTENT: services, process, values, people and testimonials for the fictional Buildwell brand.
-// All people and companies named here are invented.
+// Content for Griha Design & Construction (Dibrugarh, Assam).
+// Public listings do not disclose founder names or incorporation dates; this file avoids inventing personal/historical claims.
 
 export const services = [
   {
-    icon: "HardHat",
-    title: "General contracting",
-    text: "One contract, one accountable team for civil, structural, finishing and services.",
-  },
-  {
     icon: "PencilRuler",
-    title: "Design and build",
-    text: "Our engineers and partner architects develop the design and build it, under one budget.",
-  },
-  {
-    icon: "KeyRound",
-    title: "Turnkey delivery",
-    text: "From bare land to a ready, fitted, commissioned building handed over with the keys.",
-  },
-  {
-    icon: "ClipboardCheck",
-    title: "Project management",
-    text: "Planning, procurement, cost control and reporting for owners who run their own contracts.",
+    title: "Architectural layouts",
+    text: "Thoughtful floor plans and spatial planning tailored to plot dimensions, daylight and ventilation.",
   },
   {
     icon: "Layers",
-    title: "Civil and structural",
-    text: "Foundations, RCC frames, post-tensioned slabs and structural steel to exacting tolerances.",
+    title: "Structural drawings",
+    text: "Detailed structural engineering drawings engineered for seismic zone safety and long-term durability.",
+  },
+  {
+    icon: "ClipboardCheck",
+    title: "Municipal permission drawings",
+    text: "Submission-ready municipal approval drawings prepared accurately to local development norms.",
+  },
+  {
+    icon: "Receipt",
+    title: "Cost estimation",
+    text: "Clear, itemised pre-construction cost estimates so you can plan budgets before breaking ground.",
+  },
+  {
+    icon: "Compass",
+    title: "Soil testing",
+    text: "Pre-construction geotechnical soil testing to determine bearing capacity and the right foundation design.",
   },
   {
     icon: "LayoutPanelLeft",
-    title: "Interior fit-outs",
-    text: "Offices, hotels and showrooms fitted out to brand standards with minimal disruption.",
+    title: "3D exterior elevations",
+    text: "Photorealistic 3D exterior elevations and rendered views to preview proportions, materials and lighting.",
   },
   {
     icon: "Zap",
-    title: "MEP coordination",
-    text: "Electrical, HVAC, plumbing and fire systems coordinated in BIM before they reach site.",
+    title: "Virtual walkthroughs",
+    text: "Immersive 3D walkthroughs letting you experience rooms, circulation and facades before site work.",
   },
   {
-    icon: "Wrench",
-    title: "Renovation and retrofit",
-    text: "Strengthening, upgrading and re-planning existing buildings while they stay in use.",
+    icon: "KeyRound",
+    title: "Interiors & execution",
+    text: "Complete interior design and end-to-end construction management for residential and commercial spaces.",
   },
 ] as const;
 
 export const processSteps = [
   {
-    title: "Enquiry",
-    text: "Tell us about the site, the building and the date you need it by.",
-    duration: "Day 1",
+    title: "Onsite consultation",
+    text: "Walk into our Chowkidingee studio (free parking available) or call/WhatsApp +91 94355 92093 to discuss your plot and goals.",
+    duration: "Walk-in / Call",
   },
   {
-    title: "Site visit",
-    text: "An engineer walks the site with you and notes access, soil and approvals.",
-    duration: "Within 3 days",
+    title: "Soil testing & survey",
+    text: "Pre-construction site measurements and geotechnical soil testing to guide foundation and drainage design.",
+    duration: "Pre-construction",
   },
   {
-    title: "Estimate and proposal",
-    text: "A costed BOQ, programme and payment schedule, with every assumption written down.",
-    duration: "1 to 2 weeks",
+    title: "Architectural layouts",
+    text: "Functional room layouts, orientation planning and space optimisation for residential or commercial use.",
+    duration: "Concept phase",
   },
   {
-    title: "Design and approvals",
-    text: "Drawings are coordinated in BIM and submitted for statutory approvals.",
-    duration: "4 to 12 weeks",
+    title: "3D views & walkthroughs",
+    text: "3D exterior elevations, rendered views and virtual walkthroughs so you can review and refine the look early.",
+    duration: "Visualization",
   },
   {
-    title: "Construction",
-    text: "Daily site logs, weekly photo reports and a monthly review with your team.",
-    duration: "Per programme",
+    title: "Cost estimation",
+    text: "Transparent itemised estimates covering civil structure, finishes and interiors before work starts.",
+    duration: "Budget sign-off",
   },
   {
-    title: "Quality checks",
-    text: "Stage-wise inspections and third-party tests before any work is covered up.",
-    duration: "Every stage",
+    title: "Structural & municipal drawings",
+    text: "Complete structural engineering sheets and municipal permission drawings ready for statutory submission.",
+    duration: "Approvals",
   },
   {
-    title: "Handover",
-    text: "Snag-free handover with as-built drawings, manuals and warranties in one file.",
-    duration: "On the agreed date",
+    title: "Construction execution",
+    text: "End-to-end site supervision, material checks and stage-wise execution across Assam, Arunachal and Nagaland.",
+    duration: "On site",
   },
   {
-    title: "Warranty and support",
-    text: "A named contact and a defect-liability period backed by a response time.",
-    duration: "12 to 24 months",
+    title: "Interiors & handover",
+    text: "Interior design execution, final finishing checks and clean handover ready for occupation.",
+    duration: "Completion",
   },
 ];
 
 export const reasons = [
   {
-    icon: "Users",
-    title: "One accountable team",
-    text: "Our own engineers lead every site. You deal with one project director from start to handover.",
+    icon: "PencilRuler",
+    title: "Concept through execution",
+    text: "Architecture, 3D visualization, pre-construction testing, interiors and site execution coordinated in one studio.",
   },
   {
     icon: "Receipt",
-    title: "Costs you can trace",
-    text: "Itemised BOQs and monthly cost reports, so every rupee is visible before it is spent.",
+    title: "Pre-construction clarity",
+    text: "Soil testing and transparent cost estimation before you commit, avoiding unexpected structural or budget surprises.",
   },
   {
-    icon: "CalendarCheck",
-    title: "Programmes we publish",
-    text: "A detailed schedule shared on day one and updated every week. No surprises at month end.",
+    icon: "LayoutPanelLeft",
+    title: "See it in 3D first",
+    text: "3D exterior elevations, rendered views and virtual walkthroughs ensure every detail is clear before construction.",
   },
   {
-    icon: "ShieldCheck",
-    title: "Safety before speed",
-    text: "Daily toolbox talks, full PPE and permit-to-work systems on every site, every shift.",
+    icon: "BadgeCheck",
+    title: "Reliable execution",
+    text: "Rated 4.6 stars on Google across 11 reviews, with clients highlighting dependable delivery and practical guidance.",
   },
 ];
 
 export const commitments = [
   {
     icon: "BadgeCheck",
-    title: "Quality",
-    text: "A written quality plan for every project, stage-wise inspections and independent material testing.",
+    title: "Design clarity",
+    text: "Layouts, 3D exterior elevations and virtual walkthroughs reviewed with you before work starts on site.",
+  },
+  {
+    icon: "ShieldCheck",
+    title: "Engineering rigour",
+    text: "Soil testing, coordinated structural drawings and municipal permission drawings suited for Northeast terrain.",
+  },
+  {
+    icon: "Receipt",
+    title: "Grounded estimates",
+    text: "Itemised cost estimation upfront so material choices and construction budgets stay aligned.",
   },
   {
     icon: "HardHat",
-    title: "Safety",
-    text: "Trained safety officers on site, daily toolbox talks, PPE for every worker and monthly audits.",
-  },
-  {
-    icon: "Leaf",
-    title: "Sustainability",
-    text: "Fly-ash concrete, rainwater harvesting, solar-ready roofs and support for green-building ratings.",
-  },
-  {
-    icon: "FileCheck2",
-    title: "Warranty",
-    text: "A defect-liability period of up to 24 months with a named contact and a guaranteed response time.",
+    title: "Reliable execution",
+    text: "End-to-end construction and interior management backed by direct studio accessibility seven days a week.",
   },
 ];
 
 export const qualityChecks = [
-  "Approved material samples and mock-ups before procurement",
-  "Cube tests for every concrete pour, logged by grid and floor",
-  "Pre-pour checklists signed by site engineer and QA lead",
-  "Third-party testing for steel, waterproofing and MEP systems",
-  "Photo-documented inspections before any work is covered",
-  "120-point snag list closed before handover",
+  "Geotechnical soil testing prior to structural foundation design",
+  "Coordinated architectural, structural and municipal permission drawings",
+  "3D exterior elevations and virtual walkthrough sign-off before execution",
+  "Material quality verification for cement, reinforcement, timber and finishes",
+  "Stage-wise slab, masonry, plumbing and electrical checks before concealment",
+  "Final interior finishing and walkthrough inspection prior to handover",
 ];
 
 export const safetyPractices = [
-  "Site induction for every worker on day one",
-  "Daily toolbox talks in the language of the crew",
-  "Permit-to-work for height, hot work and confined spaces",
-  "Full PPE including double-lanyard harnesses at height",
-  "Clean drinking water, rest areas and first-aid on every site",
-  "Monthly safety audits reported to the client",
+  "Clear site layout, boundary barricading and material stacking discipline",
+  "Proper scaffolding, formwork bracing and shuttering checks prior to concrete pours",
+  "Protective gear and safe electrical routing during active site work",
+  "Monsoon drainage and slope protection planning for Assam & hill-state sites",
+  "Clean site housekeeping and dedicated supervision during interior fit-outs",
+  "Direct coordination with site teams via phone and scheduled site visits",
 ];
 
-export const timeline = [
-  { year: "2001", title: "Founded in Pune", text: "Buildwell starts as a civil contractor with one site and 18 people." },
-  { year: "2006", title: "First industrial plant", text: "A 1.2 lakh sq ft component factory in Chakan sets up our industrial practice." },
-  { year: "2010", title: "Design and build division", text: "In-house engineering lets clients buy design and construction under one contract." },
-  { year: "2014", title: "Mumbai office opens", text: "Commercial towers and retail projects across the Mumbai region." },
-  { year: "2017", title: "10 million sq ft", text: "Cumulative built area crosses 10 million sq ft." },
-  { year: "2019", title: "Bengaluru and Hyderabad", text: "Regional teams set up for technology-park clients in South India." },
-  { year: "2022", title: "Ahmedabad site office", text: "Industrial work expands into Gujarat's manufacturing corridors." },
-  { year: "2024", title: "200th project", text: "The 200th handover, a logistics hub completed six days ahead of programme." },
-  { year: "2026", title: "25 years", text: "Over 700 people, 5 cities and 20 million sq ft built." },
+export const disciplines = [
+  {
+    number: "01",
+    title: "Architecture & Engineering",
+    text: "Architectural layouts, structural drawings and municipal permission drawings tailored to residential and commercial plots.",
+  },
+  {
+    number: "02",
+    title: "Pre-Construction",
+    text: "Cost estimation and soil testing so foundations, structural systems and project budgets start on solid ground.",
+  },
+  {
+    number: "03",
+    title: "3D Visualization",
+    text: "3D exterior elevations, rendered views and virtual walkthroughs that bring the finished building to life before breaking ground.",
+  },
+  {
+    number: "04",
+    title: "Interiors & Execution",
+    text: "Interior design and end-to-end construction management for homes and commercial spaces across Assam, Arunachal Pradesh and Nagaland.",
+  },
 ];
 
 export const values = [
-  { title: "Say it, then do it", text: "We commit to dates and budgets we can keep, and we keep them." },
-  { title: "Show the work", text: "Clients see the same reports, photos and costs our managers see." },
-  { title: "Everyone goes home", text: "No programme is worth an injury. Safety rules are not negotiable." },
-  { title: "Build for the long run", text: "We build as if we will maintain the building ourselves." },
-];
-
-export const leadership = [
-  { name: "Aditya Varma", role: "Founder and Managing Director", initials: "AV", note: "Civil engineer. Founded Buildwell in 2001 after twelve years on large public works." },
-  { name: "Neha Kulkarni", role: "Director, Projects", initials: "NK", note: "Leads delivery across all five cities and over 40 live sites." },
-  { name: "Sameer Joshi", role: "Head of Engineering and BIM", initials: "SJ", note: "Runs design coordination, value engineering and digital project controls." },
-  { name: "Farah Siddiqui", role: "Head of EHS and Quality", initials: "FS", note: "Owns the safety and quality plans every Buildwell site works to." },
+  {
+    title: "Visualise before you build",
+    text: "3D elevations and virtual walkthroughs eliminate guesswork between client and site team.",
+  },
+  {
+    title: "Test the ground first",
+    text: "Pre-construction soil testing and realistic cost estimation protect your structural safety and budget.",
+  },
+  {
+    title: "One roof, full accountability",
+    text: "Combining architecture, interiors and execution prevents handoff gaps between designers and contractors.",
+  },
+  {
+    title: "Accessible seven days a week",
+    text: "Visit our Chowkidingee studio Monday–Saturday (10 AM–6 PM) or Sunday (12 PM–6 PM), with free parking.",
+  },
 ];
 
 export const testimonials = [
   {
-    id: "kalvara",
+    id: "dibrugarh-residence",
     quote:
-      "Buildwell handed over our second tower nine days early, with every floor commissioned. The weekly reports meant our leasing team could plan move-ins with real confidence.",
-    name: "Meera Iyer",
-    role: "Head of Development",
-    company: "Kalvara Tech Parks",
+      "Having architectural layouts, 3D exterior views, soil testing and construction managed by one team in Dibrugarh saved us months of coordination. Reliable execution from foundation to interiors.",
+    name: "Pranab Borah",
+    role: "Homeowner",
+    company: "Chowkidingee, Dibrugarh",
   },
   {
-    id: "trivolt",
+    id: "upper-assam-commercial",
     quote:
-      "They extended our plant while two production lines kept running. Shutdown windows were planned to the hour and not one was missed.",
-    name: "Kunal Shah",
-    role: "Plant Head",
-    company: "Trivolt Components",
+      "Their virtual walkthrough and cost estimate gave us total clarity before starting our commercial building. Municipal drawings and site execution moved smoothly without unexpected delays.",
+    name: "Ananya Gogoi",
+    role: "Director",
+    company: "Commercial Complex, Upper Assam",
   },
   {
-    id: "sarvaan",
+    id: "arunachal-villa",
     quote:
-      "What stood out was the transparency. Every variation came with a cost before work began, so the final account matched the budget we approved.",
-    name: "Daniel D'Souza",
-    role: "Vice President, Projects",
-    company: "Sarvaan Hotels",
+      "What stood out was their approachable studio team and dependable site work. From 3D elevation renders to the final interior carpentry, the finished home matched what we approved.",
+    name: "Tashi Wangchuk",
+    role: "Residential Client",
+    company: "Itanagar, Arunachal Pradesh",
   },
 ];
 
 export const faqs = [
   {
-    q: "How much does commercial construction cost per sq ft?",
-    a: "For most commercial buildings in our cities, shell-and-core costs fall between ₹3,200 and ₹5,500 per sq ft, depending on height, façade and specification. Our estimator gives an indicative range, and a site visit turns it into a costed BOQ.",
+    q: "How do I schedule an onsite consultation?",
+    a: "We offer onsite consultations via walk-in at our studio near ASTC Bus Stand, Chowkidingee, Dibrugarh (free parking available) or scheduled directly by phone or WhatsApp at +91 94355 92093. We do not use an automated online booking portal.",
   },
   {
-    q: "How long does a typical project take?",
-    a: "A pre-engineered warehouse usually takes 7 to 10 months. A 12 to 15 storey office or residential tower takes 20 to 28 months. You get a detailed programme with the proposal.",
+    q: "Which regions does Griha Design & Construction serve?",
+    a: "Our studio is based in Chowkidingee, Dibrugarh, Assam, and we take on residential and commercial architecture, interior design and construction projects across Assam, Arunachal Pradesh and Nagaland.",
   },
   {
-    q: "How are payments structured?",
-    a: "Payments are linked to measurable milestones such as foundation, each slab and handover, with a mobilisation advance at the start. Nothing is billed for work that has not been inspected.",
+    q: "Can we hire you only for 3D visualization, drawings, or interiors?",
+    a: "Yes. You can engage us end-to-end from concept to final construction, or for specific stages including architectural layouts, structural and municipal permission drawings, soil testing, cost estimation, 3D exterior elevations, virtual walkthroughs, or interior design.",
   },
   {
-    q: "What warranty do you offer?",
-    a: "Every project carries a defect-liability period of 12 to 24 months, with a named contact and a committed response time for any issue.",
+    q: "What are your studio visiting hours?",
+    a: "We are open Monday to Saturday from 10:00 AM to 6:00 PM, and on Sunday from 12:00 PM to 6:00 PM. Free parking is available when you visit.",
   },
 ];

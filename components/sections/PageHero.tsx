@@ -25,9 +25,9 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="container-bw pt-28 sm:pt-32">
+    <section className="container-bw pt-24 sm:pt-32">
       <div className={cn("grid gap-4", image && "lg:grid-cols-[1.15fr_1fr]")}>
-        <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-white p-7 sm:p-10 lg:p-12">
+        <div className="flex flex-col justify-between rounded-[var(--radius-panel)] bg-white p-6 sm:p-10 lg:p-12">
           <div>
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
@@ -52,16 +52,16 @@ export function PageHero({
                 ))}
               </ol>
             </nav>
-            <div className="animate-rise mt-10 lg:mt-16">
+            <div className="animate-rise mt-6 sm:mt-10 lg:mt-16">
               <Eyebrow>{eyebrow}</Eyebrow>
-              <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold sm:text-6xl lg:text-[4.2rem]">{title}</h1>
-              {intro && <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{intro}</p>}
+              <h1 className="mt-4 text-[2.1rem] leading-[1.04] font-extrabold sm:mt-6 sm:text-6xl lg:text-[4.2rem]">{title}</h1>
+              {intro && <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">{intro}</p>}
             </div>
           </div>
-          {children && <div className="mt-10">{children}</div>}
+          {children && <div className="mt-7 sm:mt-10">{children}</div>}
         </div>
         {image && (
-          <div className="relative min-h-[18rem] overflow-hidden rounded-[var(--radius-panel)] bg-sand sm:min-h-[24rem]">
+          <div className="relative min-h-[15rem] overflow-hidden rounded-[var(--radius-panel)] bg-sand sm:min-h-[24rem]">
             <Image
               src={image}
               alt={imageAlt}

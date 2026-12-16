@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -12,16 +12,13 @@ import { cn } from "@/lib/format";
 
 const mobileNav = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Commercial", href: "/services/commercial", sub: true },
-  { label: "Industrial", href: "/services/industrial", sub: true },
   { label: "Residential", href: "/services/residential", sub: true },
+  { label: "Commercial", href: "/services/commercial", sub: true },
+  { label: "Interiors & 3D", href: "/services/interiors", sub: true },
   { label: "Projects", href: "/projects" },
-  { label: "Process & Quality", href: "/process-quality" },
-  { label: "Estimator", href: "/estimator" },
-  { label: "Vendors", href: "/vendors" },
-  { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /** Desktop nav link: plain text; the current page is shown in the accent colour with a short underline. */
@@ -79,7 +76,7 @@ export function Header() {
     >
       <div className="container-bw">
         <div className="flex h-[76px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Buildwell home" onClick={() => setOpen(false)}>
+          <Link href="/" aria-label="Griha Design and Construction home" onClick={() => setOpen(false)}>
             <Logo />
           </Link>
 
@@ -146,7 +143,7 @@ export function Header() {
               href="/book-a-visit"
               className="group hidden items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:inline-flex"
             >
-              Book a site visit
+              Visit / Consult
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
             <button
@@ -201,11 +198,24 @@ export function Header() {
               </ul>
               <div className="mt-3 grid gap-2 border-t border-ink/8 pt-4">
                 <ButtonLink href="/book-a-visit" size="lg" className="justify-between">
-                  Book a site visit
+                  Onsite consultation
                 </ButtonLink>
-                <a href={site.phoneHref} className="flex items-center justify-center gap-2 py-3 text-sm font-medium text-muted">
-                  <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone}
-                </a>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={site.phoneHref}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-canvas px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sand"
+                  >
+                    <Phone className="h-4 w-4 text-accent-deep" aria-hidden="true" /> Call
+                  </a>
+                  <a
+                    href={site.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-soft px-3 py-2.5 text-sm font-semibold text-accent-deep hover:bg-accent"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                  </a>
+                </div>
               </div>
             </nav>
           </motion.div>

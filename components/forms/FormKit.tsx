@@ -322,7 +322,7 @@ export function ConsentField({ text }: { text?: React.ReactNode }) {
         <span>
           {text ?? (
             <>
-              I agree that Buildwell may contact me about this enquiry and store my details as described in the{" "}
+              I agree that Griha Design &amp; Construction may contact me about this enquiry and store my details as described in the{" "}
               <a href="/privacy" className="font-semibold underline underline-offset-2">
                 privacy policy
               </a>

@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Buildwell collects, uses and protects the personal information you share through this website.",
+  description: "How Griha Design & Construction collects, uses and protects the contact information you share through this website.",
 };
 
 export default function PrivacyPage() {
@@ -16,11 +16,11 @@ export default function PrivacyPage() {
       intro="This policy explains what we collect when you use this website, why we collect it and how you can ask us to change or delete it."
       sections={[
         {
-          heading: "Demo notice",
+          heading: "Studio enquiries",
           body: (
             <p>
-              This website is a demonstration. {site.name} is a fictional company and the contact details shown are
-              placeholders. Please do not submit sensitive personal information through the forms.
+              {site.legalName} (ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam 786001) uses any details submitted via
+              this website solely to respond to consultation or estimate requests.
             </p>
           ),
         },

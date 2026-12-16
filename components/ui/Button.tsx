@@ -60,12 +60,11 @@ export function Eyebrow({ children, tone = "dark", className }: { children: Reac
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase",
-        tone === "dark" ? "border-ink/12 bg-white/70 text-ink" : "border-white/20 bg-white/5 text-white",
+        "inline-block text-xs font-semibold tracking-[0.16em] uppercase",
+        tone === "dark" ? "text-accent-deep" : "text-accent",
         className,
       )}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
       {children}
     </span>
   );

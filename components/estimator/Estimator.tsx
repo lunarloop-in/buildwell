@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useReducedMotion } from "framer-motion";
-import { Building2, Clock, Factory, Home, Info } from "lucide-react";
+import { Building2, Clock, Home, Info, Layers } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,26 +10,26 @@ import type { SectorSlug } from "@/content/sectors";
 import { cn, formatNumber } from "@/lib/format";
 
 const sectorCards: { id: SectorSlug; label: string; icon: typeof Building2 }[] = [
-  { id: "commercial", label: "Commercial", icon: Building2 },
-  { id: "industrial", label: "Industrial", icon: Factory },
   { id: "residential", label: "Residential", icon: Home },
+  { id: "commercial", label: "Commercial", icon: Building2 },
+  { id: "interiors", label: "Interiors & 3D", icon: Layers },
 ];
 
-const MIN_AREA = 5000;
-const MAX_AREA = 1000000;
+const MIN_AREA = 500;
+const MAX_AREA = 30000;
 
 export function EstimatorFromParams() {
   const params = useSearchParams();
   const s = params.get("sector");
-  return <Estimator initialSector={s === "industrial" || s === "residential" ? s : "commercial"} />;
+  return <Estimator initialSector={s === "commercial" || s === "interiors" ? s : "residential"} />;
 }
 
-export function Estimator({ initialSector = "commercial" }: { initialSector?: SectorSlug }) {
+export function Estimator({ initialSector = "residential" }: { initialSector?: SectorSlug }) {
   const [sector, setSector] = useState<SectorSlug>(initialSector);
   const [type, setType] = useState(baseRates[initialSector].types[0]);
-  const [area, setArea] = useState(100000);
+  const [area, setArea] = useState(2500);
   const [spec, setSpec] = useState<SpecLevel>("premium");
-  const [city, setCity] = useState("Pune");
+  const [city, setCity] = useState("Dibrugarh");
   const ids = { type: useId(), area: useId(), areaNum: useId(), city: useId() };
 
   const result = estimate({ sector, areaSqft: area, spec, city });
@@ -56,7 +56,7 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
             {sectorCards.map((c) => (
               <label key={c.id} className="cursor-pointer">
                 <input type="radio" name="est-sector" value={c.id} checked={sector === c.id} onChange={() => chooseSector(c.id)} className="peer sr-only" />
-                <span className="flex flex-col items-center gap-2 rounded-2xl border border-line p-4 text-center text-sm font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink sm:p-5">
+                <span className="flex flex-col items-center gap-2 rounded-2xl border border-line p-3 text-center text-xs font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink sm:p-5 sm:text-sm">
                   <c.icon className="h-6 w-6" aria-hidden="true" />
                   {c.label}
                 </span>
@@ -76,9 +76,9 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
               ))}
             </select>
           </div>
-          <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
             <label htmlFor={ids.city} className="text-sm font-semibold">
-              3. City
+              3. Location / state
             </label>
             <select id={ids.city} value={city} onChange={(e) => setCity(e.target.value)} className="field">
               {Object.keys(cityFactors).map((c) => (
@@ -103,7 +103,7 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
                 inputMode="numeric"
                 min={MIN_AREA}
                 max={MAX_AREA}
-                step={1000}
+                step={250}
                 value={area}
                 onChange={(e) => setArea(Math.min(MAX_AREA, Math.max(0, Number(e.target.value) || 0)))}
                 onBlur={() => setArea((a) => Math.max(MIN_AREA, a))}
@@ -117,15 +117,15 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
             type="range"
             min={MIN_AREA}
             max={MAX_AREA}
-            step={5000}
+            step={250}
             value={area}
             onChange={(e) => setArea(Number(e.target.value))}
             aria-valuetext={`${formatNumber(area)} square feet`}
             className="mt-5 w-full accent-[var(--color-accent)] pointer-coarse:h-11"
           />
           <div className="mt-1 flex justify-between text-xs text-muted">
-            <span>5,000</span>
-            <span>10,00,000 sq ft</span>
+            <span>500</span>
+            <span>30,000 sq ft</span>
           </div>
         </div>
 
@@ -147,11 +147,11 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
 
       {/* RESULT */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-white sm:p-10">
+        <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-6 text-white sm:p-10">
           <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
           <div className="relative" aria-live="polite">
             <p className="text-sm font-semibold tracking-[0.14em] text-white/60 uppercase">Indicative cost</p>
-            <p className="mt-3 font-display text-4xl leading-tight font-extrabold sm:text-5xl">
+            <p className="mt-3 font-display text-3xl leading-tight font-extrabold sm:text-5xl">
               <Rupees value={result.totalMin} />
               <span className="text-white/40"> – </span>
               <br className="sm:hidden" />
@@ -176,18 +176,18 @@ export function Estimator({ initialSector = "commercial" }: { initialSector?: Se
 
             <div className="mt-8 space-y-3">
               <ButtonLink href={bookingHref} size="lg" className="w-full justify-between">
-                Book a site visit with these details
+                Request consultation with details
               </ButtonLink>
               <ButtonLink href={`${bookingHref}&tab=quote`} variant="light" className="w-full justify-between">
-                Request a detailed quote
+                Request a costed quote
               </ButtonLink>
             </div>
           </div>
         </div>
         <p className="mt-4 flex gap-2.5 px-2 text-xs leading-relaxed text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          Indicative only, for shell, core and standard finishes. It excludes land, approvals, GST and specialist
-          systems. A site visit and drawings are needed for a real quotation. See our{" "}
+          Indicative range for planning purposes. It excludes land, statutory fees, GST and site-specific foundation
+          conditions. Soil testing and architectural drawings are needed for an itemised estimate. See our{" "}
           <a href="/terms#estimator" className="underline">
             terms
           </a>

@@ -41,9 +41,9 @@ export type Prefill = {
 };
 
 const sectorOptions = [
-  { value: "commercial", label: "Commercial" },
-  { value: "industrial", label: "Industrial" },
   { value: "residential", label: "Residential" },
+  { value: "commercial", label: "Commercial" },
+  { value: "interiors", label: "Interiors & 3D" },
 ];
 
 /** Reads ?tab, ?sector, ?type, ?area, ?city and ?budget so the estimator can hand over its inputs. */
@@ -60,8 +60,8 @@ export function BookingFromParams() {
 export function BookingTabs({ prefill = {} }: { prefill?: Prefill }) {
   const [tab, setTab] = useState<"visit" | "quote">(prefill.tab === "quote" ? "quote" : "visit");
   const tabs = [
-    { id: "visit" as const, label: "Book a site visit", icon: CalendarDays },
-    { id: "quote" as const, label: "Request a quote", icon: FileText },
+    { id: "visit" as const, label: "Consultation enquiry", icon: CalendarDays },
+    { id: "quote" as const, label: "Request an estimate", icon: FileText },
   ];
   const fromEstimator = Boolean(prefill.area || prefill.budget);
 
@@ -114,16 +114,16 @@ function ProjectFields({ prefill }: { prefill: Prefill }) {
   const budget = prefill.budget && (budgetBands as readonly string[]).includes(prefill.budget) ? prefill.budget : undefined;
   return (
     <div className="grid gap-6">
-      <ChoiceField name="sector" label="What are you building?" options={sectorOptions} required defaultValue={prefill.sector} />
+      <ChoiceField name="sector" label="Project type" options={sectorOptions} required defaultValue={prefill.sector} />
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextField name="projectType" label="Building type" placeholder="e.g. Office tower, warehouse" defaultValue={prefill.type} />
-        <SelectField name="city" label="City" options={CITIES} required defaultValue={city} />
-        <TextField name="location" label="Site location" placeholder="Area or landmark" />
+        <TextField name="projectType" label="Building / interior scope" placeholder="e.g. G+2 home, showroom, 3D elevation" defaultValue={prefill.type} />
+        <SelectField name="city" label="Location / state" options={CITIES} required defaultValue={city} />
+        <TextField name="location" label="Plot or locality" placeholder="e.g. Chowkidingee, Dibrugarh" />
         <TextField
           name="areaSqft"
           label="Built-up area (sq ft)"
           inputMode="numeric"
-          placeholder="e.g. 50000"
+          placeholder="e.g. 2500"
           defaultValue={prefill.area}
           hint="An approximate figure is fine."
         />
@@ -138,9 +138,9 @@ function ContactFields() {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <TextField name="name" label="Your name" required autoComplete="name" />
-      <TextField name="company" label="Company" required autoComplete="organization" />
-      <TextField name="phone" label="Mobile number" type="tel" required autoComplete="tel" placeholder="+91 98xxx xxxxx" />
-      <TextField name="email" label="Work email" type="email" required autoComplete="email" />
+      <TextField name="company" label="Company or family name (optional)" autoComplete="organization" />
+      <TextField name="phone" label="Phone / WhatsApp number" type="tel" required autoComplete="tel" placeholder="+91 94355 92093" />
+      <TextField name="email" label="Email" type="email" required autoComplete="email" />
       <TextAreaField name="message" label="Anything else we should know?" className="sm:col-span-2" rows={3} />
     </div>
   );
@@ -151,9 +151,9 @@ const subscribe = () => () => {};
 function NextSteps() {
   return (
     <ol className="space-y-2 text-sm">
-      <li>1. A project engineer calls you within one working day to confirm.</li>
-      <li>2. We send a short checklist of drawings or documents that help, if you have them.</li>
-      <li>3. After the visit you receive a written summary and the next steps.</li>
+      <li>1. Our studio reaches out via phone or WhatsApp (+91 94355 92093) to confirm your slot.</li>
+      <li>2. Bring plot dimensions or rough sketches if available (free parking at Chowkidingee).</li>
+      <li>3. We discuss layouts, soil testing, 3D elevation options and next steps.</li>
     </ol>
   );
 }
@@ -220,7 +220,7 @@ function SiteVisitForm({ prefill }: { prefill: Prefill }) {
         Step {step} of 2: {step === 1 ? "Your project" : "Date and contact details"}
       </p>
 
-      <FormFrame label="Book a site visit" errors={form.errors} onSubmit={form.onSubmit} onChange={form.onChange} className="mt-8">
+      <FormFrame label="Consultation enquiry" errors={form.errors} onSubmit={form.onSubmit} onChange={form.onChange} className="mt-8">
         <div hidden={step !== 1}>
           {/* Kept mounted on step 2: these values are submitted with the form. */}
           <motion.div initial={false} animate={step === 1 ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
@@ -245,7 +245,7 @@ function SiteVisitForm({ prefill }: { prefill: Prefill }) {
         <div hidden={step !== 2}>
           <motion.div initial={false} animate={step === 2 ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="grid gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
-              <TextField name="date" label="Preferred date" type="date" required min={minDate} hint="At least two working days from today. Monday to Saturday." />
+              <TextField name="date" label="Preferred date" type="date" required min={minDate} hint="Mon–Sat (10 AM–6 PM) or Sun (12 PM–6 PM). Confirmed via call/WhatsApp." />
             </div>
             <ChoiceField name="slot" label="Preferred time" options={SLOTS} required />
             <ContactFields />
@@ -255,7 +255,7 @@ function SiteVisitForm({ prefill }: { prefill: Prefill }) {
               <button type="button" onClick={() => goTo(1)} className="inline-flex items-center gap-2 font-semibold text-ink-soft hover:text-ink">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to project details
               </button>
-              <SubmitButton pending={form.pending}>Request site visit</SubmitButton>
+              <SubmitButton pending={form.pending}>Send consultation request</SubmitButton>
             </div>
           </motion.div>
         </div>
@@ -271,7 +271,7 @@ function QuoteForm({ prefill }: { prefill: Prefill }) {
     return (
       <SuccessPanel
         reference={form.state.ref}
-        title="Thanks. Your quote request is in."
+        title="Thanks. Your estimate enquiry is in."
         actions={
           <ButtonLink href="/process-quality" variant="dark">
             See how we work
@@ -279,8 +279,8 @@ function QuoteForm({ prefill }: { prefill: Prefill }) {
         }
       >
         <p className="text-sm">
-          An estimator will review your brief and call you within one working day. Most clients receive an indicative
-          proposal within two weeks of the first site visit.
+          Our team will review your project brief and reach out via phone or WhatsApp (+91 94355 92093) to discuss
+          drawings, soil testing and estimation.
         </p>
       </SuccessPanel>
     );

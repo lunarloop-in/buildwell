@@ -15,7 +15,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
         <Lock className="h-5 w-5" aria-hidden="true" />
       </span>
       <h1 className="mt-6 text-3xl font-bold">Team sign in</h1>
-      <p className="mt-2 text-sm text-muted">Enquiries from the website are listed here for the Buildwell team.</p>
+      <p className="mt-2 text-sm text-muted">Enquiries from the website are listed here for the Griha Design &amp; Construction team.</p>
       {!configured ? (
         <p role="alert" className="mt-6 rounded-2xl bg-accent-soft p-4 text-sm">
           Set the <code className="font-mono">ADMIN_PASSWORD</code> environment variable to enable the dashboard.

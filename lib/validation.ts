@@ -3,26 +3,26 @@ import { budgetBands } from "@/lib/estimator";
 
 // Shared by the browser (instant feedback) and the server actions (the real check).
 
-export const SECTORS = ["commercial", "industrial", "residential"] as const;
-export const CITIES = ["Pune", "Mumbai", "Bengaluru", "Hyderabad", "Ahmedabad", "Other"] as const;
-export const TIMELINES = ["Within 3 months", "3 to 6 months", "6 to 12 months", "Just exploring"] as const;
-export const SLOTS = ["10:00 to 12:00", "12:00 to 14:00", "14:00 to 16:00", "16:00 to 18:00"] as const;
+export const SECTORS = ["residential", "commercial", "interiors"] as const;
+export const CITIES = ["Dibrugarh", "Assam (Other)", "Arunachal Pradesh", "Nagaland", "Other"] as const;
+export const TIMELINES = ["Immediate / this month", "1 to 3 months", "3 to 6 months", "Just exploring"] as const;
+export const SLOTS = ["10:00 to 12:00 (Mon–Sat)", "12:00 to 14:00", "14:00 to 16:00", "16:00 to 18:00"] as const;
 export const SCOPES = [
-  "General contracting",
-  "Design and build",
-  "Turnkey delivery",
-  "Project management",
-  "Interior fit-out",
-  "Renovation or retrofit",
+  "Architectural layouts",
+  "Structural & municipal drawings",
+  "Cost estimation & soil testing",
+  "3D elevations & walkthroughs",
+  "Interior design",
+  "End-to-end construction",
 ] as const;
 export const VENDOR_CATEGORIES = [
-  "Civil subcontractor",
-  "MEP subcontractor",
-  "Façade and glazing",
-  "Interiors and joinery",
+  "Civil contractor",
+  "MEP & electrical",
+  "Glazing & facade",
+  "Interiors & carpentry",
   "Material supplier",
-  "Equipment hire",
-  "Consultant",
+  "Soil testing & survey",
+  "Structural consultant",
 ] as const;
 
 const required = (label: string) => z.string().trim().min(1, `Please enter ${label}.`);
@@ -42,15 +42,15 @@ const areaSqft = z
   .string()
   .trim()
   .optional()
-  .refine((v) => !v || (/^\d+$/.test(v.replace(/,/g, "")) && Number(v.replace(/,/g, "")) >= 500), "Enter the area in sq ft (500 or more).");
+  .refine((v) => !v || (/^\d+$/.test(v.replace(/,/g, "")) && Number(v.replace(/,/g, "")) >= 200), "Enter the area in sq ft (200 or more).");
 
 const consent = z.literal("on", { error: "Please agree so we can contact you about this enquiry." });
 
-/** Step 1 of the site-visit booking, and the project half of a quote request. */
+/** Step 1 of a consultation request, and the project half of a quote request. */
 export const projectSchema = z.object({
-  sector: z.enum(SECTORS, { error: "Choose a sector." }),
+  sector: z.enum(SECTORS, { error: "Choose a service area." }),
   projectType: optionalText(80),
-  city: z.enum(CITIES, { error: "Choose a city." }),
+  city: z.enum(CITIES, { error: "Choose a region." }),
   location: optionalText(120),
   areaSqft,
   budget: z.enum(budgetBands, { error: "Choose a budget range." }),
@@ -59,22 +59,17 @@ export const projectSchema = z.object({
 
 export const contactPersonSchema = z.object({
   name: required("your name").max(80),
-  company: required("your company").max(120),
+  company: optionalText(120),
   phone,
   email,
   message: optionalText(1000),
   consent,
 });
 
-/** Earliest bookable date: two working days ahead (Sundays are not working days), in India time. */
+/** Earliest suggested callback/visit date: tomorrow in India time (open 7 days a week). */
 export function earliestVisitDate(now = new Date()) {
   const ist = new Date(now.getTime() + (5.5 * 60 + now.getTimezoneOffset()) * 60000);
-  const d = new Date(Date.UTC(ist.getFullYear(), ist.getMonth(), ist.getDate()));
-  let added = 0;
-  while (added < 2) {
-    d.setUTCDate(d.getUTCDate() + 1);
-    if (d.getUTCDay() !== 0) added++;
-  }
+  const d = new Date(Date.UTC(ist.getFullYear(), ist.getMonth(), ist.getDate() + 1));
   return d.toISOString().slice(0, 10);
 }
 
@@ -83,9 +78,8 @@ export const visitSlotSchema = z.object({
     .string()
     .min(1, "Choose a date.")
     .refine((v) => /^\d{4}-\d{2}-\d{2}$/.test(v), "Choose a date.")
-    .refine((v) => new Date(`${v}T00:00:00Z`).getUTCDay() !== 0, "Site visits are not available on Sundays.")
-    .refine((v) => v >= earliestVisitDate(), "Choose a date at least two working days from today."),
-  slot: z.enum(SLOTS, { error: "Choose a time slot." }),
+    .refine((v) => v >= earliestVisitDate(), "Choose tomorrow or a later date."),
+  slot: z.enum(SLOTS, { error: "Choose a preferred time window." }),
 });
 
 export const siteVisitSchema = projectSchema.extend(visitSlotSchema.shape).extend(contactPersonSchema.shape);

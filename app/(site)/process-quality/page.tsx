@@ -9,15 +9,15 @@ import { Reveal, RevealGroup, RevealItem, WipeIn } from "@/components/motion/Rev
 import { processSteps, qualityChecks, safetyPractices } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Process, Quality and Safety | How Buildwell Delivers",
+  title: "Process, Quality & Execution | Griha Design & Construction",
   description:
-    "Our eight-step delivery process, stage-wise quality checks, site safety practices, sustainability measures and warranty commitments.",
+    "Our eight-step process from onsite consultation, soil testing and 3D visualization to structural drawings, interiors and construction execution in Assam, Arunachal Pradesh and Nagaland.",
 };
 
 const green = [
-  { value: "30%", label: "Fly-ash or GGBS in concrete where specified" },
-  { value: "100%", label: "Sites with segregated waste and recycling" },
-  { value: "Solar", label: "Ready roofs on every industrial building" },
+  { value: "Soil test", label: "Geotechnical testing before foundation design" },
+  { value: "3D views", label: "Exterior elevations & virtual walkthroughs first" },
+  { value: "End-to-end", label: "Design, interiors and execution under one studio" },
 ];
 
 export default function ProcessQualityPage() {
@@ -25,8 +25,8 @@ export default function ProcessQualityPage() {
     <>
       <PageHero
         eyebrow="Process & Quality"
-        title="A process you can follow, week by week."
-        intro="Every Buildwell project follows the same eight steps, checked by the same quality and safety systems. Here is exactly what to expect."
+        title="From soil testing and 3D views to handover."
+        intro="Every Griha Design & Construction project moves clearly through layouts, pre-construction engineering, 3D visualization and supervised execution."
         image="/images/site-rebar.jpg"
         imageAlt="Close-up of reinforcement steel tied before a concrete pour"
         crumbs={[{ label: "Process & Quality" }]}

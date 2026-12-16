@@ -1,23 +1,128 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { Check, ChevronDown } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { projects } from "@/content/projects";
 import { cn } from "@/lib/format";
 
-const sectorOptions = [
-  { value: "all", label: "All sectors" },
-  { value: "commercial", label: "Commercial" },
-  { value: "industrial", label: "Industrial" },
+type Option = { value: string; label: string };
+
+const sectorOptions: Option[] = [
+  { value: "all", label: "All projects" },
   { value: "residential", label: "Residential" },
+  { value: "commercial", label: "Commercial" },
+  { value: "interiors", label: "Interiors & 3D" },
 ];
-const statusOptions = [
+const statusOptions: Option[] = [
   { value: "all", label: "Any status" },
   { value: "Completed", label: "Completed" },
   { value: "Ongoing", label: "Ongoing" },
 ];
-const cityOptions = ["all", ...Array.from(new Set(projects.map((p) => p.city)))];
+const cityOptions: Option[] = [
+  { value: "all", label: "All regions" },
+  ...Array.from(new Set(projects.map((p) => p.city))).map((c) => ({ value: c, label: c })),
+];
+
+function FilterDropdown({
+  label,
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  label: string;
+  value: string;
+  options: Option[];
+  onChange: (value: string) => void;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const selected = options.find((o) => o.value === value) ?? options[0];
+  const isFiltered = value !== "all";
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className={cn("relative", className)}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={label}
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "flex min-h-11 w-full items-center justify-between gap-2 rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors",
+          isFiltered
+            ? "border-ink bg-ink text-white"
+            : "border-line bg-canvas/70 text-ink hover:border-ink/40 hover:bg-canvas",
+        )}
+      >
+        <span className="truncate">{selected.label}</span>
+        <ChevronDown
+          className={cn("h-4 w-4 shrink-0 transition-transform duration-200", open && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id={listId}
+            role="listbox"
+            aria-label={label}
+            initial={{ opacity: 0, y: 6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute right-0 left-0 z-30 mt-2 min-w-[11rem] origin-top rounded-2xl border border-ink/10 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(18,20,20,0.35)] sm:left-auto"
+          >
+            {options.map((opt) => {
+              const active = opt.value === value;
+              return (
+                <li key={opt.value} role="option" aria-selected={active}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(opt.value);
+                      setOpen(false);
+                    }}
+                    className={cn(
+                      "flex min-h-10 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors",
+                      active ? "bg-accent-soft font-semibold text-ink" : "text-ink-soft hover:bg-canvas",
+                    )}
+                  >
+                    <span className="truncate">{opt.label}</span>
+                    {active && <Check className="h-4 w-4 shrink-0 text-accent-deep" aria-hidden="true" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 /** Filterable project grid. Filters live in the URL so a filtered view can be shared. */
 export function ProjectsExplorer() {
@@ -43,8 +148,18 @@ export function ProjectsExplorer() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Filter by sector" className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
+        {/* Phone view: compact dropdown menu for category */}
+        <FilterDropdown
+          label="Filter by category"
+          value={sector}
+          options={sectorOptions}
+          onChange={(v) => setFilter("sector", v)}
+          className="sm:hidden"
+        />
+
+        {/* Tablet & desktop: horizontal pill buttons */}
+        <div role="group" aria-label="Filter by sector" className="hidden flex-wrap gap-1.5 sm:flex">
           {sectorOptions.map((o) => (
             <button
               key={o.value}
@@ -60,32 +175,22 @@ export function ProjectsExplorer() {
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2 px-1 pb-1 lg:p-0">
-          <label className="sr-only" htmlFor="filter-status">
-            Status
-          </label>
-          <select
-            id="filter-status"
+
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:p-0">
+          <FilterDropdown
+            label="Filter by status"
             value={status}
-            onChange={(e) => setFilter("status", e.target.value)}
-            className="field w-auto rounded-full py-2.5"
-          >
-            {statusOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <label className="sr-only" htmlFor="filter-city">
-            City
-          </label>
-          <select id="filter-city" value={city} onChange={(e) => setFilter("city", e.target.value)} className="field w-auto rounded-full py-2.5">
-            {cityOptions.map((c) => (
-              <option key={c} value={c}>
-                {c === "all" ? "All cities" : c}
-              </option>
-            ))}
-          </select>
+            options={statusOptions}
+            onChange={(v) => setFilter("status", v)}
+            className="sm:min-w-[8.5rem]"
+          />
+          <FilterDropdown
+            label="Filter by region"
+            value={city}
+            options={cityOptions}
+            onChange={(v) => setFilter("city", v)}
+            className="sm:min-w-[9.5rem]"
+          />
         </div>
       </div>
 
