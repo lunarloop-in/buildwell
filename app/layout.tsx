@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.legalName,
     locale: "en_IN",
-    images: [{ url: "/images/hero-bridge.jpg", width: 2688, height: 1512, alt: "Griha Design & Construction" }],
+    images: [{ url: "/images/hero-griha.jpg", width: 2688, height: 1512, alt: "Griha Design & Construction" }],
   },
 };
 
