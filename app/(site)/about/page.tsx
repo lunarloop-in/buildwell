@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
 import { StatsBand } from "@/components/sections/StatsBand";
+import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { ButtonLink, SectionHeading } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -189,6 +190,11 @@ export default function AboutPage() {
             ))}
           </RevealGroup>
         </div>
+      </section>
+
+      <section className="container-bw pt-14 sm:pt-28" aria-labelledby="faq-heading">
+        <SectionHeading eyebrow="FAQ" title={<span id="faq-heading">Questions clients ask first.</span>} className="mb-10" />
+        <Faq />
       </section>
 
       <CtaBand

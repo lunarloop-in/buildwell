@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProjectsExplorer, ProjectsGridFallback } from "@/components/projects/ProjectsExplorer";
+import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/layout/CtaBand";
+import { SectionHeading } from "@/components/ui/Button";
 import { projects } from "@/content/projects";
 import { formatSqft } from "@/lib/format";
 
@@ -44,6 +46,11 @@ export default function ProjectsPage() {
         <Suspense fallback={<ProjectsGridFallback />}>
           <ProjectsExplorer />
         </Suspense>
+      </section>
+
+      <section className="container-bw pt-8 sm:pt-12" aria-labelledby="faq-heading">
+        <SectionHeading eyebrow="FAQ" title={<span id="faq-heading">Questions clients ask first.</span>} className="mb-10" />
+        <Faq />
       </section>
 
       <CtaBand title="Want your project on this page next year?" />
