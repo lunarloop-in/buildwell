@@ -49,7 +49,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO: full-width panoramic bridge & crane photography with bright morning mist behind the right-column typography. */}
+      {/* HERO: full-width modern architectural residence backdrop with bright scrim behind the right-column typography. */}
       <section className="relative isolate flex flex-col overflow-hidden bg-white pt-[76px] lg:block">
         {/* Background image (stacks below headline on mobile, full-bleed backdrop on desktop). */}
         <div
@@ -57,17 +57,17 @@ export default function HomePage() {
           aria-hidden="true"
         >
           <Image
-            src="/images/hero-bridge.jpg"
+            src="/images/hero-griha.jpg"
             alt=""
             fill
             preload
             quality={92}
             sizes="100vw"
-            className="animate-slow-zoom object-cover object-[22%_center] lg:object-left"
+            className="animate-slow-zoom object-cover object-[24%_center] lg:object-left"
           />
-          {/* Soft mist scrim for crisp text legibility on the right half and smooth top edge on mobile. */}
+          {/* Soft scrim for crisp text legibility on the right half and smooth top edge on mobile. */}
           <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-white via-transparent to-transparent lg:hidden" />
-          <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-linear-to-r lg:from-transparent lg:from-35% lg:via-white/75 lg:via-54% lg:to-white/95" />
+          <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-linear-to-r lg:from-transparent lg:from-34% lg:via-white/82 lg:via-52% lg:to-white/96" />
         </div>
 
         <div className="container-bw relative z-10 order-1">
