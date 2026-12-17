@@ -5,17 +5,17 @@ import { cn } from "@/lib/format";
 type Variant = "accent" | "dark" | "light" | "outline";
 
 const styles: Record<Variant, string> = {
-  accent: "bg-accent text-ink hover:bg-accent-hover",
+  accent: "bg-accent text-white hover:bg-accent-hover",
   dark: "bg-ink text-white hover:bg-ink-soft",
   light: "bg-white text-ink hover:bg-sand",
-  outline: "border border-ink/15 bg-transparent text-ink hover:border-ink hover:bg-white",
+  outline: "border border-ink/15 bg-transparent text-ink hover:border-accent hover:bg-accent-soft hover:text-accent-deep",
 };
 
 const arrowStyles: Record<Variant, string> = {
-  accent: "bg-ink text-white",
-  dark: "bg-accent text-ink",
-  light: "bg-ink text-white",
-  outline: "bg-ink text-white",
+  accent: "bg-white text-ink",
+  dark: "bg-accent text-white",
+  light: "bg-accent text-white",
+  outline: "bg-ink text-white group-hover:bg-accent",
 };
 
 type Props = {
@@ -33,23 +33,23 @@ export function ButtonLink({ href, children, variant = "accent", className, arro
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-3 rounded-full font-semibold transition-colors duration-300",
-        size === "lg" ? "py-2 pr-2 pl-6 text-base" : "py-1.5 pr-1.5 pl-5 text-sm",
-        !arrow && (size === "lg" ? "pr-6" : "pr-5"),
+        "group inline-flex items-center gap-3.5 rounded-full font-semibold transition-colors duration-300",
+        size === "lg" ? "py-3 pr-3 pl-8 text-lg" : "py-2.5 pr-2.5 pl-7 text-base",
+        !arrow && (size === "lg" ? "pr-8" : "pr-7"),
         styles[variant],
         className,
       )}
     >
-      <span className={cn(!arrow && (size === "lg" ? "py-2" : "py-1.5"))}>{children}</span>
+      <span className={cn(!arrow && (size === "lg" ? "py-1.5" : "py-1"))}>{children}</span>
       {arrow && (
         <span
           className={cn(
             "grid place-items-center rounded-full transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:rotate-45",
-            size === "lg" ? "h-10 w-10" : "h-8 w-8",
+            size === "lg" ? "h-12 w-12" : "h-10 w-10",
             arrowStyles[variant],
           )}
         >
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowUpRight className={cn(size === "lg" ? "h-5 w-5" : "h-4 w-4")} aria-hidden="true" />
         </span>
       )}
     </Link>

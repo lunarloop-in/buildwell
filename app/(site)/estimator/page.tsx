@@ -7,9 +7,9 @@ import { Eyebrow, SectionHeading } from "@/components/ui/Button";
 import { faqs } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Construction & Interior Cost Estimator | Dibrugarh, Assam & NE India",
+  title: "Cost Estimator",
   description:
-    "Get an indicative residential, commercial or interior cost range for projects across Dibrugarh, Assam, Arunachal Pradesh and Nagaland.",
+    "Indicative residential, commercial and interior planning range for projects in Dibrugarh and Assam by Griha Design & Construction.",
 };
 
 export default function EstimatorPage() {
@@ -17,11 +17,13 @@ export default function EstimatorPage() {
     <>
       <section className="container-bw pt-28 sm:pt-32">
         <div className="animate-rise mb-10 max-w-3xl">
-          <Eyebrow>Cost estimator</Eyebrow>
-          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold sm:text-6xl">What will your building cost?</h1>
+          <Eyebrow>Planning Estimator</Eyebrow>
+          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold text-ink sm:text-6xl">
+            Estimate an indicative project range.
+          </h1>
           <p className="mt-5 text-lg text-muted">
-            Five quick choices give you an indicative range in rupees and a typical timeline. When you are ready, send
-            the numbers straight to our team with one click.
+            Select your project category, scope, location and approximate area for an indicative planning figure, then
+            share it with our Dibrugarh team for a detailed discussion.
           </p>
         </div>
         <Suspense fallback={<Estimator />}>
@@ -30,11 +32,11 @@ export default function EstimatorPage() {
       </section>
 
       <section className="container-bw pt-20 sm:pt-28" aria-labelledby="faq-heading">
-        <SectionHeading eyebrow="Good to know" title={<span id="faq-heading">How we price a project</span>} className="mb-10" />
-        <Faq items={faqs.slice(0, 3)} />
+        <SectionHeading eyebrow="Good to know" title={<span id="faq-heading">Frequently asked questions</span>} className="mb-10" />
+        <Faq items={faqs} />
       </section>
 
-      <CtaBand title="Ready for a grounded cost estimate?" text="Walk into our Chowkidingee studio (free parking) or call +91 94355 92093 to arrange soil testing, architectural layouts and a tailored BOQ." />
+      <CtaBand title="Ready to discuss your project?" />
     </>
   );
 }

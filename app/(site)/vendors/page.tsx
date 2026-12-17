@@ -6,37 +6,37 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { VENDOR_CATEGORIES } from "@/lib/validation";
 
 export const metadata: Metadata = {
-  title: "Vendor and Partner Registration",
-  description: "Register as a subcontractor, material supplier or consultant for Griha Design & Construction projects in Assam, Arunachal Pradesh and Nagaland.",
+  title: "Vendors & Partners",
+  description:
+    "Register as a trade partner, material supplier or technical consultant with Griha Design & Construction in Dibrugarh, Assam.",
 };
 
 const reasons = [
-  { icon: BadgeIndianRupee, title: "Clear billing", text: "Certified bills tracked transparently against site milestones." },
-  { icon: CalendarRange, title: "Regional projects", text: "Residential and commercial sites across Assam, Arunachal Pradesh and Nagaland." },
-  { icon: Handshake, title: "Direct coordination", text: "Clear scopes and drawings reviewed directly with our Dibrugarh studio." },
-  { icon: TrendingUp, title: "Long-term partners", text: "Reliable trades and suppliers become repeat partners across projects." },
+  { icon: BadgeIndianRupee, title: "Clear documentation", text: "Structured work scopes and transparent milestone tracking." },
+  { icon: CalendarRange, title: "Local coordination", text: "Projects coordinated directly from our Chowkidingee, Dibrugarh office." },
+  { icon: Handshake, title: "Design-led execution", text: "Clear architectural and interior drawings before site work begins." },
+  { icon: TrendingUp, title: "Reliable partnerships", text: "Building dependable working relationships with skilled trades and suppliers." },
 ];
 
-const steps = ["Register online", "Document check", "Pre-qualification visit", "Approved vendor list"];
+const steps = ["Submit registration", "Profile review", "Scope discussion", "Partner onboarding"];
 
 export default function VendorsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Vendors & partners"
-        title="Build with us."
-        intro="We work with hundreds of subcontractors, suppliers and consultants. If you deliver quality on time, we want to hear from you."
+        eyebrow="Vendors & Partners"
+        title="Collaborate with Griha."
+        intro="We welcome enquiries from skilled trades, material suppliers and technical consultants interested in collaborating on architectural, interior and construction scopes."
         image="/images/site-carpentry.jpg"
-        imageAlt="Carpenters working on formwork on site"
-        crumbs={[{ label: "Vendors" }]}
+        imageAlt="Woodwork and carpentry execution"
       />
 
-      <section className="container-bw py-16 sm:py-20" aria-label="Why partner with Griha Design and Construction">
+      <section className="container-bw py-16 sm:py-20" aria-label="Partnering with Griha Design and Construction">
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
-            <RevealItem key={r.title} className="rounded-[var(--radius-card)] bg-white p-7">
-              <r.icon className="h-8 w-8 text-accent-deep" aria-hidden="true" />
-              <h2 className="mt-6 text-lg font-bold">{r.title}</h2>
+            <RevealItem key={r.title} className="rounded-[var(--radius-card)] border border-line bg-white p-7">
+              <r.icon className="h-8 w-8 text-accent" aria-hidden="true" />
+              <h2 className="mt-6 text-lg font-bold text-ink">{r.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{r.text}</p>
             </RevealItem>
           ))}
@@ -48,22 +48,22 @@ export default function VendorsPage() {
           <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[var(--radius-card)] bg-ink p-7 text-white sm:p-8">
               <h2 id="register-heading" className="text-3xl font-bold">
-                Register in five minutes
+                Partner registration
               </h2>
               <ol className="mt-8 space-y-4">
                 {steps.map((s, i) => (
                   <li key={s} className="flex items-center gap-4">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-accent font-bold text-ink">{i + 1}</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-accent font-bold text-white">{i + 1}</span>
                     <span className="font-medium">{s}</span>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="rounded-[var(--radius-card)] bg-white p-7 sm:p-8">
-              <h3 className="font-bold">Categories we register</h3>
+            <div className="rounded-[var(--radius-card)] border border-line bg-white p-7 sm:p-8">
+              <h3 className="font-bold text-ink">Trade &amp; supply categories</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {VENDOR_CATEGORIES.map((c) => (
-                  <li key={c} className="rounded-full bg-canvas px-3 py-1.5 text-sm">
+                  <li key={c} className="rounded-full bg-canvas px-3 py-1.5 text-sm text-ink-soft">
                     {c}
                   </li>
                 ))}

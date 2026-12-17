@@ -4,7 +4,7 @@ import { sectors } from "@/content/sectors";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/services", "/projects", "/process-quality", "/estimator", "/book-a-visit", "/contact", "/vendors", "/brochure", "/privacy", "/terms"];
+  const pages = ["", "/about", "/services", "/projects", "/process", "/contact", "/estimator", "/book-a-visit", "/vendors", "/brochure", "/privacy", "/terms"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}`, priority: p === "" ? 1 : 0.7 })),
     ...sectors.map((s) => ({ url: `${site.url}/services/${s.slug}`, priority: 0.8 })),

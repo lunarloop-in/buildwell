@@ -5,18 +5,17 @@ export function LegalPage({
   title,
   intro,
   updated,
-  crumb,
   sections,
 }: {
   title: string;
   intro: string;
   updated: string;
-  crumb: string;
+  crumb?: string;
   sections: { id?: string; heading: string; body: React.ReactNode }[];
 }) {
   return (
     <>
-      <PageHero eyebrow={`Last updated ${updated}`} title={title} intro={intro} crumbs={[{ label: crumb }]} />
+      <PageHero eyebrow={`Last updated ${updated}`} title={title} intro={intro} />
       <section className="container-bw py-12 sm:py-16">
         <div className="grid gap-10 rounded-[var(--radius-panel)] bg-white p-7 sm:p-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
           <nav aria-label="On this page" className="hidden lg:block">

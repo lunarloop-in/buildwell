@@ -4,25 +4,25 @@ import { budgetBands } from "@/lib/estimator";
 // Shared by the browser (instant feedback) and the server actions (the real check).
 
 export const SECTORS = ["residential", "commercial", "interiors"] as const;
-export const CITIES = ["Dibrugarh", "Assam (Other)", "Arunachal Pradesh", "Nagaland", "Other"] as const;
+export const CITIES = ["Dibrugarh", "Assam (Other)", "Other"] as const;
 export const TIMELINES = ["Immediate / this month", "1 to 3 months", "3 to 6 months", "Just exploring"] as const;
-export const SLOTS = ["10:00 to 12:00 (Mon–Sat)", "12:00 to 14:00", "14:00 to 16:00", "16:00 to 18:00"] as const;
+export const SLOTS = ["Morning (10:00 – 13:00)", "Afternoon (13:00 – 16:00)", "Evening (16:00 – 18:00)"] as const;
 export const SCOPES = [
-  "Architectural layouts",
-  "Structural & municipal drawings",
-  "Cost estimation & soil testing",
-  "3D elevations & walkthroughs",
-  "Interior design",
-  "End-to-end construction",
+  "Architecture & Consultancy",
+  "Interior Design",
+  "Building Construction",
+  "Alteration & Maintenance",
+  "Civil Engineering",
+  "Completion & Finishing",
+  "Doors, Windows & Fitted Elements",
 ] as const;
 export const VENDOR_CATEGORIES = [
-  "Civil contractor",
-  "MEP & electrical",
-  "Glazing & facade",
-  "Interiors & carpentry",
+  "Civil & structural works",
+  "Interior & carpentry",
+  "Painting, plastering & tiling",
+  "Doors, windows & glazing",
   "Material supplier",
-  "Soil testing & survey",
-  "Structural consultant",
+  "Engineering & technical consultancy",
 ] as const;
 
 const required = (label: string) => z.string().trim().min(1, `Please enter ${label}.`);

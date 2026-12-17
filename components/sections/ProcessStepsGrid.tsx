@@ -50,7 +50,7 @@ export function ProcessStepsGrid({ steps }: { steps: readonly ProcessStep[] }) {
                     layoutId="process-step-highlight"
                     exit={{ opacity: 0, transition: { duration: 0.16 } }}
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                    className="pointer-events-none absolute inset-0 z-0 bg-white shadow-[inset_0_3px_0_0_var(--color-accent-deep)]"
+                    className="pointer-events-none absolute inset-0 z-0 bg-white shadow-[inset_0_3px_0_0_var(--color-accent)]"
                     aria-hidden="true"
                   />
                 )}
@@ -62,14 +62,9 @@ export function ProcessStepsGrid({ steps }: { steps: readonly ProcessStep[] }) {
                   isActive && "-translate-y-0.5",
                 )}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold text-accent-deep">
-                    Step {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={cn("text-xs transition-colors duration-300", isActive ? "font-medium text-ink" : "text-muted")}>
-                    {step.duration}
-                  </span>
-                </div>
+                <span className="font-display text-sm font-bold text-accent-deep">
+                  0{i + 1}
+                </span>
                 <h3 className="mt-8 text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
               </div>

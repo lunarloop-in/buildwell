@@ -19,8 +19,8 @@ export default function PrivacyPage() {
           heading: "Studio enquiries",
           body: (
             <p>
-              {site.legalName} (ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam 786001) uses any details submitted via
-              this website solely to respond to consultation or estimate requests.
+              {site.legalName} ({site.hq.address}; Udyam Registration: {site.udyam}) uses details submitted via this
+              website solely to respond to consultation or project enquiries.
             </p>
           ),
         },

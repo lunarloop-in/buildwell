@@ -289,7 +289,7 @@ export function ChoiceField({
               />
               <span
                 className={cn(
-                  "inline-flex items-center rounded-full border bg-white px-4 py-2.5 text-sm font-medium transition-colors duration-200",
+                  "inline-flex items-center rounded-full border bg-white px-5 py-3 text-base font-medium transition-colors duration-200",
                   "peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink",
                   error ? "border-[#c2410c]" : "border-line",
                 )}
@@ -352,13 +352,13 @@ export function SubmitButton({ pending, children, className }: { pending: boolea
       type="submit"
       disabled={pending}
       className={cn(
-        "group inline-flex items-center justify-center gap-3 rounded-full bg-accent py-2 pr-2 pl-6 font-semibold text-ink transition-colors duration-300 hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70",
+        "group inline-flex items-center justify-center gap-3.5 rounded-full bg-accent py-3 pr-3 pl-8 text-base font-semibold text-white transition-colors duration-300 hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70",
         className,
       )}
     >
       <span>{pending ? "Sending…" : children}</span>
-      <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45">
-        {pending ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+      <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-transform duration-300 group-hover:rotate-45">
+        {pending ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" /> : <ArrowUpRight className="h-5 w-5" aria-hidden="true" />}
       </span>
     </button>
   );
@@ -387,7 +387,7 @@ export function SuccessPanel({
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 0.15, type: "spring", stiffness: 260, damping: 16 }}
-        className="grid h-16 w-16 place-items-center rounded-full bg-accent"
+        className="grid h-16 w-16 place-items-center rounded-full bg-accent text-white"
       >
         <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
       </motion.span>

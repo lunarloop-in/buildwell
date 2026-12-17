@@ -11,18 +11,14 @@ import { cn } from "@/lib/format";
 type Option = { value: string; label: string };
 
 const sectorOptions: Option[] = [
-  { value: "all", label: "All projects" },
+  { value: "all", label: "All categories" },
   { value: "residential", label: "Residential" },
   { value: "commercial", label: "Commercial" },
-  { value: "interiors", label: "Interiors & 3D" },
+  { value: "interiors", label: "Interiors & Finishing" },
 ];
-const statusOptions: Option[] = [
-  { value: "all", label: "Any status" },
-  { value: "Completed", label: "Completed" },
-  { value: "Ongoing", label: "Ongoing" },
-];
+
 const cityOptions: Option[] = [
-  { value: "all", label: "All regions" },
+  { value: "all", label: "All locations" },
   ...Array.from(new Set(projects.map((p) => p.city))).map((c) => ({ value: c, label: c })),
 ];
 
@@ -71,9 +67,9 @@ function FilterDropdown({
         aria-label={label}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex min-h-11 w-full items-center justify-between gap-2 rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors",
+          "flex min-h-12 w-full items-center justify-between gap-2 rounded-full border px-5 py-3 text-left text-base font-semibold transition-colors",
           isFiltered
-            ? "border-ink bg-ink text-white"
+            ? "border-accent bg-accent text-white"
             : "border-line bg-canvas/70 text-ink hover:border-ink/40 hover:bg-canvas",
         )}
       >
@@ -94,7 +90,7 @@ function FilterDropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 left-0 z-30 mt-2 min-w-[11rem] origin-top rounded-2xl border border-ink/10 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(18,20,20,0.35)] sm:left-auto"
+            className="absolute right-0 left-0 z-30 mt-2 min-w-[11rem] origin-top rounded-2xl border border-ink/10 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(38,38,38,0.35)] sm:left-auto"
           >
             {options.map((opt) => {
               const active = opt.value === value;
@@ -108,7 +104,7 @@ function FilterDropdown({
                     }}
                     className={cn(
                       "flex min-h-10 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors",
-                      active ? "bg-accent-soft font-semibold text-ink" : "text-ink-soft hover:bg-canvas",
+                      active ? "bg-accent-soft font-semibold text-accent-deep" : "text-ink-soft hover:bg-canvas",
                     )}
                   >
                     <span className="truncate">{opt.label}</span>
@@ -124,14 +120,13 @@ function FilterDropdown({
   );
 }
 
-/** Filterable project grid. Filters live in the URL so a filtered view can be shared. */
+/** Filterable selected-project gallery. Filters live in the URL so a filtered view can be shared. */
 export function ProjectsExplorer() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   const sector = params.get("sector") ?? "all";
-  const status = params.get("status") ?? "all";
   const city = params.get("city") ?? "all";
 
   const setFilter = (key: string, value: string) => {
@@ -143,12 +138,12 @@ export function ProjectsExplorer() {
   };
 
   const visible = projects.filter(
-    (p) => (sector === "all" || p.sector === sector) && (status === "all" || p.status === status) && (city === "all" || p.city === city),
+    (p) => (sector === "all" || p.sector === sector) && (city === "all" || p.city === city),
   );
 
   return (
     <div>
-      <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-line bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Phone view: compact dropdown menu for category */}
         <FilterDropdown
           label="Filter by category"
@@ -159,7 +154,7 @@ export function ProjectsExplorer() {
         />
 
         {/* Tablet & desktop: horizontal pill buttons */}
-        <div role="group" aria-label="Filter by sector" className="hidden flex-wrap gap-1.5 sm:flex">
+        <div role="group" aria-label="Filter by category" className="hidden flex-wrap gap-1.5 sm:flex">
           {sectorOptions.map((o) => (
             <button
               key={o.value}
@@ -167,8 +162,8 @@ export function ProjectsExplorer() {
               onClick={() => setFilter("sector", o.value)}
               aria-pressed={sector === o.value}
               className={cn(
-                "rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300",
-                sector === o.value ? "bg-ink text-white" : "text-ink-soft hover:bg-canvas",
+                "rounded-full px-5 py-3 text-base font-semibold transition-colors duration-300",
+                sector === o.value ? "bg-accent text-white" : "text-ink-soft hover:bg-canvas",
               )}
             >
               {o.label}
@@ -176,29 +171,18 @@ export function ProjectsExplorer() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:p-0">
+        <div className="sm:flex sm:flex-wrap lg:p-0">
           <FilterDropdown
-            label="Filter by status"
-            value={status}
-            options={statusOptions}
-            onChange={(v) => setFilter("status", v)}
-            className="sm:min-w-[8.5rem]"
-          />
-          <FilterDropdown
-            label="Filter by region"
+            label="Filter by location"
             value={city}
             options={cityOptions}
             onChange={(v) => setFilter("city", v)}
-            className="sm:min-w-[9.5rem]"
+            className="sm:min-w-[10.5rem]"
           />
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-muted" aria-live="polite">
-        Showing {visible.length} of {projects.length} projects
-      </p>
-
-      <motion.div layout className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((p) => (
             <motion.div
@@ -217,7 +201,7 @@ export function ProjectsExplorer() {
 
       {visible.length === 0 && (
         <div className="mt-4 rounded-[var(--radius-card)] bg-white p-10 text-center">
-          <p className="font-display text-xl font-bold">No projects match these filters.</p>
+          <p className="font-display text-xl font-bold">No gallery items match these filters.</p>
           <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="mt-4 font-semibold text-accent-deep underline underline-offset-4">
             Clear filters
           </button>

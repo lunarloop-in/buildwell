@@ -1,95 +1,100 @@
-// Content configuration for Griha Design & Construction (Dibrugarh, Assam).
+// Verified company configuration for Griha Design & Construction (Dibrugarh, Assam).
 
 export const site = {
   name: "Griha",
   legalName: "Griha Design & Construction",
-  tagline: "Architecture, interior design and construction from concept to execution.",
+  tagline: "Architecture • Interior Design • Construction",
+  positioning:
+    "A Dibrugarh-based, design-led practice focused on planning and shaping functional, considered spaces, supported by construction and interior execution capabilities under one registered enterprise.",
   description:
-    "Griha Design & Construction is a full-service architecture, interior design and construction firm based in Dibrugarh, Assam, handling residential and commercial projects across Assam, Arunachal Pradesh and Nagaland.",
+    "Griha Design & Construction in Dibrugarh, Assam — a design-led practice offering architectural & engineering consultancy, interior design, building construction, alteration & maintenance, civil engineering, and finishing execution under one registered enterprise (UDYAM-AS-10-0056195).",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  phone: "+91 94355 92093",
-  phoneHref: "tel:+919435592093",
-  whatsappHref: "https://wa.me/919435592093",
-  email: "grihadesign786@gmail.com",
-  hours: "Mon – Sat: 10:00 AM – 6:00 PM | Sun: 12:00 PM – 6:00 PM",
-  hoursShort: "Mon–Sat 10 AM–6 PM · Sun 12–6 PM",
-  hq: {
-    line1: "ASTC Bus Stand, Chowkidingee",
-    line2: "Dibrugarh, Assam 786001",
-    altPinNote: "Also listed under PIN 786003 on some directories",
-    mapQuery: "ASTC Bus Stand Chowkidingee Dibrugarh Assam 786001",
+  established: "23 March 2025",
+  establishedShort: "23/03/2025",
+  udyam: "UDYAM-AS-10-0056195",
+  registration: {
+    enterpriseName: "Griha Design & Construction",
+    udyamNumber: "UDYAM-AS-10-0056195",
+    enterpriseCategory: "Micro",
+    classificationYear: "2026-27",
+    classificationDate: "23/09/2026",
+    majorActivity: "Services",
+    incorporationDate: "23/03/2025",
+    commencementDate: "23/03/2025",
+    udyamRegistrationDate: "23/09/2026",
+    socialCategory: "General",
   },
-  parking: "Free parking available on site",
-  consultationNote:
-    "Onsite consultations are available as walk-ins or scheduled directly via phone or WhatsApp (no separate online booking portal).",
-  entityNote:
-    "Public listings do not disclose founder names or incorporation dates for Griha Design & Construction (ASTC Bus Stand, Chowkidingee, Dibrugarh). It is a separate business from Griha Architects & Planners (founded in 2013 near the TV Centre, Natun Nirmali Gaon, Dibrugarh).",
+  phone: "9435592093",
+  phoneHref: "tel:+919435592093",
+  email: "grihadesign786@gmail.com",
+  emailHref: "mailto:grihadesign786@gmail.com",
+  hq: {
+    address: "Shop 3, ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam - 786003",
+    line1: "Shop 3, ASTC Bus Stand, Chowkidingee",
+    line2: "Dibrugarh, Assam - 786003",
+    mapQuery: "ASTC Bus Stand Chowkidingee Dibrugarh Assam 786003",
+  },
+  socialPlaceholders: [
+    { platform: "Instagram", status: "To be confirmed before launch" },
+    { platform: "Facebook", status: "To be confirmed before launch" },
+    { platform: "LinkedIn", status: "To be confirmed before launch" },
+  ],
 };
 
 // Fixed rather than computed from the clock, so pages can be prerendered.
 export const CONTENT_YEAR = 2026;
 
-export const stats: { value: number; decimals?: number; suffix: string; label: string }[] = [
-  { value: 4.6, decimals: 1, suffix: "★", label: "Google rating (11 reviews)" },
-  { value: 3, suffix: "", label: "States served across the Northeast" },
-  { value: 4, suffix: "", label: "Core disciplines under one roof" },
-  { value: 7, suffix: " days", label: "Open every week with free parking" },
+export const verifiedHighlights = [
+  { label: "Established", value: "23 March 2025", note: "Commencement of business" },
+  { label: "Location", value: "Dibrugarh, Assam", note: "Shop 3, ASTC Bus Stand, Chowkidingee" },
+  { label: "Udyam Registration", value: "UDYAM-AS-10-0056195", note: "Micro Enterprise · Services" },
+  { label: "Core Services", value: "7 Service Areas", note: "12 registered NIC activities" },
 ];
 
-export const offices = [
-  { city: "Dibrugarh", area: "ASTC Bus Stand, Chowkidingee", role: "Studio & Consultations" },
-  { city: "Assam", area: "Upper Assam & Guwahati", role: "Service Coverage" },
-  { city: "Arunachal Pradesh", area: "Itanagar, Pasighat & beyond", role: "Service Coverage" },
-  { city: "Nagaland", area: "Dimapur, Kohima & beyond", role: "Service Coverage" },
-];
+export const cities = ["Dibrugarh", "Assam (Other)"];
 
-export const cities = offices.map((o) => o.city);
-
-export type NavItem = { label: string; href: string; children?: NavItem[] };
+export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "All services", href: "/services" },
-      { label: "Residential", href: "/services/residential" },
-      { label: "Commercial", href: "/services/commercial" },
-      { label: "Interiors & 3D", href: "/services/interiors" },
-    ],
-  },
-  { label: "Projects", href: "/projects" },
   { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Process", href: "/process" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav = [
   {
-    title: "Studio",
+    title: "Navigation",
     links: [
+      { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
-      { label: "Process & Quality", href: "/process-quality" },
-      { label: "All Projects", href: "/projects" },
-      { label: "Contact Us", href: "/contact" },
+      { label: "Services", href: "/services" },
+      { label: "Projects", href: "/projects" },
+      { label: "Process", href: "/process" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Services",
+    title: "Core Services",
     links: [
-      { label: "Residential", href: "/services/residential" },
-      { label: "Commercial", href: "/services/commercial" },
-      { label: "Interiors & 3D", href: "/services/interiors" },
-      { label: "All Services", href: "/services" },
+      { label: "Architecture & Consultancy", href: "/services#architecture-consultancy" },
+      { label: "Interior Design", href: "/services#interior-design" },
+      { label: "Building Construction", href: "/services#building-construction" },
+      { label: "Alteration & Maintenance", href: "/services#alteration-maintenance" },
+      { label: "Civil Engineering", href: "/services#civil-engineering" },
+      { label: "Completion & Finishing", href: "/services#completion-finishing" },
+      { label: "Doors, Windows & Fitted Elements", href: "/services#doors-windows-fitted" },
     ],
   },
   {
-    title: "Consultations",
+    title: "Enquiries & Info",
     links: [
-      { label: "Visit Chowkidingee Studio", href: "/contact" },
-      { label: "Request Cost Estimate", href: "/estimator" },
-      { label: "Phone / WhatsApp Inquiry", href: "/book-a-visit" },
-      { label: "Studio Profile", href: "/brochure" },
+      { label: "Send an Enquiry", href: "/contact" },
+      { label: "Consultation Request", href: "/book-a-visit" },
+      { label: "Cost Estimator", href: "/estimator" },
+      { label: "Company Profile", href: "/brochure" },
     ],
   },
 ];

@@ -12,7 +12,7 @@ import { cn, formatNumber } from "@/lib/format";
 const sectorCards: { id: SectorSlug; label: string; icon: typeof Building2 }[] = [
   { id: "residential", label: "Residential", icon: Home },
   { id: "commercial", label: "Commercial", icon: Building2 },
-  { id: "interiors", label: "Interiors & 3D", icon: Layers },
+  { id: "interiors", label: "Interiors & Finishing", icon: Layers },
 ];
 
 const MIN_AREA = 500;
@@ -186,8 +186,8 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
         </div>
         <p className="mt-4 flex gap-2.5 px-2 text-xs leading-relaxed text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          Indicative range for planning purposes. It excludes land, statutory fees, GST and site-specific foundation
-          conditions. Soil testing and architectural drawings are needed for an itemised estimate. See our{" "}
+          Indicative planning range only. Excludes land, statutory fees, taxes and site-specific foundation conditions.
+          Consult our Dibrugarh team for a project-specific estimate. See our{" "}
           <a href="/terms#estimator" className="underline">
             terms
           </a>

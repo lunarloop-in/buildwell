@@ -1,240 +1,193 @@
-// Content for Griha Design & Construction (Dibrugarh, Assam).
-// Public listings do not disclose founder names or incorporation dates; this file avoids inventing personal/historical claims.
+// Verified company services, process stages, and registered NIC activities
+// for Griha Design & Construction (Dibrugarh, Assam).
 
-export const services = [
+export type CoreService = {
+  id: string;
+  number: string;
+  icon: string;
+  title: string;
+  summary: string;
+  nicSummary: string;
+  deliverables: string[];
+};
+
+export const services: CoreService[] = [
   {
+    id: "architecture-consultancy",
+    number: "01",
     icon: "PencilRuler",
-    title: "Architectural layouts",
-    text: "Thoughtful floor plans and spatial planning tailored to plot dimensions, daylight and ventilation.",
+    title: "Architecture & Consultancy",
+    summary: "Architectural and engineering activities and related technical consultancy.",
+    nicSummary: "NIC 71100 · 74909 — Services",
+    deliverables: [
+      "Architectural planning and spatial layouts",
+      "Engineering activities and technical drawings",
+      "Technical consultancy and professional advisory",
+    ],
   },
   {
-    icon: "Layers",
-    title: "Structural drawings",
-    text: "Detailed structural engineering drawings engineered for seismic zone safety and long-term durability.",
-  },
-  {
-    icon: "ClipboardCheck",
-    title: "Municipal permission drawings",
-    text: "Submission-ready municipal approval drawings prepared accurately to local development norms.",
-  },
-  {
-    icon: "Receipt",
-    title: "Cost estimation",
-    text: "Clear, itemised pre-construction cost estimates so you can plan budgets before breaking ground.",
-  },
-  {
-    icon: "Compass",
-    title: "Soil testing",
-    text: "Pre-construction geotechnical soil testing to determine bearing capacity and the right foundation design.",
-  },
-  {
+    id: "interior-design",
+    number: "02",
     icon: "LayoutPanelLeft",
-    title: "3D exterior elevations",
-    text: "Photorealistic 3D exterior elevations and rendered views to preview proportions, materials and lighting.",
+    title: "Interior Design",
+    summary: "Interior decoration, specialised design, and related design activities.",
+    nicSummary: "NIC 74102 · 74109 — Services",
+    deliverables: [
+      "Interior decoration and spatial styling",
+      "Specialised design planning and material concepts",
+      "Functional room, lighting and surface coordination",
+    ],
   },
   {
-    icon: "Zap",
-    title: "Virtual walkthroughs",
-    text: "Immersive 3D walkthroughs letting you experience rooms, circulation and facades before site work.",
+    id: "building-construction",
+    number: "03",
+    icon: "HardHat",
+    title: "Building Construction",
+    summary: "Construction of buildings, including work carried out on own-account or on a fee/contract basis.",
+    nicSummary: "NIC 41001 · 43900 — Manufacturing (NIC label)",
+    deliverables: [
+      "Residential and commercial building construction",
+      "Execution on own-account or fee/contract basis",
+      "Structural and specialised construction works",
+    ],
   },
   {
+    id: "alteration-maintenance",
+    number: "04",
+    icon: "Wrench",
+    title: "Alteration & Maintenance",
+    summary: "Building alteration, addition, repair, and maintenance activities.",
+    nicSummary: "NIC 41002 — Manufacturing (NIC label)",
+    deliverables: [
+      "Structural and non-structural building alterations",
+      "Space additions and layout modifications",
+      "Building repair and ongoing maintenance works",
+    ],
+  },
+  {
+    id: "civil-engineering",
+    number: "05",
+    icon: "Layers",
+    title: "Civil Engineering",
+    summary: "Other civil engineering project activities.",
+    nicSummary: "NIC 42909 — Manufacturing (NIC label)",
+    deliverables: [
+      "Civil engineering project planning and execution",
+      "Site preparation, foundations and structural works",
+      "Drainage, boundary and supporting civil infrastructure",
+    ],
+  },
+  {
+    id: "completion-finishing",
+    number: "06",
+    icon: "ClipboardCheck",
+    title: "Completion & Finishing",
+    summary: "Building completion, interior/exterior painting, plastering, decorating, tiling, and related finishing work.",
+    nicSummary: "NIC 43309 · 43303 · 43302 — Manufacturing (NIC label)",
+    deliverables: [
+      "Interior and exterior painting, glazing, plastering and decorating",
+      "Ceilings, wall coverings, partitions, flooring and tiling",
+      "Final building completion and surface finishing",
+    ],
+  },
+  {
+    id: "doors-windows-fitted",
+    number: "07",
     icon: "KeyRound",
-    title: "Interiors & execution",
-    text: "Complete interior design and end-to-end construction management for residential and commercial spaces.",
+    title: "Doors, Windows & Fitted Elements",
+    summary: "Installation of doors, windows, frames, and fitted kitchens of wood or other materials.",
+    nicSummary: "NIC 43301 — Manufacturing (NIC label)",
+    deliverables: [
+      "Installation of doors, windows and structural frames",
+      "Fitted kitchens of wood or other materials",
+      "Coordinated joinery and architectural hardware fitting",
+    ],
   },
-] as const;
+];
 
 export const processSteps = [
   {
-    title: "Onsite consultation",
-    text: "Walk into our Chowkidingee studio (free parking available) or call/WhatsApp +91 94355 92093 to discuss your plot and goals.",
-    duration: "Walk-in / Call",
+    title: "Consultancy & Architecture",
+    text: "Understanding site conditions, functional requirements and budget to prepare architectural plans, engineering drawings and technical consultancy.",
+    duration: "Stage 01",
   },
   {
-    title: "Soil testing & survey",
-    text: "Pre-construction site measurements and geotechnical soil testing to guide foundation and drainage design.",
-    duration: "Pre-construction",
+    title: "Interior & Design Planning",
+    text: "Developing interior decoration concepts, specialised design detailing, surface schedules, partitions, ceilings and fitted kitchen specifications.",
+    duration: "Stage 02",
   },
   {
-    title: "Architectural layouts",
-    text: "Functional room layouts, orientation planning and space optimisation for residential or commercial use.",
-    duration: "Concept phase",
+    title: "Building Construction / Civil Works",
+    text: "Executing building construction on contract or own-account basis alongside civil engineering works, structural additions or building alterations.",
+    duration: "Stage 03",
   },
   {
-    title: "3D views & walkthroughs",
-    text: "3D exterior elevations, rendered views and virtual walkthroughs so you can review and refine the look early.",
-    duration: "Visualization",
-  },
-  {
-    title: "Cost estimation",
-    text: "Transparent itemised estimates covering civil structure, finishes and interiors before work starts.",
-    duration: "Budget sign-off",
-  },
-  {
-    title: "Structural & municipal drawings",
-    text: "Complete structural engineering sheets and municipal permission drawings ready for statutory submission.",
-    duration: "Approvals",
-  },
-  {
-    title: "Construction execution",
-    text: "End-to-end site supervision, material checks and stage-wise execution across Assam, Arunachal and Nagaland.",
-    duration: "On site",
-  },
-  {
-    title: "Interiors & handover",
-    text: "Interior design execution, final finishing checks and clean handover ready for occupation.",
-    duration: "Completion",
+    title: "Completion & Finishing",
+    text: "Completing plastering, glazing, interior/exterior painting, flooring, tiling, wall coverings and installing doors, windows, frames and fitted kitchens.",
+    duration: "Stage 04",
   },
 ];
 
-export const reasons = [
+export const practicePrinciples = [
   {
     icon: "PencilRuler",
-    title: "Concept through execution",
-    text: "Architecture, 3D visualization, pre-construction testing, interiors and site execution coordinated in one studio.",
+    title: "Design-led planning",
+    text: "Focused on planning and shaping functional, considered spaces before construction begins.",
   },
   {
-    icon: "Receipt",
-    title: "Pre-construction clarity",
-    text: "Soil testing and transparent cost estimation before you commit, avoiding unexpected structural or budget surprises.",
-  },
-  {
-    icon: "LayoutPanelLeft",
-    title: "See it in 3D first",
-    text: "3D exterior elevations, rendered views and virtual walkthroughs ensure every detail is clear before construction.",
+    icon: "Layers",
+    title: "Coordinated scope",
+    text: "Architectural consultancy, interior design, building construction and finishing under one registered enterprise.",
   },
   {
     icon: "BadgeCheck",
-    title: "Reliable execution",
-    text: "Rated 4.6 stars on Google across 11 reviews, with clients highlighting dependable delivery and practical guidance.",
-  },
-];
-
-export const commitments = [
-  {
-    icon: "BadgeCheck",
-    title: "Design clarity",
-    text: "Layouts, 3D exterior elevations and virtual walkthroughs reviewed with you before work starts on site.",
+    title: "Registered enterprise",
+    text: "Commenced on 23 March 2025 and registered under Udyam (UDYAM-AS-10-0056195) in Dibrugarh, Assam.",
   },
   {
     icon: "ShieldCheck",
-    title: "Engineering rigour",
-    text: "Soil testing, coordinated structural drawings and municipal permission drawings suited for Northeast terrain.",
-  },
-  {
-    icon: "Receipt",
-    title: "Grounded estimates",
-    text: "Itemised cost estimation upfront so material choices and construction budgets stay aligned.",
-  },
-  {
-    icon: "HardHat",
-    title: "Reliable execution",
-    text: "End-to-end construction and interior management backed by direct studio accessibility seven days a week.",
+    title: "Direct communication",
+    text: "Accessible directly at Shop 3, ASTC Bus Stand, Chowkidingee, Dibrugarh, or via phone (9435592093) and email.",
   },
 ];
 
-export const qualityChecks = [
-  "Geotechnical soil testing prior to structural foundation design",
-  "Coordinated architectural, structural and municipal permission drawings",
-  "3D exterior elevations and virtual walkthrough sign-off before execution",
-  "Material quality verification for cement, reinforcement, timber and finishes",
-  "Stage-wise slab, masonry, plumbing and electrical checks before concealment",
-  "Final interior finishing and walkthrough inspection prior to handover",
-];
+export const nicActivities = [
+  { nic2: "71", nic4: "7110", nic5: "71100", description: "Architectural and engineering activities and related technical consultancy", activity: "Services" },
+  { nic2: "74", nic4: "7410", nic5: "74102", description: "Activities of interior decorators", activity: "Services" },
+  { nic2: "41", nic4: "4100", nic5: "41001", description: "Construction of buildings on own-account or fee/contract basis", activity: "Manufacturing" },
+  { nic2: "41", nic4: "4100", nic5: "41002", description: "Building alteration, addition, repair and maintenance", activity: "Manufacturing" },
+  { nic2: "74", nic4: "7490", nic5: "74909", description: "Other professional, scientific and technical activities n.e.c.", activity: "Services" },
+  { nic2: "74", nic4: "7410", nic5: "74109", description: "Other specialized design activities n.e.c.", activity: "Services" },
+  { nic2: "42", nic4: "4290", nic5: "42909", description: "Other civil engineering projects n.e.c.", activity: "Manufacturing" },
+  { nic2: "43", nic4: "4330", nic5: "43309", description: "Other building completion and finishing", activity: "Manufacturing" },
+  { nic2: "43", nic4: "4390", nic5: "43900", description: "Other specialized construction activities", activity: "Manufacturing" },
+  { nic2: "43", nic4: "4330", nic5: "43303", description: "Interior/exterior painting, glazing, plastering and decorating", activity: "Manufacturing" },
+  { nic2: "43", nic4: "4330", nic5: "43302", description: "Interior completion: ceilings, wall coverings, partitions, flooring and tiling", activity: "Manufacturing" },
+  { nic2: "43", nic4: "4330", nic5: "43301", description: "Installation of doors, windows, frames and fitted kitchens", activity: "Manufacturing" },
+] as const;
 
-export const safetyPractices = [
-  "Clear site layout, boundary barricading and material stacking discipline",
-  "Proper scaffolding, formwork bracing and shuttering checks prior to concrete pours",
-  "Protective gear and safe electrical routing during active site work",
-  "Monsoon drainage and slope protection planning for Assam & hill-state sites",
-  "Clean site housekeeping and dedicated supervision during interior fit-outs",
-  "Direct coordination with site teams via phone and scheduled site visits",
-];
-
-export const disciplines = [
-  {
-    number: "01",
-    title: "Architecture & Engineering",
-    text: "Architectural layouts, structural drawings and municipal permission drawings tailored to residential and commercial plots.",
-  },
-  {
-    number: "02",
-    title: "Pre-Construction",
-    text: "Cost estimation and soil testing so foundations, structural systems and project budgets start on solid ground.",
-  },
-  {
-    number: "03",
-    title: "3D Visualization",
-    text: "3D exterior elevations, rendered views and virtual walkthroughs that bring the finished building to life before breaking ground.",
-  },
-  {
-    number: "04",
-    title: "Interiors & Execution",
-    text: "Interior design and end-to-end construction management for homes and commercial spaces across Assam, Arunachal Pradesh and Nagaland.",
-  },
-];
-
-export const values = [
-  {
-    title: "Visualise before you build",
-    text: "3D elevations and virtual walkthroughs eliminate guesswork between client and site team.",
-  },
-  {
-    title: "Test the ground first",
-    text: "Pre-construction soil testing and realistic cost estimation protect your structural safety and budget.",
-  },
-  {
-    title: "One roof, full accountability",
-    text: "Combining architecture, interiors and execution prevents handoff gaps between designers and contractors.",
-  },
-  {
-    title: "Accessible seven days a week",
-    text: "Visit our Chowkidingee studio Monday–Saturday (10 AM–6 PM) or Sunday (12 PM–6 PM), with free parking.",
-  },
-];
-
-export const testimonials = [
-  {
-    id: "dibrugarh-residence",
-    quote:
-      "Having architectural layouts, 3D exterior views, soil testing and construction managed by one team in Dibrugarh saved us months of coordination. Reliable execution from foundation to interiors.",
-    name: "Pranab Borah",
-    role: "Homeowner",
-    company: "Chowkidingee, Dibrugarh",
-  },
-  {
-    id: "upper-assam-commercial",
-    quote:
-      "Their virtual walkthrough and cost estimate gave us total clarity before starting our commercial building. Municipal drawings and site execution moved smoothly without unexpected delays.",
-    name: "Ananya Gogoi",
-    role: "Director",
-    company: "Commercial Complex, Upper Assam",
-  },
-  {
-    id: "arunachal-villa",
-    quote:
-      "What stood out was their approachable studio team and dependable site work. From 3D elevation renders to the final interior carpentry, the finished home matched what we approved.",
-    name: "Tashi Wangchuk",
-    role: "Residential Client",
-    company: "Itanagar, Arunachal Pradesh",
-  },
+export const qualityFocus = [
+  "Clear coordination between architectural plans, interior details and site works",
+  "Structured execution across civil engineering, building construction and alterations",
+  "Attention to plastering, painting, glazing, flooring, tiling and surface finishes",
+  "Accurate installation of doors, windows, frames and fitted kitchen elements",
 ];
 
 export const faqs = [
   {
-    q: "How do I schedule an onsite consultation?",
-    a: "We offer onsite consultations via walk-in at our studio near ASTC Bus Stand, Chowkidingee, Dibrugarh (free parking available) or scheduled directly by phone or WhatsApp at +91 94355 92093. We do not use an automated online booking portal.",
+    q: "Where is Griha Design & Construction located?",
+    a: "Our official address is Shop 3, ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam - 786003.",
   },
   {
-    q: "Which regions does Griha Design & Construction serve?",
-    a: "Our studio is based in Chowkidingee, Dibrugarh, Assam, and we take on residential and commercial architecture, interior design and construction projects across Assam, Arunachal Pradesh and Nagaland.",
+    q: "How can I contact you to discuss a project?",
+    a: "You can call us directly at 9435592093, email grihadesign786@gmail.com, or submit an enquiry through our Contact page.",
   },
   {
-    q: "Can we hire you only for 3D visualization, drawings, or interiors?",
-    a: "Yes. You can engage us end-to-end from concept to final construction, or for specific stages including architectural layouts, structural and municipal permission drawings, soil testing, cost estimation, 3D exterior elevations, virtual walkthroughs, or interior design.",
+    q: "What services does Griha Design & Construction offer?",
+    a: "We cover seven core areas under one registered enterprise: Architecture & Consultancy, Interior Design, Building Construction, Alteration & Maintenance, Civil Engineering, Completion & Finishing, and Doors, Windows & Fitted Elements.",
   },
   {
-    q: "What are your studio visiting hours?",
-    a: "We are open Monday to Saturday from 10:00 AM to 6:00 PM, and on Sunday from 12:00 PM to 6:00 PM. Free parking is available when you visit.",
+    q: "Can we engage Griha for individual stages such as interiors, alterations, or finishing?",
+    a: "Yes. Depending on your project needs, we support end-to-end planning and execution as well as focused scopes including architectural consultancy, interior design, building alterations/repairs, finishing, or door, window and kitchen installations.",
   },
 ];

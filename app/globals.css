@@ -2,25 +2,24 @@
 
 /*
   Griha Design & Construction design tokens.
-  Quiet architectural palette: white and mist neutrals, charcoal ink, and a muted sage accent
-  taken from natural landscape tones. accent is light (dark text sits on it, and it reads on dark
-  panels); accent-deep is the moss shade for text and icons on light backgrounds.
+  Clean architectural palette anchored in logo orange (#F95700) and logo charcoal (#262626)
+  against crisp #FFFFFF and #F8F8F8 surfaces.
 */
 @theme {
-  --color-canvas: #f5f5f3;
-  --color-sand: #e6e7e3;
+  --color-canvas: #f8f8f8;
+  --color-sand: #efefef;
   --color-paper: #ffffff;
-  --color-ink: #121414;
-  --color-ink-soft: #2a2d2d;
-  --color-muted: #616662;
-  --color-line: #dfe0dc;
-  --color-accent: #c9cfb3;
-  --color-accent-hover: #b5bd9c;
-  --color-accent-deep: #4f5a3c;
-  --color-accent-soft: #edefe6;
+  --color-ink: #262626;
+  --color-ink-soft: #3d3d3d;
+  --color-muted: #595959;
+  --color-line: #e5e5e5;
+  --color-accent: #f95700;
+  --color-accent-hover: #dc4c00;
+  --color-accent-deep: #c84300;
+  --color-accent-soft: #fff3ec;
 
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.75rem;
   --radius-panel: 2.25rem;
@@ -47,16 +46,16 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-deep);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -106,8 +105,8 @@
   /* Same grid for light panels */
   .blueprint-grid-dark {
     background-image:
-      linear-gradient(rgb(18 20 20 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(18 20 20 / 0.06) 1px, transparent 1px);
+      linear-gradient(rgb(38 38 38 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(38 38 38 / 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
@@ -128,8 +127,8 @@
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(79 90 60 / 0.22);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(249 87 0 / 0.2);
   }
   .field[aria-invalid="true"] {
     border-color: #c2410c;

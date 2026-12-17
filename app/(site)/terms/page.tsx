@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms of use for the Griha Design & Construction website, including the cost estimator disclaimer.",
+  description: "Terms of use for the Griha Design & Construction website, including enterprise details and estimator disclaimer.",
 };
 
 export default function TermsPage() {
@@ -16,10 +16,11 @@ export default function TermsPage() {
       intro="By using this website you agree to these terms. Please read them, especially the section on our cost estimator."
       sections={[
         {
-          heading: "Practice note",
+          heading: "Enterprise Information",
           body: (
             <p>
-              {site.legalName} is based at ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam. {site.entityNote}
+              {site.legalName} is a registered Micro enterprise (Udyam Registration Number: {site.udyam}) established on{" "}
+              {site.established}, with its official address at {site.hq.address}.
             </p>
           ),
         },

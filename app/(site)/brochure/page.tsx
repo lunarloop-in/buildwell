@@ -3,15 +3,13 @@ import Image from "next/image";
 import { BrochureGate } from "@/components/forms/SimpleForms";
 import { Logo } from "@/components/ui/Logo";
 import { Eyebrow } from "@/components/ui/Button";
-import { commitments, disciplines, services } from "@/content/company";
-import { projects } from "@/content/projects";
-import { sectors } from "@/content/sectors";
-import { CONTENT_YEAR, offices, site, stats } from "@/content/site";
-import { formatSqft } from "@/lib/format";
+import { nicActivities, practicePrinciples, services } from "@/content/company";
+import { site, verifiedHighlights } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Studio Profile",
-  description: "View or print the Griha Design & Construction studio profile: services, sectors, sample projects and Dibrugarh visiting details.",
+  title: "Company Profile",
+  description:
+    "View or print the verified Griha Design & Construction company profile: registration details, 7 core services and 12 registered NIC activities.",
 };
 
 export default function BrochurePage() {
@@ -19,11 +17,13 @@ export default function BrochurePage() {
     <>
       <section className="no-print container-bw pt-28 sm:pt-32">
         <div className="animate-rise max-w-3xl">
-          <Eyebrow>Studio profile</Eyebrow>
-          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold sm:text-6xl">The Griha profile, ready to share.</h1>
+          <Eyebrow>Company Profile</Eyebrow>
+          <h1 className="mt-6 text-[2.5rem] leading-[1.02] font-extrabold text-ink sm:text-6xl">
+            The Griha profile, ready to share.
+          </h1>
           <p className="mt-5 text-lg text-muted">
-            Architecture, 3D visualization, interiors and execution capabilities across Assam, Arunachal Pradesh and
-            Nagaland—formatted to print or save as a PDF.
+            Verified registration details, core services and official contact particulars for {site.legalName} in
+            Dibrugarh, Assam—formatted to print or save as a PDF.
           </p>
         </div>
       </section>
@@ -38,89 +38,70 @@ export default function BrochurePage() {
 function Profile() {
   return (
     <article id="profile" className="container-bw scroll-mt-28 py-10 print:max-w-none print:p-0">
-      <div className="overflow-hidden rounded-[var(--radius-panel)] bg-white print:rounded-none">
+      <div className="overflow-hidden rounded-[var(--radius-panel)] border border-line bg-white print:rounded-none print:border-0">
         {/* COVER */}
-        <header className="relative isolate flex min-h-[34rem] flex-col justify-between bg-ink p-10 text-white sm:p-14">
-          <Image src="/images/hero-towers.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink to-ink/20" aria-hidden="true" />
+        <header className="relative isolate flex min-h-[28rem] flex-col justify-between bg-ink p-10 text-white sm:p-14">
+          <Image src="/images/hero-towers.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink to-ink/35" aria-hidden="true" />
           <Logo tone="light" />
           <div>
-            <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">Company profile {CONTENT_YEAR}</p>
-            <h2 className="mt-4 max-w-2xl text-5xl leading-[1.02] font-extrabold sm:text-6xl">{site.tagline}</h2>
-            <p className="mt-4 max-w-xl text-white/75">{site.description}</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">{site.tagline}</p>
+            <h2 className="mt-4 max-w-2xl text-4xl leading-[1.06] font-extrabold sm:text-5xl">{site.legalName}</h2>
+            <p className="mt-4 max-w-2xl text-white/80">{site.positioning}</p>
           </div>
         </header>
 
-        <div className="space-y-14 p-10 sm:p-14">
-          {/* NUMBERS */}
+        <div className="space-y-12 p-8 sm:p-14">
+          {/* VERIFIED DETAILS */}
           <section className="print-avoid">
-            <h2 className="text-3xl font-bold">At a glance</h2>
-            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col rounded-2xl bg-canvas p-5">
-                  <dt className="order-2 text-sm text-muted">{s.label}</dt>
-                  <dd className="font-display text-4xl font-extrabold">
-                    {s.value}
-                    <span className="text-accent-deep">{s.suffix}</span>
-                  </dd>
+            <h2 className="text-3xl font-bold text-ink">Registration &amp; Official Details</h2>
+            <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {verifiedHighlights.map((s) => (
+                <div key={s.label} className="rounded-2xl border border-line bg-canvas p-5">
+                  <dt className="text-xs font-semibold tracking-[0.1em] text-accent-deep uppercase">{s.label}</dt>
+                  <dd className="mt-2 font-display text-lg font-extrabold text-ink">{s.value}</dd>
+                  <p className="mt-1 text-xs text-muted">{s.note}</p>
                 </div>
               ))}
             </dl>
           </section>
 
-          {/* SECTORS */}
+          {/* 7 CORE SERVICES */}
           <section className="print-avoid">
-            <h2 className="text-3xl font-bold">Sectors</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {sectors.map((s) => (
-                <div key={s.slug} className="rounded-2xl border border-line p-5">
-                  <h3 className="text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.short}</p>
-                  <ul className="mt-4 space-y-1 text-sm">
-                    {s.builds.slice(0, 4).map((b) => (
-                      <li key={b}>· {b}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* SERVICES */}
-          <section className="print-avoid print-break">
-            <h2 className="text-3xl font-bold">Services</h2>
+            <h2 className="text-3xl font-bold text-ink">Core Service Areas</h2>
             <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {services.map((s) => (
-                <div key={s.title} className="border-t border-line pt-4">
-                  <h3 className="font-bold">{s.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{s.text}</p>
+                <div key={s.id} className="border-t border-line pt-4">
+                  <p className="text-xs font-bold text-accent-deep">{s.number}</p>
+                  <h3 className="mt-1 font-bold text-ink">{s.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{s.summary}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* PROJECTS */}
-          <section className="print-avoid">
-            <h2 className="text-3xl font-bold">Selected projects</h2>
+          {/* REGISTERED NIC TABLE */}
+          <section className="print-avoid print-break">
+            <h2 className="text-3xl font-bold text-ink">Registered NIC Activities</h2>
             <div className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[36rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink text-xs tracking-[0.1em] text-muted uppercase">
-                    <th className="py-3 pr-4 font-semibold">Project</th>
-                    <th className="py-3 pr-4 font-semibold">Type</th>
-                    <th className="py-3 pr-4 font-semibold">Location</th>
-                    <th className="py-3 pr-4 font-semibold">Area</th>
-                    <th className="py-3 font-semibold">Status</th>
+                    <th className="py-3 pr-4 font-semibold">NIC 2</th>
+                    <th className="py-3 pr-4 font-semibold">NIC 4</th>
+                    <th className="py-3 pr-4 font-semibold">NIC 5</th>
+                    <th className="py-3 pr-4 font-semibold">Registered Activity</th>
+                    <th className="py-3 font-semibold">Activity</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {projects.map((p) => (
-                    <tr key={p.slug} className="border-b border-line">
-                      <td className="py-3 pr-4 font-semibold">{p.name}</td>
-                      <td className="py-3 pr-4">{p.type}</td>
-                      <td className="py-3 pr-4">{p.location}</td>
-                      <td className="py-3 pr-4">{formatSqft(p.areaSqft)}</td>
-                      <td className="py-3">{p.status === "Ongoing" ? `Ongoing (${p.progress}%)` : `Completed ${p.year}`}</td>
+                  {nicActivities.map((row) => (
+                    <tr key={row.nic5} className="border-b border-line">
+                      <td className="py-2.5 pr-4 font-mono text-xs">{row.nic2}</td>
+                      <td className="py-2.5 pr-4 font-mono text-xs">{row.nic4}</td>
+                      <td className="py-2.5 pr-4 font-mono text-xs font-semibold">{row.nic5}</td>
+                      <td className="py-2.5 pr-4">{row.description}</td>
+                      <td className="py-2.5">{row.activity}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -128,28 +109,14 @@ function Profile() {
             </div>
           </section>
 
-          {/* COMMITMENTS */}
-          <section className="print-avoid print-break">
-            <h2 className="text-3xl font-bold">Our commitments</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {commitments.map((c) => (
-                <div key={c.title} className="rounded-2xl bg-canvas p-5">
-                  <h3 className="font-bold">{c.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{c.text}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* DISCIPLINES */}
+          {/* PRACTICE PRINCIPLES */}
           <section className="print-avoid">
-            <h2 className="text-3xl font-bold">Core disciplines</h2>
+            <h2 className="text-3xl font-bold text-ink">Practice Approach</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {disciplines.map((d) => (
-                <div key={d.title} className="rounded-2xl bg-canvas p-5">
-                  <p className="font-display text-xs font-bold text-accent-deep">{d.number}</p>
-                  <p className="mt-1 font-bold">{d.title}</p>
-                  <p className="mt-1 text-sm text-muted">{d.text}</p>
+              {practicePrinciples.map((c) => (
+                <div key={c.title} className="rounded-2xl bg-canvas p-5">
+                  <h3 className="font-bold text-ink">{c.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -157,18 +124,14 @@ function Profile() {
 
           {/* CONTACT */}
           <section className="print-avoid rounded-2xl bg-ink p-8 text-white">
-            <h2 className="text-3xl font-bold">Visit or contact our studio</h2>
+            <h2 className="text-3xl font-bold">Official Contact Details</h2>
             <div className="mt-6 grid gap-6 text-sm sm:grid-cols-3">
               <div>
-                <p className="text-white/60">Studio address</p>
-                <p className="mt-1">
-                  {site.hq.line1}
-                  <br />
-                  {site.hq.line2}
-                </p>
+                <p className="text-white/60">Official Address</p>
+                <p className="mt-1">{site.hq.address}</p>
               </div>
               <div>
-                <p className="text-white/60">Phone / WhatsApp &amp; email</p>
+                <p className="text-white/60">Phone &amp; Email</p>
                 <p className="mt-1">
                   {site.phone}
                   <br />
@@ -176,13 +139,11 @@ function Profile() {
                 </p>
               </div>
               <div>
-                <p className="text-white/60">Service coverage</p>
-                <p className="mt-1">{offices.map((o) => o.city).join(" · ")}</p>
+                <p className="text-white/60">Udyam Registration</p>
+                <p className="mt-1">{site.udyam}</p>
               </div>
             </div>
           </section>
-
-          <p className="text-xs text-muted">{site.entityNote}</p>
         </div>
       </div>
     </article>
