@@ -35,7 +35,7 @@ export function PageHero({
               src={image}
               alt={imageAlt}
               fill
-              preload
+              loading="eager"
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="animate-slow-zoom object-cover"
             />

@@ -42,11 +42,11 @@ export function ContactForm() {
       <h2 className="text-2xl font-bold">Send an enquiry</h2>
       <p className="mt-2 text-muted">
         Prefer to speak directly? Call{" "}
-        <a href="tel:+919435592093" className="font-semibold text-accent-deep hover:underline">
+        <a href="tel:+919435592093" className="tap font-semibold text-accent-deep hover:underline">
           9435592093
         </a>{" "}
         or write to{" "}
-        <a href="mailto:grihadesign786@gmail.com" className="font-semibold text-accent-deep hover:underline">
+        <a href="mailto:grihadesign786@gmail.com" className="tap font-semibold text-accent-deep hover:underline">
           grihadesign786@gmail.com
         </a>
         .

@@ -91,7 +91,7 @@ export default function AboutPage() {
                 <dt className="text-sm font-semibold text-muted">{row.label}</dt>
                 <dd className="font-medium text-ink">
                   {row.href ? (
-                    <a href={row.href} className="font-semibold text-accent-deep underline underline-offset-4 hover:text-accent">
+                    <a href={row.href} className="tap font-semibold text-accent-deep underline underline-offset-4 hover:text-accent">
                       {row.value}
                     </a>
                   ) : row.label === "Udyam Registration Number" ? (
@@ -116,35 +116,54 @@ export default function AboutPage() {
                 Click to view all 12 National Industrial Classification entries listed on the Udyam certificate
               </span>
             </div>
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-deep transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-deep transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-white">
               <ChevronDown className="h-5 w-5" aria-hidden="true" />
             </span>
           </summary>
-          <div className="border-t border-line px-6 py-6 sm:px-8">
+          <div className="border-t border-line px-5 py-6 sm:px-8">
             <p className="mb-5 rounded-2xl bg-canvas p-4 text-xs leading-relaxed text-muted">
               <strong className="text-ink">Classification note:</strong> The enterprise&apos;s overall major activity
               is classified as &ldquo;Services&rdquo;. Individual NIC rows retain their certificate-printed Activity
               labels—some construction and finishing rows are marked &ldquo;Manufacturing&rdquo; on the certificate.
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[40rem] text-left text-sm">
+
+            {/* Mobile stacked cards (prevents clipped words & hidden columns on 375px screens) */}
+            <ul className="space-y-3 md:hidden">
+              {nicActivities.map((row) => (
+                <li key={row.nic5} className="rounded-2xl border border-line bg-canvas/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="tabular-nums text-xs font-semibold text-accent-deep">
+                      NIC {row.nic2} · {row.nic4} · {row.nic5}
+                    </span>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-ink-soft">
+                      {row.activity}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed font-medium text-ink">{row.description}</p>
+                </li>
+              ))}
+            </ul>
+
+            {/* Tablet & desktop full table */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-ink/20 text-xs tracking-[0.08em] text-muted uppercase">
-                    <th className="py-3 pr-4 font-semibold">NIC 2</th>
-                    <th className="py-3 pr-4 font-semibold">NIC 4</th>
-                    <th className="py-3 pr-4 font-semibold">NIC 5</th>
+                    <th className="py-3 pr-4 font-semibold whitespace-nowrap">NIC 2</th>
+                    <th className="py-3 pr-4 font-semibold whitespace-nowrap">NIC 4</th>
+                    <th className="py-3 pr-4 font-semibold whitespace-nowrap">NIC 5</th>
                     <th className="py-3 pr-4 font-semibold">Registered Activity</th>
-                    <th className="py-3 font-semibold">Activity</th>
+                    <th className="py-3 font-semibold whitespace-nowrap">Activity</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {nicActivities.map((row) => (
                     <tr key={row.nic5}>
-                      <td className="py-3 pr-4 tabular-nums text-xs text-muted">{row.nic2}</td>
-                      <td className="py-3 pr-4 tabular-nums text-xs text-muted">{row.nic4}</td>
-                      <td className="py-3 pr-4 tabular-nums text-xs font-semibold text-accent-deep">{row.nic5}</td>
+                      <td className="py-3 pr-4 tabular-nums text-xs whitespace-nowrap text-muted">{row.nic2}</td>
+                      <td className="py-3 pr-4 tabular-nums text-xs whitespace-nowrap text-muted">{row.nic4}</td>
+                      <td className="py-3 pr-4 tabular-nums text-xs font-semibold whitespace-nowrap text-accent-deep">{row.nic5}</td>
                       <td className="py-3 pr-4 font-medium text-ink">{row.description}</td>
-                      <td className="py-3 text-xs font-medium text-ink-soft">{row.activity}</td>
+                      <td className="py-3 text-xs font-medium whitespace-nowrap text-ink-soft">{row.activity}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -16,7 +16,7 @@ export function StatsBand() {
             >
               <dt className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">{item.label}</dt>
               <div>
-                <dd className="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                <dd className="font-display text-lg font-extrabold tracking-tight whitespace-nowrap text-white sm:text-xl xl:text-[1.25rem]">
                   {item.value}
                 </dd>
                 <p className="mt-1.5 text-sm text-white/65">{item.note}</p>

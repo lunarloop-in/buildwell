@@ -26,10 +26,12 @@ export default function ContactPage() {
         title="Contact our Dibrugarh studio."
         intro="Reach us by phone or email, visit our Chowkidingee office, or send an enquiry below."
       >
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href={site.phoneHref}>Call {site.phone}</ButtonLink>
-          <ButtonLink href={site.emailHref} variant="outline">
-            Email {site.email}
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink href={site.phoneHref} className="w-full justify-between sm:w-auto">
+            Call {site.phone}
+          </ButtonLink>
+          <ButtonLink href={site.emailHref} variant="outline" className="w-full justify-between sm:w-auto">
+            Send an email
           </ButtonLink>
         </div>
       </PageHero>
@@ -83,11 +85,14 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-sand">
+            <div className="relative h-72 overflow-hidden rounded-[var(--radius-card)] border border-line bg-sand">
+              <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-xs font-medium text-muted">
+                Map: {site.hq.address}
+              </div>
               <iframe
                 title="Map showing Shop 3, ASTC Bus Stand, Chowkidingee, Dibrugarh, Assam - 786003"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(site.hq.mapQuery)}&output=embed`}
-                className="h-72 w-full grayscale-[0.4]"
+                className="relative z-10 h-full w-full grayscale-[0.35]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

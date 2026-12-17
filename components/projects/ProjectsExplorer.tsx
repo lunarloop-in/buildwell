@@ -103,7 +103,7 @@ function FilterDropdown({
                       setOpen(false);
                     }}
                     className={cn(
-                      "flex min-h-10 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors",
+                      "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-base transition-colors",
                       active ? "bg-accent-soft font-semibold text-accent-deep" : "text-ink-soft hover:bg-canvas",
                     )}
                   >

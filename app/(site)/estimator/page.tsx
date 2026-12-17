@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Estimator, EstimatorFromParams } from "@/components/estimator/Estimator";
+import { EstimatorFromParams, EstimatorSkeleton } from "@/components/estimator/Estimator";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Eyebrow, SectionHeading } from "@/components/ui/Button";
@@ -26,7 +26,7 @@ export default function EstimatorPage() {
             share it with our Dibrugarh team for a detailed discussion.
           </p>
         </div>
-        <Suspense fallback={<Estimator />}>
+        <Suspense fallback={<EstimatorSkeleton />}>
           <EstimatorFromParams />
         </Suspense>
       </section>

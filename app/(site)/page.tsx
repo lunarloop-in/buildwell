@@ -60,7 +60,7 @@ export default function HomePage() {
             src="/images/hero-griha.jpg"
             alt=""
             fill
-            preload
+            loading="eager"
             quality={92}
             sizes="100vw"
             className="animate-slow-zoom object-cover object-[24%_center] lg:object-left"
@@ -71,7 +71,7 @@ export default function HomePage() {
 
         <div className="container-bw relative z-10 order-1">
           <div className="grid lg:min-h-[min(calc(100dvh-76px),780px)] lg:grid-cols-2 lg:items-center">
-            <div className="animate-rise pt-12 pb-10 sm:py-14 lg:col-start-2 lg:py-16 lg:pl-10 xl:pl-14">
+            <div className="animate-rise pt-12 pb-10 sm:py-14 lg:col-start-2 lg:py-16 lg:pl-8 xl:pl-10">
               <h1 className="text-[clamp(2rem,1.4rem+2.8vw,3.55rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-ink">
                 Design-led spaces,
                 <br />
@@ -98,15 +98,15 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <dl className="mt-9 flex flex-col divide-y divide-line rounded-2xl border border-line bg-white/95 px-5 py-1.5 shadow-[0_12px_36px_-24px_rgba(38,38,38,0.25)] backdrop-blur-md sm:inline-flex sm:flex-row sm:items-center sm:divide-x sm:divide-y-0 sm:px-2 sm:py-3.5 lg:mt-11">
+              <dl className="mt-9 grid w-full max-w-xl grid-cols-1 divide-y divide-line rounded-2xl border border-line bg-white/95 px-4 py-1.5 shadow-[0_12px_36px_-24px_rgba(38,38,38,0.25)] backdrop-blur-md sm:grid-cols-[auto_auto_1fr] sm:divide-x sm:divide-y-0 sm:px-2 sm:py-3.5 lg:mt-10">
                 {heroFacts.map((f) => (
-                  <div key={f.label} className="flex items-center gap-3 py-3 sm:px-4 sm:py-0">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-deep">
+                  <div key={f.label} className="flex items-center gap-2.5 py-3 sm:px-3 sm:py-0">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-deep">
                       <f.icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <div>
-                      <dt className="text-[11px] font-medium tracking-[0.06em] text-muted uppercase">{f.label}</dt>
-                      <dd className="mt-0.5 font-display text-sm font-bold whitespace-nowrap text-ink">{f.value}</dd>
+                    <div className="min-w-0">
+                      <dt className="text-[10px] font-medium tracking-[0.06em] text-muted uppercase">{f.label}</dt>
+                      <dd className="mt-0.5 font-display text-[13px] font-bold whitespace-nowrap text-ink">{f.value}</dd>
                     </div>
                   </div>
                 ))}
@@ -161,13 +161,13 @@ export default function HomePage() {
                 className="object-cover"
               />
             </WipeIn>
-            <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-4 sm:pt-12">
-              <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
+            <div className="col-span-2 grid grid-cols-1 gap-3 sm:flex sm:flex-col sm:gap-4 sm:pt-12">
+              <WipeIn className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] sm:aspect-square">
                 <Image
                   src="/images/team-drafting.jpg"
                   alt="Design and architectural drafting"
                   fill
-                  sizes="(min-width: 1024px) 18vw, 50vw"
+                  sizes="(min-width: 1024px) 18vw, 100vw"
                   className="object-cover"
                 />
               </WipeIn>
@@ -175,8 +175,8 @@ export default function HomePage() {
                 <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">
                   Udyam Registered
                 </p>
-                <div className="mt-4">
-                  <p className="font-display text-sm font-bold text-white sm:text-base">{site.udyam}</p>
+                <div className="mt-3 sm:mt-4">
+                  <p className="font-display text-base font-bold whitespace-nowrap text-white">{site.udyam}</p>
                   <p className="mt-1 text-xs leading-snug text-white/70">
                     Micro Enterprise · Services
                   </p>
@@ -215,7 +215,7 @@ export default function HomePage() {
               </div>
               <Link
                 href={`/services#${s.id}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-accent-deep"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-semibold text-ink transition-colors group-hover:text-accent-deep"
               >
                 Explore scope <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
               </Link>
@@ -282,13 +282,13 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  <a href={site.phoneHref} className="font-semibold text-ink hover:text-accent-deep">
+                  <a href={site.phoneHref} className="tap font-semibold text-ink hover:text-accent-deep">
                     {site.phone}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  <a href={site.emailHref} className="font-semibold break-all text-ink hover:text-accent-deep">
+                  <a href={site.emailHref} className="tap font-semibold break-all text-ink hover:text-accent-deep">
                     {site.email}
                   </a>
                 </li>

@@ -24,6 +24,15 @@ export function EstimatorFromParams() {
   return <Estimator initialSector={s === "commercial" || s === "interiors" ? s : "residential"} />;
 }
 
+export function EstimatorSkeleton() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]" aria-hidden="true">
+      <div className="h-[34rem] animate-pulse rounded-[var(--radius-card)] bg-white p-6 sm:p-10" />
+      <div className="h-[26rem] animate-pulse rounded-[var(--radius-card)] bg-ink/90 p-6 sm:p-10" />
+    </div>
+  );
+}
+
 export function Estimator({ initialSector = "residential" }: { initialSector?: SectorSlug }) {
   const [sector, setSector] = useState<SectorSlug>(initialSector);
   const [type, setType] = useState(baseRates[initialSector].types[0]);
@@ -52,13 +61,13 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
       <div className="space-y-8 rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
         <fieldset>
           <legend className="text-sm font-semibold">1. What are you building?</legend>
-          <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {sectorCards.map((c) => (
               <label key={c.id} className="cursor-pointer">
                 <input type="radio" name="est-sector" value={c.id} checked={sector === c.id} onChange={() => chooseSector(c.id)} className="peer sr-only" />
-                <span className="flex flex-col items-center gap-2 rounded-2xl border border-line p-3 text-center text-xs font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink sm:p-5 sm:text-sm">
-                  <c.icon className="h-6 w-6" aria-hidden="true" />
-                  {c.label}
+                <span className="flex h-full min-h-14 flex-row items-center justify-start gap-3 rounded-2xl border border-line px-4 py-3.5 text-left text-sm font-semibold transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-accent/40 hover:border-ink sm:flex-col sm:justify-center sm:gap-2 sm:p-5 sm:text-center">
+                  <c.icon className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
+                  <span>{c.label}</span>
                 </span>
               </label>
             ))}
@@ -89,7 +98,7 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
         </div>
 
         <div>
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <label htmlFor={ids.area} className="text-sm font-semibold">
               4. Built-up area
             </label>
@@ -107,9 +116,9 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
                 value={area}
                 onChange={(e) => setArea(Math.min(MAX_AREA, Math.max(0, Number(e.target.value) || 0)))}
                 onBlur={() => setArea((a) => Math.max(MIN_AREA, a))}
-                className="field w-36 py-2 text-right font-semibold"
+                className="field w-28 py-2 text-right font-semibold sm:w-36"
               />
-              <span className="text-sm text-muted">sq ft</span>
+              <span className="text-sm whitespace-nowrap text-muted">sq ft</span>
             </div>
           </div>
           <input
@@ -161,15 +170,15 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
               ₹{formatNumber(result.rateMin)} to ₹{formatNumber(result.rateMax)} per sq ft
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3">
+            <div className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
               <div className="rounded-2xl bg-white/8 p-4">
                 <Clock className="h-5 w-5 text-accent" aria-hidden="true" />
-                <p className="mt-3 font-display text-2xl font-bold">~{result.months} months</p>
+                <p className="mt-3 font-display text-xl font-bold whitespace-nowrap sm:text-2xl">~{result.months} months</p>
                 <p className="text-xs text-white/60">Construction timeline</p>
               </div>
               <div className="rounded-2xl bg-white/8 p-4">
                 <span className="font-display text-lg font-bold text-accent">₹</span>
-                <p className="mt-2 font-display text-2xl font-bold">{result.budgetBand}</p>
+                <p className="mt-2 font-display text-xl font-bold whitespace-nowrap sm:text-2xl">{result.budgetBand}</p>
                 <p className="text-xs text-white/60">Budget band</p>
               </div>
             </div>
@@ -184,15 +193,17 @@ export function Estimator({ initialSector = "residential" }: { initialSector?: S
             </div>
           </div>
         </div>
-        <p className="mt-4 flex gap-2.5 px-2 text-xs leading-relaxed text-muted">
+        <div className="mt-4 flex items-start gap-2.5 px-2 text-xs leading-relaxed text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          Indicative planning range only. Excludes land, statutory fees, taxes and site-specific foundation conditions.
-          Consult our Dibrugarh team for a project-specific estimate. See our{" "}
-          <a href="/terms#estimator" className="underline">
-            terms
-          </a>
-          .
-        </p>
+          <p>
+            Indicative planning range only. Excludes land, statutory fees, taxes and site-specific foundation
+            conditions. Consult our Dibrugarh team for a project-specific estimate. See our{" "}
+            <a href="/terms#estimator" className="tap font-semibold text-ink underline underline-offset-4 hover:text-accent-deep">
+              terms
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -73,10 +73,10 @@ export default function ServicesPage() {
                 </ul>
               </div>
 
-              <div className="mt-8 pt-2">
+              <div className="mt-6 pt-1">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors group-hover:text-accent-deep"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-ink transition-colors group-hover:text-accent-deep"
                 >
                   Discuss this scope
                   <ArrowUpRight className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

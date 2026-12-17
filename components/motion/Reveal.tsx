@@ -7,14 +7,16 @@ type RevealProps = HTMLMotionProps<"div"> & {
   y?: number;
 };
 
-/** Fades and lifts its children into place when they scroll into view. */
-export function Reveal({ children, delay = 0, y = 28, ...rest }: RevealProps) {
+const viewportConfig = { once: true, amount: "some" as const, margin: "120px 0px 120px 0px" };
+
+/** Subtle scroll-triggered lift that keeps content readable and never trapped invisible. */
+export function Reveal({ children, delay = 0, y = 16, ...rest }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 1, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={viewportConfig}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       {...rest}
     >
       {children}
@@ -23,13 +25,13 @@ export function Reveal({ children, delay = 0, y = 28, ...rest }: RevealProps) {
 }
 
 /** Staggers direct children wrapped in <RevealItem>. */
-export function RevealGroup({ children, className, stagger = 0.09 }: { children: React.ReactNode; className?: string; stagger?: number }) {
+export function RevealGroup({ children, className, stagger = 0.06 }: { children: React.ReactNode; className?: string; stagger?: number }) {
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={viewportConfig}
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
     >
       {children}
@@ -43,8 +45,8 @@ export function RevealItem({ children, className, id }: { children: React.ReactN
       id={id}
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 32 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
+        hidden: { opacity: 1, y: 16 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
       }}
     >
       {children}
@@ -52,15 +54,15 @@ export function RevealItem({ children, className, id }: { children: React.ReactN
   );
 }
 
-/** Image wrapper that wipes in from the bottom as it enters the viewport. */
+/** Image wrapper that softly settles into place on scroll. */
 export function WipeIn({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ clipPath: "inset(18% 0% 0% 0% round 28px)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0.92, scale: 0.985 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={viewportConfig}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

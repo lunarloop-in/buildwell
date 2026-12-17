@@ -23,8 +23,8 @@ export function ProcessStepsGrid({ steps }: { steps: readonly ProcessStep[] }) {
         className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+        viewport={{ once: true, amount: "some", margin: "120px 0px 120px 0px" }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
         onMouseLeave={() => setActive(null)}
       >
         {steps.map((step, i) => {
@@ -33,11 +33,11 @@ export function ProcessStepsGrid({ steps }: { steps: readonly ProcessStep[] }) {
             <motion.div
               key={step.title}
               variants={{
-                hidden: { opacity: 0, y: 28 },
+                hidden: { opacity: 1, y: 14 },
                 show: {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+                  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
                 },
               }}
               onMouseEnter={() => setActive(i)}
