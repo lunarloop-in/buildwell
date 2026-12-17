@@ -21,16 +21,36 @@ export function ContactForm() {
 
   if (form.state.status === "success") {
     return (
-      <SuccessPanel reference={form.state.ref} title="Message received.">
-        <p className="text-sm">We reply within studio hours (Mon–Sat 10 AM–6 PM, Sun 12–6 PM). For immediate help, call or WhatsApp +91 94355 92093.</p>
+      <SuccessPanel reference={form.state.ref} title="Enquiry received.">
+        <p className="text-sm">
+          Thank you for contacting Griha Design &amp; Construction. You can also reach us directly by phone on{" "}
+          <a href="tel:+919435592093" className="font-semibold text-accent-deep underline underline-offset-4">
+            9435592093
+          </a>{" "}
+          or email{" "}
+          <a href="mailto:grihadesign786@gmail.com" className="font-semibold text-accent-deep underline underline-offset-4">
+            grihadesign786@gmail.com
+          </a>
+          .
+        </p>
       </SuccessPanel>
     );
   }
 
   return (
-    <div className="rounded-[var(--radius-card)] bg-white p-6 sm:p-10">
-      <h2 className="text-2xl font-bold">Send us a message</h2>
-      <p className="mt-2 text-muted">Prefer a direct chat? Call or WhatsApp +91 94355 92093, or walk into our Chowkidingee studio.</p>
+    <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-10">
+      <h2 className="text-2xl font-bold">Send an enquiry</h2>
+      <p className="mt-2 text-muted">
+        Prefer to speak directly? Call{" "}
+        <a href="tel:+919435592093" className="font-semibold text-accent-deep hover:underline">
+          9435592093
+        </a>{" "}
+        or write to{" "}
+        <a href="mailto:grihadesign786@gmail.com" className="font-semibold text-accent-deep hover:underline">
+          grihadesign786@gmail.com
+        </a>
+        .
+      </p>
       <FormFrame label="Contact Griha Design and Construction" errors={form.errors} onSubmit={form.onSubmit} onChange={form.onChange} className="mt-8 grid gap-6">
         <TextField name="name" label="Your name" required autoComplete="name" />
         <TextField name="reach" label="Phone or email" required autoComplete="email" hint="Whichever you prefer us to reply on." />
@@ -129,9 +149,9 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink hover:bg-accent-hover"
+      className="inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
     >
-      <Download className="h-4 w-4" aria-hidden="true" />
+      <Download className="h-5 w-5" aria-hidden="true" />
       Download as PDF
     </button>
   );

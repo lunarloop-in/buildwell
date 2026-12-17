@@ -9,7 +9,7 @@ export function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {
         <details key={f.q} className="group py-6">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-semibold [&::-webkit-details-marker]:hidden">
             {f.q}
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-canvas transition-transform duration-300 group-open:rotate-45 group-open:bg-accent">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-canvas transition-transform duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-white">
               <Plus className="h-4 w-4" aria-hidden="true" />
             </span>
           </summary>

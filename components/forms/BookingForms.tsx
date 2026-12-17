@@ -43,7 +43,7 @@ export type Prefill = {
 const sectorOptions = [
   { value: "residential", label: "Residential" },
   { value: "commercial", label: "Commercial" },
-  { value: "interiors", label: "Interiors & 3D" },
+  { value: "interiors", label: "Interiors & Finishing" },
 ];
 
 /** Reads ?tab, ?sector, ?type, ?area, ?city and ?budget so the estimator can hand over its inputs. */
@@ -78,7 +78,7 @@ export function BookingTabs({ prefill = {} }: { prefill?: Prefill }) {
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "relative flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors sm:flex-none",
+              "relative flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-colors sm:flex-none",
               tab === t.id ? "text-white" : "text-ink-soft hover:text-ink",
             )}
           >
@@ -116,9 +116,9 @@ function ProjectFields({ prefill }: { prefill: Prefill }) {
     <div className="grid gap-6">
       <ChoiceField name="sector" label="Project type" options={sectorOptions} required defaultValue={prefill.sector} />
       <div className="grid gap-6 sm:grid-cols-2">
-        <TextField name="projectType" label="Building / interior scope" placeholder="e.g. G+2 home, showroom, 3D elevation" defaultValue={prefill.type} />
-        <SelectField name="city" label="Location / state" options={CITIES} required defaultValue={city} />
-        <TextField name="location" label="Plot or locality" placeholder="e.g. Chowkidingee, Dibrugarh" />
+        <TextField name="projectType" label="Project scope summary" placeholder="e.g. Architecture, interiors, construction, finishing" defaultValue={prefill.type} />
+        <SelectField name="city" label="Location" options={CITIES} required defaultValue={city} />
+        <TextField name="location" label="Locality / area" placeholder="e.g. Chowkidingee, Dibrugarh" />
         <TextField
           name="areaSqft"
           label="Built-up area (sq ft)"
@@ -139,7 +139,7 @@ function ContactFields() {
     <div className="grid gap-6 sm:grid-cols-2">
       <TextField name="name" label="Your name" required autoComplete="name" />
       <TextField name="company" label="Company or family name (optional)" autoComplete="organization" />
-      <TextField name="phone" label="Phone / WhatsApp number" type="tel" required autoComplete="tel" placeholder="+91 94355 92093" />
+      <TextField name="phone" label="Phone number" type="tel" required autoComplete="tel" placeholder="9435592093" />
       <TextField name="email" label="Email" type="email" required autoComplete="email" />
       <TextAreaField name="message" label="Anything else we should know?" className="sm:col-span-2" rows={3} />
     </div>
@@ -151,9 +151,9 @@ const subscribe = () => () => {};
 function NextSteps() {
   return (
     <ol className="space-y-2 text-sm">
-      <li>1. Our studio reaches out via phone or WhatsApp (+91 94355 92093) to confirm your slot.</li>
-      <li>2. Bring plot dimensions or rough sketches if available (free parking at Chowkidingee).</li>
-      <li>3. We discuss layouts, soil testing, 3D elevation options and next steps.</li>
+      <li>1. Our team will contact you via phone (9435592093) or email to confirm your consultation.</li>
+      <li>2. Share any plot dimensions, layout ideas or existing building details.</li>
+      <li>3. We discuss architectural consultancy, interior planning, construction or finishing scope.</li>
     </ol>
   );
 }
@@ -232,11 +232,11 @@ function SiteVisitForm({ prefill }: { prefill: Prefill }) {
               onClick={(e) => {
                 if (form.validate(e.currentTarget.form!, projectSchema)) goTo(2);
               }}
-              className="group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-6 font-semibold text-white hover:bg-ink-soft"
+              className="group inline-flex items-center gap-3.5 rounded-full bg-ink py-3 pr-3 pl-8 text-base font-semibold text-white hover:bg-ink-soft"
             >
               Continue
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-ink transition-transform group-hover:translate-x-0.5">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-accent text-white transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </span>
             </button>
           </div>
@@ -245,7 +245,7 @@ function SiteVisitForm({ prefill }: { prefill: Prefill }) {
         <div hidden={step !== 2}>
           <motion.div initial={false} animate={step === 2 ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="grid gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
-              <TextField name="date" label="Preferred date" type="date" required min={minDate} hint="Mon–Sat (10 AM–6 PM) or Sun (12 PM–6 PM). Confirmed via call/WhatsApp." />
+              <TextField name="date" label="Preferred date" type="date" required min={minDate} hint="Confirmed via phone or email." />
             </div>
             <ChoiceField name="slot" label="Preferred time" options={SLOTS} required />
             <ContactFields />
@@ -279,8 +279,7 @@ function QuoteForm({ prefill }: { prefill: Prefill }) {
         }
       >
         <p className="text-sm">
-          Our team will review your project brief and reach out via phone or WhatsApp (+91 94355 92093) to discuss
-          drawings, soil testing and estimation.
+          Our team will review your project brief and reach out via phone (9435592093) or email to discuss your scope.
         </p>
       </SuccessPanel>
     );

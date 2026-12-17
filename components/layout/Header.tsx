@@ -3,30 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { mainNav, site } from "@/content/site";
 import { cn } from "@/lib/format";
 
-const mobileNav = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Residential", href: "/services/residential", sub: true },
-  { label: "Commercial", href: "/services/commercial", sub: true },
-  { label: "Interiors & 3D", href: "/services/interiors", sub: true },
-  { label: "Projects", href: "/projects" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
-];
-
-/** Desktop nav link: plain text; the current page is shown in the accent colour with a short underline. */
+/** Desktop nav link: active item highlighted in brand orange with an accent underline. */
 function navLinkClass(active: boolean) {
   return cn(
     "relative flex items-center gap-1 px-2 py-2 text-[0.95rem] font-medium transition-colors",
-    "after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent-deep after:transition-transform after:duration-300",
-    active ? "text-accent-deep after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-ink",
+    "after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent after:transition-transform after:duration-300",
+    active ? "font-semibold text-accent-deep after:scale-x-100" : "text-ink-soft after:scale-x-0 hover:text-accent-deep",
   );
 }
 
@@ -51,7 +40,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu if this subtree is hidden (Cache Components keeps routes mounted).
+  // Close the mobile menu if this subtree is hidden.
   useLayoutEffect(() => () => setOpenFor(null), []);
 
   useEffect(() => {
@@ -70,52 +59,20 @@ export function Header() {
       className={cn(
         "no-print fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
         scrolled || open
-          ? "border-ink/8 bg-white/95 shadow-[0_10px_40px_-24px_rgba(21,24,28,0.3)] backdrop-blur-xl"
-          : "border-transparent bg-white",
+          ? "border-ink/10 bg-white/95 shadow-[0_10px_40px_-24px_rgba(38,38,38,0.28)] backdrop-blur-xl"
+          : "border-line/70 bg-white",
       )}
     >
       <div className="container-bw">
-        <div className="flex h-[76px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Griha Design and Construction home" onClick={() => setOpen(false)}>
+        <div className="flex h-[76px] items-center justify-between gap-4">
+          <Link href="/" aria-label="Griha Design & Construction home" onClick={() => setOpen(false)}>
             <Logo />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-2 xl:gap-4">
+            <ul className="flex items-center gap-2 xl:gap-5">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
-                if (item.children) {
-                  return (
-                    <li key={item.href} className="group relative">
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        className={navLinkClass(active)}
-                      >
-                        {item.label}
-                        <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
-                      </Link>
-                      <div className="invisible absolute top-full left-0 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                        <ul className="w-56 rounded-3xl border border-ink/8 bg-white p-2 shadow-[0_24px_60px_-24px_rgba(21,24,28,0.35)]">
-                          {item.children.map((child) => (
-                            <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                aria-current={pathname === child.href ? "page" : undefined}
-                                className={cn(
-                                  "block rounded-2xl px-4 py-2.5 text-sm transition-colors",
-                                  pathname === child.href ? "bg-accent-soft font-semibold text-ink" : "text-ink-soft hover:bg-canvas",
-                                )}
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </li>
-                  );
-                }
                 return (
                   <li key={item.href}>
                     <Link
@@ -131,19 +88,19 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2 px-3 text-sm font-medium text-ink-soft xl:flex"
+              className="hidden items-center gap-2 px-2.5 text-sm font-semibold text-ink-soft transition-colors hover:text-accent-deep xl:flex"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
               {site.phone}
             </a>
             <Link
-              href="/book-a-visit"
-              className="group hidden items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:inline-flex"
+              href="/contact"
+              className="group hidden items-center gap-2 rounded-xl bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:inline-flex"
             >
-              Visit / Consult
+              Enquire Now
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
             <button
@@ -152,7 +109,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-11 w-11 place-items-center rounded-lg bg-ink text-white lg:hidden"
+              className="grid h-12 w-12 place-items-center rounded-xl bg-ink text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -172,11 +129,11 @@ export function Header() {
           >
             <nav
               aria-label="Mobile"
-              className="max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[2rem] border border-ink/8 bg-white p-3 shadow-[0_30px_80px_-30px_rgba(21,24,28,0.45)]"
+              className="max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[2rem] border border-ink/10 bg-white p-3 shadow-[0_30px_80px_-30px_rgba(38,38,38,0.45)]"
             >
               <ul className="flex flex-col">
-                {mobileNav.map((item) => {
-                  const active = pathname === item.href;
+                {mainNav.map((item) => {
+                  const active = isActive(pathname, item.href);
                   return (
                     <li key={item.href}>
                       <Link
@@ -184,36 +141,33 @@ export function Header() {
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl px-4 font-display font-semibold",
-                          item.sub ? "ml-4 py-2.5 text-base" : "py-3.5 text-lg",
+                          "flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold",
                           active ? "bg-ink text-white" : "text-ink hover:bg-canvas",
                         )}
                       >
                         {item.label}
-                        {active && <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />}
+                        {active && <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />}
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-              <div className="mt-3 grid gap-2 border-t border-ink/8 pt-4">
-                <ButtonLink href="/book-a-visit" size="lg" className="justify-between">
-                  Onsite consultation
+              <div className="mt-3 grid gap-2 border-t border-ink/10 pt-4">
+                <ButtonLink href="/contact" size="lg" className="justify-between">
+                  Start an enquiry
                 </ButtonLink>
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={site.phoneHref}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-canvas px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sand"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-canvas px-4 py-3 text-base font-semibold text-ink hover:bg-sand"
                   >
-                    <Phone className="h-4 w-4 text-accent-deep" aria-hidden="true" /> Call
+                    <Phone className="h-4 w-4 text-accent-deep" aria-hidden="true" /> {site.phone}
                   </a>
                   <a
-                    href={site.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-soft px-3 py-2.5 text-sm font-semibold text-accent-deep hover:bg-accent"
+                    href={site.emailHref}
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-soft px-4 py-3 text-base font-semibold text-accent-deep hover:bg-accent hover:text-white"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
+                    <Mail className="h-4 w-4" aria-hidden="true" /> Email us
                   </a>
                 </div>
               </div>

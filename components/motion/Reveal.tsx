@@ -37,9 +37,10 @@ export function RevealGroup({ children, className, stagger = 0.09 }: { children:
   );
 }
 
-export function RevealItem({ children, className }: { children: React.ReactNode; className?: string }) {
+export function RevealItem({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
     <motion.div
+      id={id}
       className={className}
       variants={{
         hidden: { opacity: 0, y: 32 },

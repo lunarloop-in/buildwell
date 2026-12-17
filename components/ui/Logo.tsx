@@ -1,38 +1,49 @@
+import Image from "next/image";
 import { cn } from "@/lib/format";
 
-/** Griha mark: crisp architectural gable and twin columns in charcoal and sage. */
+/** Griha Design & Construction logo mark using the official circular brand artwork on a crisp light surface. */
 export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const base = tone === "dark" ? "#121414" : "#ffffff";
-  const stroke = tone === "dark" ? "#ffffff" : "#121414";
-  const accent = tone === "dark" ? "#c9cfb3" : "#4f5a3c";
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className={cn("h-9 w-9 shrink-0", className)}>
-      <rect width="40" height="40" rx="11" fill={base} />
-      <path
-        d="M9.5 19.5L20 10L30.5 19.5"
-        fill="none"
-        stroke={accent}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <span
+      className={cn(
+        "relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5",
+        tone === "dark" ? "ring-1 ring-ink/10" : "shadow-sm ring-1 ring-white/20",
+        className,
+      )}
+    >
+      <Image
+        src="/images/griha-logo.png"
+        alt="Griha Design & Construction logo"
+        width={88}
+        height={88}
+        className="h-full w-full object-contain"
+        priority
       />
-      <rect x="12.5" y="21" width="5" height="9.5" rx="1.2" fill={stroke} />
-      <rect x="22.5" y="21" width="5" height="9.5" rx="1.2" fill={stroke} />
-    </svg>
+    </span>
   );
 }
 
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-3", className)}>
       <LogoMark tone={tone} />
-      <span
-        className={cn(
-          "font-display text-[1.35rem] font-extrabold tracking-tight",
-          tone === "dark" ? "text-ink" : "text-white",
-        )}
-      >
-        griha
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-display text-[1.15rem] font-extrabold tracking-tight sm:text-[1.25rem]",
+            tone === "dark" ? "text-ink" : "text-white",
+          )}
+        >
+          Griha
+        </span>
+        <span
+          className={cn(
+            "mt-0.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
+            tone === "dark" ? "text-muted" : "text-white/70",
+          )}
+        >
+          Design &amp; Construction
+        </span>
       </span>
     </span>
   );

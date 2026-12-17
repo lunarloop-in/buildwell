@@ -1,25 +1,26 @@
 import Image from "next/image";
-import { Counter } from "@/components/motion/Counter";
-import { stats } from "@/content/site";
+import { verifiedHighlights } from "@/content/site";
 
-/** Dark band of headline numbers with count-up animation. */
+/** Dark charcoal band highlighting Griha Design & Construction's verified enterprise credentials. */
 export function StatsBand() {
   return (
-    <section className="container-bw py-6" aria-label="Griha Design and Construction in numbers">
+    <section className="container-bw py-6" aria-label="Griha Design and Construction verified profile">
       <div className="relative overflow-hidden rounded-[var(--radius-panel)] bg-ink text-white">
-        <Image src="/images/site-silhouette.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+        <Image src="/images/site-silhouette.jpg" alt="" fill sizes="100vw" className="object-cover opacity-20" />
         <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
-        <dl className="relative grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
+        <dl className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {verifiedHighlights.map((item, i) => (
             <div
-              key={s.label}
-              className={`flex flex-col justify-between gap-5 px-5 py-7 sm:gap-10 sm:px-10 sm:py-14 ${i > 0 ? "lg:border-l" : ""} ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} border-white/10`}
+              key={item.label}
+              className={`flex flex-col justify-between gap-4 px-6 py-8 sm:px-8 sm:py-11 ${i > 0 ? "lg:border-l" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i > 0 ? "border-t sm:border-t-0" : ""} ${i > 1 ? "sm:border-t lg:border-t-0" : ""} border-white/10`}
             >
-              <dt className="order-2 text-xs leading-snug text-white/65 sm:text-base">{s.label}</dt>
-              <dd className="order-1 font-display text-[2rem] font-extrabold tracking-tight whitespace-nowrap sm:text-6xl lg:text-7xl">
-                <Counter value={s.value} decimals={s.decimals} />
-                <span className="text-accent">{s.suffix}</span>
-              </dd>
+              <dt className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">{item.label}</dt>
+              <div>
+                <dd className="font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  {item.value}
+                </dd>
+                <p className="mt-1.5 text-sm text-white/65">{item.note}</p>
+              </div>
             </div>
           ))}
         </dl>

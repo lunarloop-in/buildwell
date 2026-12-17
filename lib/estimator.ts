@@ -1,28 +1,28 @@
-// Indicative residential, commercial & interior cost estimator for Assam, Arunachal Pradesh & Nagaland.
+// Indicative residential, commercial & interior cost estimator for Dibrugarh & Assam.
 import type { SectorSlug } from "@/content/sectors";
 
 export const baseRates: Record<SectorSlug, { min: number; max: number; types: string[] }> = {
   residential: {
     min: 1900,
     max: 3200,
-    types: ["Independent home", "Duplex residence", "Apartment / multi-unit", "Renovation / extension"],
+    types: ["Independent home", "Duplex residence", "Building alteration / addition", "Residential construction"],
   },
   commercial: {
     min: 2200,
     max: 3800,
-    types: ["Retail showroom", "Commercial office", "Clinic / healthcare", "Mixed-use building"],
+    types: ["Commercial building", "Retail / office space", "Civil & structural works", "Mixed-use building"],
   },
   interiors: {
     min: 950,
     max: 2100,
-    types: ["Home interiors", "Office / showroom fit-out", "3D elevation + interiors", "Turnkey renovation"],
+    types: ["Interior design & decoration", "Completion & finishing", "Doors, windows & fitted kitchen", "Full interior renewal"],
   },
 };
 
 export const specLevels = [
   { id: "standard", label: "Standard", factor: 1, note: "Functional finishes, durable standard materials" },
   { id: "premium", label: "Premium", factor: 1.25, note: "Upgraded glazing, stone/timber accents & modular joinery" },
-  { id: "luxury", label: "Bespoke", factor: 1.55, note: "Custom architectural facade, designer lighting & finishes" },
+  { id: "luxury", label: "Bespoke", factor: 1.55, note: "Custom architectural detailing, finishes & fitted elements" },
 ] as const;
 
 export type SpecLevel = (typeof specLevels)[number]["id"];
@@ -30,8 +30,6 @@ export type SpecLevel = (typeof specLevels)[number]["id"];
 export const cityFactors: Record<string, number> = {
   Dibrugarh: 1,
   "Assam (Other)": 1.04,
-  "Arunachal Pradesh": 1.12,
-  Nagaland: 1.1,
 };
 
 export const budgetBands = ["Under ₹25 L", "₹25–75 L", "₹75 L–2 Cr", "₹2 Cr+"] as const;

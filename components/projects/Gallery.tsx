@@ -114,10 +114,10 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
             <div className="flex items-center justify-between gap-4 text-white">
               <p className="text-sm text-white/80">{photos[active].alt}</p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-accent hover:text-ink">
+                <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-accent hover:text-white">
                   <ArrowLeft className="h-5 w-5" />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next photo" className="grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-accent hover:text-ink">
+                <button type="button" onClick={() => step(1)} aria-label="Next photo" className="grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-accent hover:text-white">
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </div>
