@@ -58,11 +58,12 @@ export function StatsBand() {
               <motion.div
                 key={item.label}
                 variants={{
-                  hidden: { opacity: 1, y: 16 },
+                  hidden: { opacity: 0.9, y: 20, scale: 0.95 },
                   show: {
                     opacity: 1,
                     y: 0,
-                    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                    scale: 1,
+                    transition: { type: "spring", stiffness: 260, damping: 22 },
                   },
                 }}
                 whileHover={{ y: -4 }}

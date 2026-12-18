@@ -1,27 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-// The very first page load is not animated, so the server-rendered page is visible
-// immediately (good for speed and for visitors without JavaScript).
-// Every client-side navigation after that fades and rises in.
-let isFirstLoad = true;
-
+/** Applies a smooth pop-up entrance animation on initial visit, browser refresh, and route navigation. */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const animateIn = !isFirstLoad;
-
-  useEffect(() => {
-    isFirstLoad = false;
-  }, []);
+  const pathname = usePathname();
 
   return (
-    <motion.div
-      initial={animateIn ? { opacity: 0, y: 14 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div key={pathname} className="animate-popup">
       {children}
-    </motion.div>
+    </div>
   );
 }
