@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, CalendarDays, Check, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem, WipeIn } from "@/components/motion/Reveal";
@@ -9,7 +9,7 @@ import { StatsBand } from "@/components/sections/StatsBand";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { ProcessStepsGrid } from "@/components/sections/ProcessStepsGrid";
-import { featuredProjects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import { practicePrinciples, processSteps, services } from "@/content/company";
 import { site } from "@/content/site";
 
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 };
 
 const heroFacts = [
-  { label: "Established", value: "23 March 2025", icon: CalendarDays },
-  { label: "Location", value: "Dibrugarh, Assam", icon: MapPin },
-  { label: "Udyam Reg.", value: "UDYAM-AS-10-0056195", icon: BadgeCheck },
+  { label: "Established", value: "23 March 2025" },
+  { label: "Practice", value: "Dibrugarh, Assam" },
+  { label: "Udyam Reg.", value: "UDYAM-AS-10-0056195" },
 ];
 
 export default function HomePage() {
@@ -98,16 +98,19 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <dl className="mt-9 grid w-full max-w-xl grid-cols-1 divide-y divide-line rounded-2xl border border-line bg-white/95 px-4 py-1.5 shadow-[0_12px_36px_-24px_rgba(38,38,38,0.25)] backdrop-blur-md sm:grid-cols-[auto_auto_1fr] sm:divide-x sm:divide-y-0 sm:px-2 sm:py-3.5 lg:mt-10">
+              <dl className="mt-9 border-t border-ink/15 pt-5 divide-y divide-line sm:grid sm:grid-cols-[auto_auto_1fr] sm:gap-x-8 sm:divide-y-0 sm:pt-6 lg:mt-11">
                 {heroFacts.map((f) => (
-                  <div key={f.label} className="flex items-center gap-2.5 py-3 sm:px-3 sm:py-0">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-deep">
-                      <f.icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <dt className="text-[10px] font-medium tracking-[0.06em] text-muted uppercase">{f.label}</dt>
-                      <dd className="mt-0.5 font-display text-[13px] font-bold whitespace-nowrap text-ink">{f.value}</dd>
-                    </div>
+                  <div
+                    key={f.label}
+                    className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0 sm:block sm:py-0"
+                  >
+                    <dt className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">
+                      <span className="inline-block h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
+                      {f.label}
+                    </dt>
+                    <dd className="font-display text-sm font-bold whitespace-nowrap text-ink sm:mt-1.5 sm:text-[15px]">
+                      {f.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -231,8 +234,8 @@ export default function HomePage() {
             intro="Selected residential, commercial and interior design scopes from our Dibrugarh practice."
             action={<ButtonLink href="/projects" variant="dark">Open gallery</ButtonLink>}
           />
-          <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((p) => (
+          <RevealGroup className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
+            {projects.slice(0, 6).map((p) => (
               <RevealItem key={p.slug}>
                 <ProjectCard project={p} />
               </RevealItem>
