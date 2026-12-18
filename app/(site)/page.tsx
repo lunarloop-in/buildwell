@@ -161,27 +161,25 @@ export default function HomePage() {
                 className="object-cover"
               />
             </WipeIn>
-            <div className="col-span-2 grid grid-cols-1 gap-3 sm:flex sm:flex-col sm:gap-4 sm:pt-12">
-              <WipeIn className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] sm:aspect-square">
+            <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-4 sm:pt-12">
+              <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
                 <Image
                   src="/images/team-drafting.jpg"
                   alt="Design and architectural drafting"
                   fill
-                  sizes="(min-width: 1024px) 18vw, 100vw"
+                  sizes="(min-width: 1024px) 18vw, 50vw"
                   className="object-cover"
                 />
               </WipeIn>
-              <div className="flex flex-col justify-between rounded-[var(--radius-card)] bg-ink p-5 text-white">
-                <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-                  Udyam Registered
-                </p>
-                <div className="mt-3 sm:mt-4">
-                  <p className="font-display text-base font-bold whitespace-nowrap text-white">{site.udyam}</p>
-                  <p className="mt-1 text-xs leading-snug text-white/70">
-                    Micro Enterprise · Services
-                  </p>
-                </div>
-              </div>
+              <WipeIn className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
+                <Image
+                  src="/images/office-meeting-room.jpg"
+                  alt="Finished interior space and architectural detailing"
+                  fill
+                  sizes="(min-width: 1024px) 18vw, 50vw"
+                  className="object-cover"
+                />
+              </WipeIn>
             </div>
           </div>
         </div>
@@ -198,7 +196,7 @@ export default function HomePage() {
           action={<ButtonLink href="/services" variant="outline">View all 7 services</ButtonLink>}
         />
         <RevealGroup className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+          {services.slice(0, 6).map((s) => (
             <RevealItem
               key={s.id}
               className="group flex flex-col justify-between rounded-3xl border border-line bg-white p-7 transition-all duration-300 hover:border-ink/25 hover:shadow-[0_20px_50px_-30px_rgba(38,38,38,0.18)]"

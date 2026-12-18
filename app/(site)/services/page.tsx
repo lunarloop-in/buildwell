@@ -44,11 +44,11 @@ export default function ServicesPage() {
         />
 
         <RevealGroup className="mt-12 grid gap-5 md:grid-cols-2">
-          {services.map((s) => (
+          {services.map((s, idx) => (
             <RevealItem
               key={s.id}
               id={s.id}
-              className="group scroll-mt-28 flex flex-col justify-between rounded-3xl border border-line bg-white p-8 transition-all duration-300 hover:border-ink/25 hover:shadow-[0_20px_50px_-30px_rgba(38,38,38,0.2)] sm:p-10"
+              className={`group scroll-mt-28 flex flex-col justify-between rounded-3xl border border-line bg-white p-8 transition-all duration-300 hover:border-ink/25 hover:shadow-[0_20px_50px_-30px_rgba(38,38,38,0.2)] sm:p-10 ${idx === services.length - 1 && services.length % 2 === 1 ? "md:col-span-2" : ""}`}
             >
               <div>
                 <div className="flex items-center justify-between border-b border-line pb-5">
@@ -63,7 +63,9 @@ export default function ServicesPage() {
                 <h3 className="mt-6 font-display text-2xl font-bold text-ink">{s.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted">{s.summary}</p>
 
-                <ul className="mt-6 space-y-2 border-t border-line/70 pt-5 text-sm text-ink-soft">
+                <ul
+                  className={`mt-6 border-t border-line/70 pt-5 text-sm text-ink-soft ${idx === services.length - 1 && services.length % 2 === 1 ? "grid gap-3 md:grid-cols-3" : "space-y-2"}`}
+                >
                   {s.deliverables.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
